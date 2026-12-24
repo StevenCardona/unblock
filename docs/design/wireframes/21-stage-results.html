@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 21 Resultado del paso</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .result-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+  .big-score { font-family: var(--font-display); font-size: 4rem; font-weight: 700; line-height: 1; }
+  .reward-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .reward { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-card); border: 1px solid var(--color-border); text-align: center; }
+  .reward .icon-badge { margin: 0 auto var(--space-2); }
+  .reward b { font-family: var(--font-display); font-size: 1.5rem; display: block; }
+  .xp-lines { display: grid; grid-template-columns: 1fr auto; gap: 4px var(--space-4); font-size: var(--text-small); }
+  .xp-lines span:nth-child(even) { text-align: right; font-weight: 700; }
+  @media (max-width: 520px) { .reward-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-wf="21">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/stage-sessions/[sessionId]/result</code> (foco)</dd>
+    <dt>Datos</dt><dd><code>/api/stage-sessions/*</code> (resultado: puntaje, estrellas, recompensas, dominio, tip)</dd>
+    <dt>Acceso</dt><dd>Sesión del usuario</dd>
+    <dt>SEO</dt><dd>Fila nueva · noindex</dd>
+    <dt>Spec</dt><dd>S23 · XP y gemas S27/S28 · KB 04 §5</dd>
+  </dl>
+  <ul class="mt-3"><li>Aprobado ≥ 70. ⭐ ≥ 70 · ⭐⭐ ≥ 85 · ⭐⭐⭐ ≥ 95. Se puede repetir para mejorar estrellas.</li><li>&lt; 70: "Casi. Repasemos y vuelve a intentarlo", reintento inmediato con ejercicios nuevos.</li><li>Reto final ≥ 75 → mundo completado (+100 XP, +50 💎).</li><li>XP: 10 por ejercicio, +5/+10 por ≥ 85/≥ 95, +20 paso aprobado. Gemas: +5 paso aprobado.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Aprobado">
+  <div class="focus">
+    <div class="focus-bar"><span></span><b>Pedir cambios con tacto</b><span></span></div>
+    <div class="focus-body">
+      <div class="result-head">
+        <span class="stars is-lg"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span>
+        <span class="big-score">88</span>
+        <h1 class="h2">¡Paso aprobado!</h1>
+        <p class="muted">Con 95 o más consigues la tercera estrella.</p>
+      </div>
+      <div class="reward-row">
+        <div class="reward"><span class="icon-badge is-xp"><svg class="i"><use href="#i-bolt"/></svg></span><b>+80 XP</b><span class="small muted">Meta: 50 / 50 ✓</span></div>
+        <div class="reward"><span class="icon-badge is-gems"><svg class="i"><use href="#i-gem"/></svg></span><b>+10 💎</b><span class="small muted">Paso + meta diaria</span></div>
+        <div class="reward"><span class="icon-badge"><svg class="i"><use href="#i-chart"/></svg></span><b>72% → 76%</b><span class="small muted">Dominio de Escribir</span></div>
+      </div>
+      <details class="card card-tight"><summary class="small"><b>Detalle de XP</b></summary><div class="xp-lines mt-2"><span>5 ejercicios × 10</span><span>50</span><span>Bonus por puntaje ≥ 85 (×2)</span><span>10</span><span>Paso aprobado</span><span>20</span></div></details>
+      <div class="tip"><span class="icon-badge"><svg class="i"><use href="#i-lightbulb"/></svg></span><div><b>Tip de Kenji</b><p class="small">Al recibir feedback en un code review, agradece y pregunta si algo no queda claro; no lo tomes personal.</p></div></div>
+      <div class="card card-sunken card-tight row"><svg class="i"><use href="#i-book"/></svg><span class="small">4 frases clave y 2 errores pasaron a <a href="24-study-for-you.html">Estudio</a> y a tu repaso.</span></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="16-stage-intro.html"><svg class="i"><use href="#i-refresh"/></svg>Repetir por 3 ⭐</a><a class="btn btn-primary btn-lg" href="14-world.html">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Casi… (< 70)">
+  <div class="focus">
+    <div class="focus-bar"><span></span><b>Pedir cambios con tacto</b><span></span></div>
+    <div class="focus-body">
+      <div class="result-head">
+        <span class="guide-portrait is-xl"><img src="../assets/guides/05-kenji.svg" alt=""></span>
+        <span class="big-score" style="color:var(--color-warning-text)">62</span>
+        <h1 class="h2">Casi. Repasemos y vuelve a intentarlo.</h1>
+        <p class="bubble" style="max-width:46ch;text-align:left"><span class="bubble-name">Kenji</span>El tono ya está; falla el "-ing" después de "worth". Mira el concepto y lo intentamos con ejercicios nuevos.</p>
+      </div>
+      <div class="reward-row" style="grid-template-columns:1fr 1fr"><div class="reward"><b>+50 XP</b><span class="small muted">Por los ejercicios</span></div><div class="reward"><b>2 errores</b><span class="small muted">A tu repaso</span></div></div>
+      <a class="card card-link row" href="26-concept.html"><span class="icon-badge"><svg class="i"><use href="#i-lightbulb"/></svg></span><span class="grow"><b>worth + -ing</b><span class="small muted d-block">Concepto · 2 min</span></span><svg class="i"><use href="#i-chevron-right"/></svg></a>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="14-world.html">Más tarde</a><a class="btn btn-primary btn-lg" href="16-stage-intro.html"><svg class="i"><use href="#i-refresh"/></svg>Intentar de nuevo</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Reto final aprobado → mundo completado">
+  <div class="focus" style="background:var(--gradient-hero)">
+    <div class="focus-body" style="justify-content:center;min-height:100vh;color:var(--color-night-text)">
+      <div class="result-head">
+        <span class="medal is-brand" style="width:112px;height:112px"><svg class="i i-xl"><use href="#i-trophy"/></svg></span>
+        <span class="eyebrow" style="color:var(--color-xp-bright)">Reto final · 86</span>
+        <h1 class="display" style="color:#fff">¡Mundo completado!</h1>
+        <p class="lead" style="color:var(--color-night-text)">Feedback &amp; Code Review</p>
+        <div class="cluster" style="justify-content:center"><span class="badge badge-night"><svg class="i"><use href="#i-bolt"/></svg>+100 XP</span><span class="badge badge-night"><svg class="i"><use href="#i-gem"/></svg>+50</span><span class="badge badge-night"><svg class="i"><use href="#i-trophy"/></svg>Logro: Mundo conquistado</span></div>
+        <div class="card" style="background:var(--color-night-raised);border-color:rgba(255,255,255,.1);max-width:480px;text-align:left"><div class="guide"><span class="guide-portrait"><img src="../assets/guides/05-kenji.svg" alt=""></span><p class="bubble on-night small"><span class="bubble-name" style="color:var(--color-xp-bright)">Kenji</span>Ya pides cambios sin sonar duro y aceptas feedback. Te presento a Amara: el cliente te espera.</p></div></div>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span class="small muted">Siguiente: Client Meeting</span><a class="btn btn-success btn-lg" href="12-map.html">Ver el mapa</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Reto final no aprobado (< 75)">
+  <div class="focus">
+    <div class="focus-bar"><span></span><b>Reto final</b><span></span></div>
+    <div class="focus-body">
+      <div class="result-head"><span class="big-score" style="color:var(--color-warning-text)">68</span><h1 class="h2">Te faltó poco para el 75</h1><p class="muted">Vuelve cuando quieras: la historia es la misma, los ejercicios son nuevos.</p></div>
+      <div class="card stack-sm"><b class="small">Lo que más te costó</b><div class="skill-bar" data-skill="S"><span class="small">Hablar</span><div class="progress"><span style="--value:58%"></span></div><b class="small">58</b></div><div class="skill-bar" data-skill="W"><span class="small">Escribir</span><div class="progress"><span style="--value:74%"></span></div><b class="small">74</b></div></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="31-study-review.html">Repasar primero</a><a class="btn btn-primary btn-lg" href="16-stage-intro.html">Intentar de nuevo</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Límite diario (cuando exista plan)" data-note="Cupo daily_stages: hoy no tiene límite (todo gratis). Se dibuja el estado 'quota' de feature-access.md para cuando haya planes.">
+  <div class="focus">
+    <div class="focus-bar"><span></span><b>Pasos de hoy</b><span></span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-clock"/></svg></span><b>Llegaste a tus pasos de hoy</b><p>Mañana tienes más. Mientras tanto puedes repasar y estudiar sin límite.</p><div class="cluster" style="justify-content:center"><a class="btn btn-secondary btn-sm" href="31-study-review.html">Repasar</a><a class="btn btn-ghost btn-sm" href="24-study-for-you.html">Estudio</a></div><span class="micro muted">Motivo: <code>quota</code> · <code>daily_stages</code></span></div>
+    </div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

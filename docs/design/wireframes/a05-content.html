@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock admin — a05 Contenido</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="a05" data-shell="admin" data-nav="content">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>admin <code>/content/*</code> (plantillas, conceptos, glosario, tips, errores, onboarding, gamificación, notificaciones, legales)</dd>
+    <dt>Datos</dt><dd><code>/api/admin/content/*</code> · borradores IA con la capacidad <code>content.draft</code></dd>
+    <dt>Acceso</dt><dd><code>super_admin</code>, <code>content_editor</code> (no ve datos personales)</dd>
+    <dt>SEO</dt><dd>noindex</dd>
+    <dt>Spec</dt><dd>S41 · KB 11 §2.3 · KB 08 §2 (borrador IA → revisar → publicar, D-15)</dd>
+  </dl>
+</template>
+
+<section class="wf-view" data-label="Conceptos · lista">
+  <div class="page-head"><div><h1 class="h1">Contenido</h1></div><button class="btn btn-primary btn-sm"><svg class="i i-sm"><use href="#i-sparkles"/></svg>Generar borradores con IA</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false">Plantillas</button><button class="tab" role="tab" aria-selected="true">Conceptos</button><button class="tab" role="tab" aria-selected="false">Glosario</button><button class="tab" role="tab" aria-selected="false">Tips</button><button class="tab" role="tab" aria-selected="false">Errores</button><button class="tab" role="tab" aria-selected="false">Onboarding</button><button class="tab" role="tab" aria-selected="false">Gamificación</button><button class="tab" role="tab" aria-selected="false">Notificaciones</button><button class="tab" role="tab" aria-selected="false">Legales</button></div>
+  <div class="filters mt-4"><div class="input-group"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Buscar concepto" aria-label="Buscar"></div><select class="select" aria-label="Estado"><option>Todos los estados</option><option>Borrador IA</option><option>En revisión</option><option>Publicado</option><option>Archivado</option></select><select class="select" aria-label="Nivel"><option>Todos los niveles</option></select></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Concepto</th><th>Nivel</th><th>Mundos</th><th>Estado</th><th>Versión</th><th></th></tr></thead><tbody>
+    <tr><td><b>Past simple vs present perfect</b></td><td>A2</td><td>Daily Standup, 1:1</td><td><span class="badge badge-success">published</span></td><td>v3</td><td><a class="btn btn-ghost btn-sm" href="#v=1">Editar</a></td></tr>
+    <tr><td><b>Suavizadores: could, might, maybe</b></td><td>A2</td><td>Feedback &amp; Code Review</td><td><span class="badge badge-brand"><svg class="i i-sm"><use href="#i-sparkles"/></svg>borrador IA</span></td><td>v1</td><td><a class="btn btn-primary btn-sm" href="#v=1">Revisar</a></td></tr>
+    <tr><td><b>Preguntas indirectas</b></td><td>B1</td><td>Client Meeting</td><td><span class="badge badge-warning">draft</span></td><td>v2</td><td><a class="btn btn-ghost btn-sm" href="#v=1">Editar</a></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="wf-view" data-label="Revisar borrador IA">
+  <nav class="breadcrumb"><a href="#v=0">Conceptos</a><svg class="i i-sm"><use href="#i-chevron-right"/></svg><span>Suavizadores</span></nav>
+  <div class="page-head mt-3"><div><h1 class="h2">Suavizadores: could, might, maybe</h1><div class="cluster mt-2"><span class="badge badge-brand"><svg class="i i-sm"><use href="#i-sparkles"/></svg>Borrador generado por IA · v1</span><span class="small muted">Revisa todo antes de publicar</span></div></div><div class="cluster"><button class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-refresh"/></svg>Regenerar</button><button class="btn btn-secondary btn-sm">Guardar borrador</button><button class="btn btn-primary btn-sm">Aprobar y publicar</button></div></div>
+  <div class="grid-2" style="align-items:start">
+    <div class="card stack">
+      <div class="field"><label class="label">Explicación (≤ ~200 palabras)</label><textarea class="textarea" rows="6">Para pedir algo o sugerir un cambio sin sonar duro, usa could, might o maybe…</textarea><span class="counter">68 / 200 palabras</span></div>
+      <div class="field"><label class="label">Ejemplos (3–5)</label><input class="input" value="Could you add a test for the empty state?"><input class="input mt-2" value="It might be worth moving this to a hook."><input class="input mt-2" value="Maybe we can split this PR in two?"></div>
+      <div class="field"><label class="label">Errores típicos</label><input class="input" value="You should change this. → Could you change this?"></div>
+    </div>
+    <div class="card stack">
+      <div class="field"><label class="label">Quiz (3 preguntas)</label><div class="card card-sunken card-tight small">1. Elige la forma más cortés… <span class="badge">opción múltiple</span></div><div class="card card-sunken card-tight small">2. Completa: "It ___ be worth…"</div><div class="card card-sunken card-tight small">3. ¿Cuál suena menos directo?</div></div>
+      <div class="grid-2"><div class="field"><label class="label">Nivel</label><select class="select"><option>A2</option></select></div><div class="field"><label class="label">Habilidades</label><select class="select"><option>W, S</option></select></div></div>
+      <div class="field"><label class="label">Mundos y categorías de error</label><div class="cluster"><span class="chip is-selected">Feedback &amp; Code Review</span><span class="chip is-selected">Registro / tono</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Glosario · audio TTS">
+  <div class="page-head"><div><h1 class="h1">Contenido · Glosario</h1></div></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Término</th><th>Categoría</th><th>Audio</th><th>Estado</th><th></th></tr></thead><tbody>
+    <tr><td><b class="en">flaky test</b></td><td>Técnico</td><td><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button> <button class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-refresh"/></svg>Regenerar</button></td><td><span class="badge badge-success">published</span></td><td><button class="btn btn-ghost btn-sm">Editar</button></td></tr>
+    <tr><td><b class="en">heads-up</b></td><td>Correo</td><td><span class="badge badge-warning">Sin audio</span></td><td><span class="badge badge-brand">borrador IA</span></td><td><button class="btn btn-primary btn-sm">Revisar</button></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="wf-view" data-label="Plantilla de notificación (A/B)">
+  <div class="page-head"><div><h1 class="h1">Contenido · Notificaciones</h1></div></div>
+  <div class="card stack" style="max-width:820px">
+    <div class="row-between"><h2 class="h3"><code>streak_at_risk</code> · es</h2><span class="badge badge-success">published</span></div>
+    <div class="grid-2"><div class="field"><label class="label">Variante A</label><textarea class="textarea" rows="3">Tu racha de {streak} días 🔥 está en riesgo. Un paso y la salvas.</textarea><span class="small muted">Apertura 18% · conversión 9%</span></div><div class="field"><label class="label">Variante B</label><textarea class="textarea" rows="3">{name}, 5 minutos hoy y tu racha de {streak} días sigue viva.</textarea><span class="small muted">Apertura 21% · conversión 11%</span></div></div>
+    <p class="micro muted">Sin culpa ni falsa urgencia. La IA puede reescribirla con el perfil de comunicación dentro del límite de caracteres.</p>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

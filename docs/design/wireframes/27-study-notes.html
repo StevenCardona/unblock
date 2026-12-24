@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 27 Mis apuntes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="27" data-shell="app" data-nav="study">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/study/notes</code> (árbol + búsqueda en la URL) · <code>/study/notes/[noteId]</code> (detalle)</dd>
+    <dt>Datos</dt><dd><code>/api/study/*</code> (árbol temporada → mundo → paso; apunte)</dd>
+    <dt>Acceso</dt><dd><code>placement_completed</code> (en exploración: vacío con CTA)</dd>
+    <dt>SEO</dt><dd>Filas nuevas · noindex</dd>
+    <dt>Spec</dt><dd>S31 (<code>NotesScreen</code>, <code>NotesTree</code>, <code>NoteScreen</code>)</dd>
+  </dl>
+  <ul class="mt-3"><li>Apunte: frases clave, conceptos, tus errores, tu mejor respuesta, tip (KB 08 §3).</li><li>Conceptos generales del mundo arriba de cada mundo. Prueba de nivel y retos finales también.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Árbol">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Mis apuntes</h1></div></div>
+  <nav data-study-subnav="notes"></nav>
+  <div class="input-group" style="max-width:480px"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Busca en tus apuntes" aria-label="Buscar apuntes"></div>
+  <div class="stack mt-4">
+    <div class="card"><div class="card-head"><div class="row"><img src="../assets/worlds/05-feedback-review.svg" alt="" width="44"><div><b>Feedback &amp; Code Review</b><div class="small muted">Temporada A2 · 2 de 5 pasos</div></div></div></div>
+      <div class="cluster mb-2"><span class="small muted">Conceptos del mundo:</span><a class="chip" href="26-concept.html">Suavizadores</a><a class="chip" href="26-concept.html">Should vs could</a></div>
+      <a class="list-item" href="#v=1"><span class="icon-badge"><svg class="i"><use href="#i-note"/></svg></span><span class="grow"><span class="title">Paso 2 · Preguntar cuando algo no queda claro</span><span class="small muted d-block">21 dic · 3 frases · 2 errores</span></span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span></a>
+      <a class="list-item" href="#v=1"><span class="icon-badge"><svg class="i"><use href="#i-note"/></svg></span><span class="grow"><span class="title">Paso 1 · Agradecer y aceptar feedback</span><span class="small muted d-block">20 dic · 4 frases · 1 error</span></span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+    </div>
+    <details class="card"><summary class="row"><img src="../assets/worlds/02-daily-standup.svg" alt="" width="44"><div class="grow"><b>Daily Standup</b><div class="small muted">5 pasos + reto final</div></div><svg class="i"><use href="#i-chevron-down"/></svg></summary></details>
+    <details class="card"><summary class="row"><img src="../assets/worlds/01-first-day.svg" alt="" width="44"><div class="grow"><b>First Day</b><div class="small muted">5 pasos + reto final</div></div><svg class="i"><use href="#i-chevron-down"/></svg></summary></details>
+    <a class="card card-link row" href="#v=1"><span class="icon-badge"><svg class="i"><use href="#i-target"/></svg></span><div class="grow"><b>Prueba de nivel — 12 dic 2026</b><div class="small muted">Tus primeros resultados y errores</div></div><svg class="i"><use href="#i-chevron-right"/></svg></a>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Detalle del apunte">
+  <nav class="breadcrumb"><a href="27-study-notes.html">Mis apuntes</a><svg class="i i-sm"><use href="#i-chevron-right"/></svg><span>Feedback &amp; Code Review</span></nav>
+  <div class="page-head mt-3"><div><span class="eyebrow">Paso 2 · 21 dic</span><h1 class="h1">Preguntar cuando algo no queda claro</h1></div></div>
+  <div class="with-rail">
+    <div class="stack">
+      <div class="card"><h2 class="h3">Frases clave</h2><div class="stack-sm mt-3">
+        <div class="key-phrase"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div class="grow"><div class="en">Could you clarify what you mean by…?</div><div class="tr">¿Podrías aclarar a qué te refieres con…?</div></div><button class="icon-btn is-on" aria-label="Guardada"><svg class="i"><use href="#i-star"/></svg></button></div>
+        <div class="key-phrase"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div class="grow"><div class="en">Just to make sure I understand…</div><div class="tr">Solo para asegurarme de que entiendo…</div></div><button class="icon-btn" aria-label="Guardar"><svg class="i"><use href="#i-star"/></svg></button></div>
+      </div></div>
+      <div class="card"><h2 class="h3">Tus errores en este paso</h2>
+        <div class="correction mt-3"><span class="from en">What you mean with "flaky"?</span><span class="to en">What do you mean by "flaky"?</span><span class="why">"do" en la pregunta y "mean by".</span><a class="small" href="26-concept.html">📖 Preguntas con do / does</a></div>
+      </div>
+      <div class="card"><h2 class="h3">Tu mejor respuesta</h2><p class="corrected en mt-3">Thanks for the review, Kenji! Just to make sure I understand: do you want me to split the component in two?</p></div>
+    </div>
+    <aside class="rail">
+      <div class="tip"><span class="icon-badge"><svg class="i"><use href="#i-lightbulb"/></svg></span><div><b>Tip</b><p class="small">Pide ayuda después de haber intentado algo, y cuenta qué intentaste.</p></div></div>
+      <div class="card card-tight"><b class="small">Conceptos del paso</b><div class="stack-sm mt-2"><a class="small" href="26-concept.html">Preguntas con do / does</a><a class="small" href="26-concept.html">Preguntas indirectas</a></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Vacío (exploración)" data-explore data-streak="0" data-xp="0" data-review="0">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Mis apuntes</h1></div></div>
+  <nav data-study-subnav="notes" data-explore></nav>
+  <div class="card empty"><img class="empty-art" src="../assets/states/empty.svg" alt=""><h2 class="h3">Aquí quedarán tus apuntes</h2><p>Cada paso que termines deja sus frases clave, tus errores y tu mejor respuesta.</p><a class="btn btn-primary" href="15-placement.html">Hacer la prueba de nivel</a></div>
+</section>
+
+<section class="wf-view" data-label="Búsqueda sin resultados">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Mis apuntes</h1></div></div>
+  <nav data-study-subnav="notes"></nav>
+  <div class="input-group" style="max-width:480px"><svg class="i"><use href="#i-search"/></svg><input class="input" value="deadline" aria-label="Buscar apuntes"></div>
+  <div class="card empty mt-4"><img class="empty-art" src="../assets/states/search.svg" alt=""><h2 class="h3">Nada con "deadline" en tus apuntes</h2><p>Prueba con otra palabra o búscala en el glosario.</p><a class="btn btn-secondary" href="28-study-glossary.html">Buscar en el glosario</a></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

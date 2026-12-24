@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock admin — a07 Configuración y planes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .cms { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .setting { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: var(--space-4); align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+  .setting:last-child { border-bottom: 0; }
+</style>
+</head>
+<body data-wf="a07" data-shell="admin" data-nav="settings">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>admin <code>/settings</code> · <code>/plans</code> · <code>/roles</code></dd>
+    <dt>Datos</dt><dd><code>/api/admin/settings/*</code>, <code>/api/admin/plans/*</code>, roles</dd>
+    <dt>Acceso</dt><dd>Solo <code>super_admin</code></dd>
+    <dt>SEO</dt><dd>noindex</dd>
+    <dt>Spec</dt><dd>S43 · KB 11 §2.5–2.6 · KB 12</dd>
+  </dl>
+  <ul class="mt-3"><li>Valores mostrados = los del KB (04, 09, 10). Nombres de claves ilustrativos [por confirmar en S43]. Cada cambio pide motivo y queda en el audit log.</li></ul>
+</template>
+
+<section class="wf-view" data-label="app_settings">
+  <div class="page-head"><div><h1 class="h1">Configuración</h1><p class="muted mt-1">Los cambios aplican sin desplegar.</p></div></div>
+  <div class="cms">
+    <div class="card card-tight"><div class="tree"><a class="is-active" href="#v=0">Progresión</a><a href="#v=0">XP y gemas</a><a href="#v=0">Rachas</a><a href="#v=0">Notificaciones</a><a href="#v=0">Integridad</a><a href="#v=0">Prueba de nivel</a><a href="#v=0">Límites de IA</a></div></div>
+    <div class="stack">
+      <div class="card"><h2 class="h3">Progresión</h2>
+        <div class="setting"><div><b>Estrellas: ⭐ / ⭐⭐ / ⭐⭐⭐</b><div class="micro muted mono">progression.star_thresholds</div></div><input class="input" value="70 / 85 / 95" aria-label="Umbrales de estrellas"></div>
+        <div class="setting"><div><b>Puntaje mínimo del reto final</b><div class="micro muted mono">progression.final_challenge_min</div></div><input class="input" value="75" aria-label="Reto final"></div>
+        <div class="setting"><div><b>Dominio para subir de subnivel</b><div class="micro muted mono">progression.sublevel_mastery</div></div><input class="input" value="80%" aria-label="Dominio"></div>
+        <div class="setting"><div><b>Intentos mínimos para subir</b><div class="micro muted mono">progression.sublevel_min_attempts</div></div><input class="input" value="10" aria-label="Intentos mínimos"></div>
+      </div>
+      <div class="card"><h2 class="h3">Notificaciones</h2>
+        <div class="setting"><div><b>Push por día</b><div class="micro muted">+1 de celebración si aplica</div></div><input class="input" value="1" aria-label="Push por día"></div>
+        <div class="setting"><div><b>Correos no transaccionales por semana</b></div><input class="input" value="3" aria-label="Correos por semana"></div>
+        <div class="setting"><div><b>Horas de silencio (hora local)</b></div><input class="input" value="21:30–07:30" aria-label="Horas de silencio"></div>
+      </div>
+      <div class="cluster" style="justify-content:flex-end"><button class="btn btn-ghost">Descartar</button><button class="btn btn-primary" data-open="dlg-save">Guardar cambios (2)</button></div>
+    </div>
+  </div>
+  <dialog class="modal" id="dlg-save"><div class="modal-head"><h2 class="h3">Confirmar cambios</h2></div><div class="modal-body stack-sm"><div class="table-wrap"><table class="table"><thead><tr><th>Clave</th><th>Antes</th><th>Después</th></tr></thead><tbody><tr><td class="mono small">progression.final_challenge_min</td><td>75</td><td><b>70</b></td></tr><tr><td class="mono small">notifications.weekly_emails_max</td><td>3</td><td><b>2</b></td></tr></tbody></table></div><div class="field"><label class="label" for="s-why">Motivo (obligatorio)</label><textarea class="textarea" id="s-why" rows="2"></textarea></div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-close>Guardar</button></div></dialog>
+</section>
+
+<section class="wf-view" data-label="Planes y beneficios">
+  <div class="page-head"><div><h1 class="h1">Planes y beneficios</h1><p class="muted mt-1">MVP: un solo plan <code>free</code> con todo incluido (KB 12).</p></div><button class="btn btn-secondary btn-sm" disabled title="Fase 2">Nuevo plan</button></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Beneficio</th><th>Tipo</th><th>Plan <code>free</code></th><th>Uso hoy (total)</th></tr></thead><tbody>
+    <tr><td class="mono small">daily_stages</td><td>quota / día</td><td>Ilimitado</td><td class="num">1.912</td></tr>
+    <tr><td class="mono small">speaking_minutes</td><td>quota / día</td><td>Ilimitado <span class="micro muted">(límite técnico de IA)</span></td><td class="num">846</td></tr>
+    <tr><td class="mono small">placement_retake</td><td>quota / mes</td><td>Ilimitado</td><td class="num">37</td></tr>
+    <tr><td class="mono small">advanced_stats</td><td>boolean</td><td><span class="badge badge-success">Sí</span></td><td>—</td></tr>
+    <tr><td class="mono small">streak_freezes_max</td><td>quota</td><td>2</td><td>—</td></tr>
+    <tr><td class="mono small">level_exam</td><td>boolean</td><td><span class="badge">Fase 2</span></td><td>—</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="wf-view" data-label="Roles del equipo">
+  <div class="page-head"><div><h1 class="h1">Equipo y roles</h1></div><button class="btn btn-primary btn-sm"><svg class="i i-sm"><use href="#i-plus"/></svg>Invitar admin</button></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Persona</th><th>Rol</th><th>TOTP</th><th>Último ingreso</th><th></th></tr></thead><tbody>
+    <tr><td><b>Ana Admin</b></td><td><span class="badge badge-brand">super_admin</span></td><td><span class="badge badge-success">Activo</span></td><td>hoy</td><td></td></tr>
+    <tr><td><b>Editor 1</b></td><td><select class="select" aria-label="Rol"><option>content_editor</option><option>support</option><option>analyst</option></select></td><td><span class="badge badge-success">Activo</span></td><td>ayer</td><td><button class="btn btn-ghost btn-sm is-danger">Quitar acceso</button></td></tr>
+    <tr><td><b>Soporte 1</b></td><td><select class="select" aria-label="Rol"><option>support</option></select></td><td><span class="badge badge-warning">Pendiente</span></td><td>—</td><td><button class="btn btn-ghost btn-sm is-danger">Quitar acceso</button></td></tr>
+  </tbody></table></div>
+  <div class="card card-sunken mt-4 small"><b>Qué ve cada rol (KB 11 §1):</b> <code>content_editor</code> CMS y cola de revisión, sin datos personales · <code>support</code> usuarios con datos enmascarados, audio con motivo · <code>analyst</code> dashboard de solo lectura.</div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

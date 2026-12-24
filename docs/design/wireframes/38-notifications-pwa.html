@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 38 Notificaciones y PWA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .phone { width: 300px; min-height: 560px; margin: 0 auto; border-radius: 40px; padding: 16px; background: var(--gradient-hero); box-shadow: var(--shadow-modal); display: flex; flex-direction: column; gap: 12px; }
+  .phone .time { text-align: center; color: #fff; font-family: var(--font-display); font-size: 3rem; margin: 24px 0 12px; }
+  .push { display: flex; gap: 10px; padding: 12px; border-radius: 18px; background: rgba(255,255,255,.92); }
+  .push img { width: 36px; height: 36px; border-radius: 9px; }
+  .push p { font-size: 13px; line-height: 1.35; }
+  .push b { font-size: 13px; }
+  .ios-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .ios-steps .card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+  @media (max-width: 700px) { .ios-steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-wf="38" data-shell="app" data-nav="map">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>— (tarjetas y banners dentro de la app; notificación del sistema)</dd>
+    <dt>Datos</dt><dd><code>/api/me/push-subscriptions</code> (clave pública VAPID del entorno) · <code>/api/me/notification-preferences</code></dd>
+    <dt>Acceso</dt><dd>Sesión</dd>
+    <dt>SEO</dt><dd>—</dd>
+    <dt>Spec</dt><dd>S34 (<code>usePushSubscription</code>, <code>IosInstallGuide</code>) · S09 (<code>InstallPrompt</code>, página sin conexión)</dd>
+  </dl>
+  <ul class="mt-3"><li>Permiso solo después de una explicación clara; en iPhone primero instalar (iOS 16.4+).</li><li>Sugerir instalar tras la segunda sesión.</li><li>Notificación: título, texto, ícono y enlace directo.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Antes de pedir el permiso">
+  <div class="modal-inline" style="max-width:480px">
+    <div class="modal-hero" style="padding:var(--space-5)"><div class="push" style="width:100%;max-width:340px;box-shadow:var(--shadow-card)"><img src="../assets/logo/mark.svg" alt=""><div><b>Unblock</b><p>Tu racha de 12 días 🔥 está en riesgo. Un paso y la salvas.</p></div></div></div>
+    <div class="modal-body stack-sm" style="padding:var(--space-5)"><h2 class="h3">¿Te avisamos para no perder tu racha?</h2><p class="small muted">Máximo 1 aviso al día. Nada si ya practicaste. Puedes cambiarlo en Ajustes.</p><p class="micro muted">Después de "Sí", el navegador te muestra su propia ventana de permiso.</p></div>
+    <div class="modal-foot"><button class="btn btn-ghost">Ahora no</button><button class="btn btn-primary"><svg class="i"><use href="#i-bell"/></svg>Sí, avísame</button></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Permiso negado">
+  <div class="banner banner-warning"><svg class="i"><use href="#i-bell-off"/></svg><div class="grow"><b>Bloqueaste las notificaciones.</b><div class="small">Para activarlas: toca el candado junto a la dirección → Notificaciones → Permitir. Mientras tanto te escribimos por correo.</div></div><div class="banner-actions"><a class="btn btn-secondary btn-sm" href="35-settings.html#v=1">Ajustes</a></div></div>
+  <div class="segmented mt-4"><a class="is-active">Chrome</a><a>Edge</a><a>Firefox</a><a>Android</a><a>iPhone</a></div>
+  <p class="small muted mt-2">El texto de ayuda cambia según el navegador.</p>
+</section>
+
+<section class="wf-view" data-label="iPhone: instalar primero">
+  <div class="page-head"><div><h1 class="h2">Instala Unblock en tu iPhone</h1><p class="muted mt-1">En iPhone los avisos solo funcionan con la app en tu pantalla de inicio.</p></div></div>
+  <div class="ios-steps">
+    <div class="card"><span class="icon-badge is-lg"><svg class="i i-lg"><use href="#i-share"/></svg></span><b>1. Toca Compartir</b><span class="small muted">En la barra de Safari</span></div>
+    <div class="card"><span class="icon-badge is-lg"><svg class="i i-lg"><use href="#i-plus"/></svg></span><b>2. "Añadir a pantalla de inicio"</b><span class="small muted">Baja en el menú</span></div>
+    <div class="card"><span class="icon-badge is-lg"><img src="../assets/logo/mark.svg" alt="" width="32"></span><b>3. Abre Unblock</b><span class="small muted">Desde el ícono nuevo y activa los avisos</span></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Sugerencia de instalar (2.ª sesión)">
+  <div class="card row" style="max-width:640px"><img src="../assets/logo/mark.svg" alt="" width="48"><div class="grow"><b>Instala Unblock</b><div class="small muted">Ábrela en un toque, como cualquier app, y recibe tus recordatorios.</div></div><button class="btn btn-ghost btn-sm">Ahora no</button><button class="btn btn-primary btn-sm"><svg class="i i-sm"><use href="#i-download"/></svg>Instalar</button></div>
+</section>
+
+<section class="wf-view" data-label="Cómo se ve una notificación">
+  <div class="grid-2" style="align-items:center">
+    <div class="phone"><div class="time">7:30</div>
+      <div class="push"><img src="../assets/logo/mark.svg" alt=""><div><b>Unblock · ahora</b><p>Tu plan de hoy está listo: 10 minutos y seguimos 💪</p></div></div>
+      <div class="push"><img src="../assets/logo/mark.svg" alt=""><div><b>Unblock · ayer</b><p>¡Subiste a Writing A2.3! 🎉</p></div></div>
+    </div>
+    <div class="stack-sm"><h2 class="h3">Tipos de aviso (KB 10 §2)</h2><p class="small muted">Recordatorio diario, racha en riesgo, racha perdida, te extrañamos, cuenta regresiva, celebración. Al tocar, abre la pantalla correcta (enlace directo).</p><p class="small muted">Textos personalizados con el perfil de comunicación, sin culpa ni falsa urgencia.</p></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

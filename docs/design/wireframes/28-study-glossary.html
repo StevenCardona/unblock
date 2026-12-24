@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 28 Glosario</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .term { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: start; padding: var(--space-4); }
+  .term + .term { border-top: 1px solid var(--color-border); }
+  .term .word { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; }
+  .term-sheet { max-width: 520px; }
+</style>
+</head>
+<body data-wf="28" data-shell="app" data-nav="study">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/study/glossary</code> (filtros en la URL)</dd>
+    <dt>Datos</dt><dd><code>/api/study/*</code> (términos publicados, paginados; orden por rol y stack) · favoritos con <code>/api/saved-items/*</code></dd>
+    <dt>Acceso</dt><dd>Sesión. <b>Abierto en exploración</b> (glosario general)</dd>
+    <dt>SEO</dt><dd>Fila nueva · noindex</dd>
+    <dt>Spec</dt><dd>S31 (<code>GlossaryScreen</code>, <code>GlossaryTermSheet</code>)</dd>
+  </dl>
+  <ul class="mt-3"><li>Categorías: técnico, reuniones, correo, ágil, negocio…</li><li>🔊 del término y del ejemplo: TTS generado una vez y en caché.</li><li>Favoritos ⭐ entran al repaso espaciado.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Lista">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Glosario</h1></div></div>
+  <nav data-study-subnav="glossary"></nav>
+  <div class="filters"><div class="input-group"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Busca un término" aria-label="Buscar término"></div><select class="select" aria-label="Nivel"><option>Todos los niveles</option></select></div>
+  <div class="chip-scroll mt-3"><button class="chip is-selected">Para Frontend</button><button class="chip">Técnico</button><button class="chip">Reuniones</button><button class="chip">Correo</button><button class="chip">Ágil</button><button class="chip">Negocio</button></div>
+  <div class="card mt-4" style="padding:0">
+    <div class="term"><button class="speak-btn" aria-label="Escuchar deploy"><svg class="i"><use href="#i-volume"/></svg></button><div><span class="word en">deploy</span> <span class="badge">Técnico</span><p class="small mt-1">Desplegar: subir una versión al servidor.</p><p class="small muted en">"We'll deploy the fix after lunch."</p></div><button class="icon-btn is-on" aria-label="Favorito"><svg class="i"><use href="#i-star"/></svg></button></div>
+    <div class="term"><button class="speak-btn" aria-label="Escuchar blocker"><svg class="i"><use href="#i-volume"/></svg></button><div><span class="word en">blocker</span> <span class="badge">Ágil</span><p class="small mt-1">Algo que te impide avanzar.</p><p class="small muted en">"My only blocker is the API key."</p></div><button class="icon-btn" aria-label="Favorito"><svg class="i"><use href="#i-star"/></svg></button></div>
+    <div class="term"><button class="speak-btn" aria-label="Escuchar heads-up"><svg class="i"><use href="#i-volume"/></svg></button><div><span class="word en">heads-up</span> <span class="badge">Correo</span><p class="small mt-1">Aviso anticipado.</p><p class="small muted en">"Just a heads-up: the demo moved to Friday."</p></div><button class="icon-btn" aria-label="Favorito"><svg class="i"><use href="#i-star"/></svg></button></div>
+    <a class="term" href="#v=1" style="color:inherit;text-decoration:none"><span class="speak-btn"><svg class="i"><use href="#i-volume"/></svg></span><div><span class="word en">flaky test</span> <span class="badge">Técnico</span><p class="small mt-1">Prueba que a veces pasa y a veces falla.</p></div><svg class="i"><use href="#i-chevron-right"/></svg></a>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Ficha del término (sheet)">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Glosario</h1></div></div>
+  <div class="modal-inline term-sheet">
+    <div class="modal-body stack-sm" style="padding:var(--space-5)">
+      <div class="row-between"><div class="row"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><h2 class="h2 en">flaky test</h2></div><button class="icon-btn" aria-label="Favorito"><svg class="i"><use href="#i-star"/></svg></button></div>
+      <div class="cluster"><span class="badge">Técnico</span><span class="level-pill is-light">B1</span></div>
+      <p>Prueba automática que a veces pasa y a veces falla sin que cambie el código.</p>
+      <div class="card card-sunken card-tight row"><button class="speak-btn" aria-label="Escuchar ejemplo"><svg class="i"><use href="#i-volume"/></svg></button><p class="small en">"The pipeline failed again, but I think it's just a flaky test."</p></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost">Cerrar</button></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Exploración (abierto)" data-explore data-streak="0" data-xp="0" data-review="0">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Glosario</h1></div></div>
+  <nav data-study-subnav="glossary" data-explore></nav>
+  <div class="alert"><svg class="i"><use href="#i-info"/></svg><span>El glosario está abierto aunque no hayas hecho la prueba. Tras la prueba, lo ordenamos según tu rol y tu nivel.</span></div>
+  <div class="card mt-4" style="padding:0">
+    <div class="term"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div><span class="word en">stand-up</span> <span class="badge">Reuniones</span><p class="small mt-1">Reunión diaria corta del equipo.</p></div><button class="icon-btn" aria-label="Favorito"><svg class="i"><use href="#i-star"/></svg></button></div>
+    <div class="term"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div><span class="word en">pull request</span> <span class="badge">Técnico</span><p class="small mt-1">Solicitud para unir cambios al código principal.</p></div><button class="icon-btn" aria-label="Favorito"><svg class="i"><use href="#i-star"/></svg></button></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <div class="page-head"><div class="sk-line is-lg w-40"></div></div>
+  <div class="sk-block" style="height:48px"></div>
+  <div class="card mt-4 stack"><div class="sk-line w-60"></div><div class="sk-line w-80"></div><div class="sk-line w-40"></div><div class="sk-line w-60"></div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

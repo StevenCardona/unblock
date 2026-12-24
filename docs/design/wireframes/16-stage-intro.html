@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 16 Inicio del paso</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="16">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/map/worlds/[worldKey]/stages/[stageId]</code> → al empezar, <code>/stage-sessions/[sessionId]</code> (foco)</dd>
+    <dt>Datos</dt><dd><code>/api/stages/:stageId/sessions</code> (crear o retomar) · <code>/api/stage-sessions/*</code>; audio de frases clave con TTS en caché</dd>
+    <dt>Acceso</dt><dd><code>placement_completed</code> + <code>stage_unlocked</code>; cupo <code>daily_stages</code> (hoy sin límite)</dd>
+    <dt>SEO</dt><dd>Fila nueva (título del paso) · noindex</dd>
+    <dt>Spec</dt><dd>S23 · KB 06 §4 (fases 1 Contexto y 2 Input)</dd>
+  </dl>
+  <ul class="mt-3"><li>Guía: máximo 2 frases.</li><li>Input: diálogo, correo o mensaje con 3–5 frases clave resaltadas y guardables ⭐.</li></ul>
+</template>
+
+<section class="wf-view" data-label="1 · Contexto">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="14-world.html" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:6%"></span></div><span class="small muted">Paso 3</span></div>
+    <div class="focus-body" style="justify-content:center">
+      <span class="eyebrow">Feedback &amp; Code Review · Paso 3 de 5</span>
+      <h1 class="h1">Pedir cambios con tacto</h1>
+      <div class="card"><div class="guide"><span class="guide-portrait is-xl"><img src="../assets/guides/05-kenji.svg" alt=""></span><p class="bubble"><span class="bubble-name">Kenji · Senior Developer</span>Tu compañera abrió un PR y tienes que pedirle un cambio. Hoy reforzamos "could" y "might", que ayer te costaron.</p></div></div>
+      <div class="cluster"><span class="badge">5 ejercicios</span><span class="badge">~7 min</span><span class="skill" data-skill="W"><span class="skill-letter">W</span>Escribir</span><span class="skill" data-skill="S"><span class="skill-letter">S</span>Hablar</span></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span></span><a class="btn btn-primary btn-lg" href="#v=1">Siguiente</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="2 · Input con frases clave">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:12%"></span></div><span class="small muted">Paso 3</span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-book-open"/></svg>Modelo</span>
+      <h1 class="exercise-prompt">Así lo dice un senior en un comentario de PR</h1>
+      <div class="audio-player"><button class="audio-play" data-audio aria-label="Escuchar el modelo"><svg class="i"><use href="#i-play"/></svg></button><div class="audio-track"><div class="audio-wave" data-played="0"></div><div class="row-between"><span class="small muted">Escúchalo las veces que quieras</span><span class="micro muted mono">0:28</span></div></div></div>
+      <div class="doc"><div class="doc-head"><svg class="i i-sm"><use href="#i-code"/></svg><b>PR #482 · Add date filter to reports</b><span class="muted">· comentario</span></div>
+        <div class="doc-body en">
+          <p>Nice work on this, Laura! <mark class="key-highlight">Could you add a test</mark> for the empty state? Also, <mark class="key-highlight">it might be worth</mark> moving the date logic to a hook. <mark class="key-highlight">What do you think?</mark> <mark class="key-highlight">Happy to pair on it</mark> if that helps.</p>
+        </div>
+      </div>
+      <h2 class="h3">Frases clave</h2>
+      <div class="stack-sm">
+        <div class="key-phrase"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div class="grow"><div class="en">Could you add a test…?</div><div class="tr">¿Podrías agregar una prueba…? · pedir con cortesía</div></div><button class="icon-btn is-on" aria-label="Guardada" data-toast="success" data-toast-title="Guardada" data-toast-text="La encuentras en Estudio → Guardados."><svg class="i i-fill"><use href="#i-star"/></svg></button></div>
+        <div class="key-phrase"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div class="grow"><div class="en">It might be worth…</div><div class="tr">Valdría la pena… · sugerir sin imponer</div></div><button class="icon-btn" aria-label="Guardar"><svg class="i"><use href="#i-star"/></svg></button></div>
+        <div class="key-phrase"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div class="grow"><div class="en">What do you think?</div><div class="tr">¿Qué opinas? · abrir la conversación</div></div><button class="icon-btn" aria-label="Guardar"><svg class="i"><use href="#i-star"/></svg></button></div>
+        <div class="key-phrase"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div class="grow"><div class="en">Happy to pair on it.</div><div class="tr">Con gusto lo vemos juntos · ofrecer ayuda</div></div><button class="icon-btn" aria-label="Guardar"><svg class="i"><use href="#i-star"/></svg></button></div>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="#v=0">Atrás</a><a class="btn btn-primary btn-lg" href="17-player-listening.html">Empezar a practicar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Retomar sesión">
+  <div class="focus"><div class="focus-body" style="justify-content:center;min-height:100vh">
+    <div class="card stack" style="text-align:center;align-items:center">
+      <span class="guide-portrait is-lg"><img src="../assets/guides/05-kenji.svg" alt=""></span>
+      <h1 class="h2">¡Volviste! Retomemos donde quedamos.</h1>
+      <p class="muted">Pedir cambios con tacto · ejercicio 3 de 5</p>
+      <div class="progress is-brand" style="width:260px"><span style="--value:50%"></span></div>
+      <div class="cluster" style="justify-content:center"><a class="btn btn-ghost" href="#v=0">Empezar de nuevo</a><a class="btn btn-primary" href="19-player-reading-writing.html#v=1">Seguir</a></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Cargando (generando ejercicios)">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="14-world.html" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></a><div class="progress"><span style="--value:0%"></span></div><span></span></div>
+    <div class="focus-body"><div class="sk-line w-40"></div><div class="sk-line is-lg w-80"></div><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:180px"></div><p class="small muted text-center">Preparando tus ejercicios…</p></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Error al preparar">
+  <div class="focus"><div class="focus-body" style="justify-content:center;min-height:100vh"><div class="card error-state"><img class="empty-art" src="../assets/states/error.svg" alt=""><h1 class="h2">No pudimos preparar el paso</h1><p>No es tu culpa y no afecta tu progreso ni tu racha. Vuelve a intentarlo.</p><div class="cluster" style="justify-content:center"><a class="btn btn-ghost" href="14-world.html">Volver al mundo</a><button class="btn btn-primary"><svg class="i"><use href="#i-refresh"/></svg>Reintentar</button></div></div></div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

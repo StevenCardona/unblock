@@ -1,0 +1,144 @@
+# Data model
+
+All tables of Unblock, grouped by module. Product rules behind each table: [`knowledge-base/`](knowledge-base/README.md). Final column types and indexes are fixed by the spec that creates each table (D-57); this is the agreed shape.
+
+Conventions: snake_case; `id uuid` primary keys (v7); `created_at` / `updated_at timestamptz` (UTC) on every table (not repeated below); soft delete with `archived_at` for content; money never appears in the MVP. `user_id` always references `user.id`. Enums are Postgres enums generated from the Zod enum lists in `packages/contracts` (backend/data.md §2).
+
+---
+
+## 1. Auth (created by Better Auth)
+
+| Table | Key columns | Notes |
+| --- | --- | --- |
+| `user` | id, email, email_verified, name, image, role (`user`, `super_admin`, `content_editor`, `support`, `analyst`), banned, ban_reason, two_factor_enabled | Better Auth core + admin and two-factor plugins |
+| `session` | id, user_id, token, expires_at, ip_address, user_agent | |
+| `account` | id, user_id, provider_id (`credential`, `google`), account_id, password (hash) | One row per sign-in method |
+| `verification` | id, identifier, value, expires_at | Email OTP and reset codes |
+| `two_factor` | id, user_id, secret, backup_codes | TOTP secret and recovery codes (stored as the library does) |
+
+## 2. Profile and onboarding
+
+| Table | Key columns |
+| --- | --- |
+| `user_profiles` | user_id (PK), display_name, birth_date, country, timezone, ui_language (`es`,`en`), role, seniority, stack text[], goals text[], contexts text[], struggles text[], speaking_feeling, self_level jsonb (per skill), target_date, target_reason, daily_minutes, reminder_time, onboarding_completed_at, placement_completed_at, explore_tutorial_completed_at, reduced_motion, vacation_until, account_status (`active`,`blocked`,`deletion_pending`), deletion_requested_at |
+| `onboarding_questions` | id, key, step, type (`single`,`multi`,`open`,`slider`,`date`,`time`,`avatar`,`permission`), text_es, text_en, config jsonb (min/max, limits), editable_later, sort_order, status |
+| `onboarding_options` | id, question_id, value, label_es, label_en, icon, depends_on jsonb (e.g. stack chips by role), sort_order |
+| `onboarding_answers` | user_id, question_id, option_values text[], open_text, answered_at · unique (user_id, question_id) |
+| `avatars` | user_id (PK), config jsonb (parts and colors), source (`builder`,`ai_photo`), image_key |
+| `communication_profiles` | user_id (PK), formality, regionalisms text[], emoji_level, humor, english_ratio, correction_style, motivators text[], last_analyzed_at, texts_since_analysis |
+| `user_memories` | id, user_id, type (`fact`,`event`,`preference`,`session_summary`), content, event_date, importance (1–5), embedding vector, source_ref, archived_at |
+
+## 3. Curriculum (content, edited in admin)
+
+| Table | Key columns |
+| --- | --- |
+| `seasons` | id, cefr_level (A1…C1), sort_order, status |
+| `worlds` | id, key (e.g. `daily-standup`), season_id, theme_key, name_es, name_en, description_es, description_en, illustration_key, stages_count, sort_order, status |
+| `world_guides` | id, world_id, name, job_role, personality, illustration_key, base_lines jsonb (per moment and language) |
+| `stages` | id, world_id, sort_order, title_es, title_en, can_do_ids uuid[], allowed_template_ids uuid[], is_final_challenge, status |
+| `can_do_statements` | id, sublevel (1–15), skill, world_theme_key, text_es, text_en, source (`cefr`,`gse`,`own`) |
+| `role_scenarios` | id, world_theme_key, role, technical_level (0–3), description |
+| `tips` | id, world_theme_key, roles text[], seniority_min, seniority_max, text_es, text_en, status |
+| `error_categories` | id, key (e.g. `prepositions`), group (`grammar`,`vocabulary`,`writing`,`pronunciation`,`comprehension`,`discourse`), name_es, name_en, concept_id |
+
+## 4. Exercises and assessment
+
+| Table | Key columns |
+| --- | --- |
+| `exercise_templates` | id, type (`LISTEN_CHOICE`, …), skills jsonb (skill → weight), primary_skill, timing jsonb, rubric jsonb, prompt_key, phase (`mvp`,`f2`), status |
+| `exercises` | id, template_id, sublevel, world_theme_key, role, can_do_id, content jsonb (validated), answer_key jsonb, audio_keys text[], prompt_version_id, ai_call_id, shareable bool, times_served, rating_up, rating_down, retired_at |
+| `attempts` | id, user_id, exercise_id, context (`stage`,`review`,`placement`,`level_exam`,`practice`), context_ref_id, answer_text, answer_audio_key, transcript, scores jsonb (skill → 0–100), score_total, criteria jsonb, feedback jsonb, corrected_version, sublevel_at_attempt jsonb, duration_ms, started_at, submitted_at, graded_at, grading_status (`pending`,`graded`,`failed`), is_retry, counts_for_mastery bool |
+| `attempt_errors` | id, attempt_id, user_id, category_id, original, correction, explanation |
+| `integrity_events` | id, user_id, attempt_id, assessment_id, type (`tab_hidden`,`blur`,`paste_blocked`,`typing_anomaly`), duration_ms, severity |
+| `exercise_ratings` | user_id, exercise_id, value (+1/−1), reason · unique (user_id, exercise_id) |
+| `assessments` | id, user_id, type (`placement`,`level_exam`), skill (null for placement), status (`in_progress`,`completed`,`invalidated`,`abandoned`), sections jsonb (state per section and staircase), result jsonb, started_at, completed_at |
+| `assessment_items` | id, assessment_id, section, attempt_id, sublevel, item_order |
+
+## 5. Progress and plan
+
+| Table | Key columns |
+| --- | --- |
+| `skill_levels` | user_id, skill, sublevel, mastery, attempts_in_sublevel, calibration_attempts, calibration_moves, level_entered_at, xp_since_level_entered · PK (user_id, skill) |
+| `skill_level_history` | id, user_id, skill, from_sublevel, to_sublevel, reason (`placement`,`calibration`,`promotion`,`level_exam`,`retake`), ref_id |
+| `can_do_mastery` | user_id, can_do_id, mastery, attempts · PK |
+| `user_world_progress` | user_id, world_id, status (`locked`,`available`,`in_progress`,`completed`), current_stage_order, final_challenge_score, completed_at · PK |
+| `user_stage_progress` | user_id, stage_id, status, best_score, stars, attempts_count, in_progress_state jsonb (resume), completed_at · PK |
+| `daily_plans` | id, user_id, plan_date (user local), items jsonb (stages and review), goal_xp, earned_xp, completed bool, generated_at |
+| `error_bank` | user_id, category_id, total_count, count_14d, last_example jsonb, last_seen_at, correct_streak, status (`active`,`improving`,`mastered`) · PK |
+| `srs_items` | id, user_id, source_type (`phrase`,`error`,`saved`,`glossary`), source_ref_id, front jsonb, back jsonb, fsrs state (due, stability, difficulty, elapsed_days, scheduled_days, reps, lapses, state, last_review), suspended |
+
+## 6. Study
+
+| Table | Key columns |
+| --- | --- |
+| `concepts` | id, slug, cefr_level, skills text[], world_theme_keys text[], error_category_ids uuid[], title_es/en, body_es/en (markdown subset), examples jsonb, typical_mistakes jsonb, quiz jsonb, status (`draft`,`published`,`archived`), drafted_by_ai_call_id, approved_by, approved_at |
+| `stage_notes` | id, user_id, stage_id, attempt_ids uuid[], key_phrases jsonb, concept_ids uuid[], errors jsonb, best_answer jsonb, tip_id, created_at |
+| `glossary_terms` | id, term, category, cefr_level, roles text[], meaning_es/en, example, audio_key, example_audio_key, status |
+| `saved_items` | id, user_id, type (`word`,`phrase`,`exercise`,`attempt`,`concept`), ref_id, text, note, created_at · unique (user_id, type, ref_id, text) |
+| `concept_views` | user_id, concept_id, last_viewed_at, quiz_best_score · PK |
+
+## 7. Gamification
+
+| Table | Key columns |
+| --- | --- |
+| `xp_ledger` | id, user_id, amount, reason, ref_id, user_local_date |
+| `gem_wallets` | user_id (PK), balance (cache of transactions) |
+| `gem_transactions` | id, user_id, amount (±), reason, ref_id, admin_id (manual adjustments) |
+| `streaks` | user_id (PK), current, longest, last_active_local_date, freezes_available, last_repair_at, vacation_days_used_year |
+| `streak_events` | id, user_id, type (`extended`,`frozen`,`lost`,`repaired`,`paused`), local_date, value |
+| `quests` | id, key, rule jsonb (metric, target), reward_xp, reward_gems, min_sublevel, status |
+| `user_quests` | id, user_id, quest_id, local_date, progress, completed_at, claimed_at |
+| `achievements` | id, key, name_es/en, description_es/en, icon_key, rule jsonb, reward_gems |
+| `user_achievements` | user_id, achievement_id, earned_at · PK |
+| `store_items` | id, key, type (`avatar_part`,`streak_freeze`,`streak_repair`,`profile_bg`), price_gems, rarity, asset_key, status |
+| `user_inventory` | user_id, store_item_id, acquired_at, equipped · PK |
+
+## 8. Notifications and analytics
+
+| Table | Key columns |
+| --- | --- |
+| `notification_preferences` | user_id, type, push_enabled, email_enabled · PK |
+| `push_subscriptions` | id, user_id, endpoint, keys jsonb, user_agent, last_success_at, failed_count |
+| `notification_templates` | id, type, language, variant, title, body, status |
+| `notifications` | id, user_id, type, channel, template_id, variant, title, body, scheduled_for, sent_at, opened_at, converted_session_id, status |
+| `app_sessions` | id, user_id, started_at, ended_at, active_seconds, device (`desktop`,`mobile`), is_pwa, entry (`direct`,`notification`,`email`) |
+| `analytics_events` | id, user_id, name, properties jsonb, occurred_at (critical events only; the rest go to PostHog) |
+
+## 9. Entitlements (ready for billing, D-20)
+
+| Table | Key columns |
+| --- | --- |
+| `features` | key (PK), type (`boolean`,`quota`), description |
+| `plans` | id, key (`free`, …), name, status |
+| `plan_features` | plan_id, feature_key, enabled, limit_value, period (`day`,`month`,`lifetime`) · PK |
+| `subscriptions` | id, user_id, plan_id, status, provider, provider_ref, current_period_end, trial_ends_at |
+| `credit_ledger` | id, user_id, amount (±), reason, ref_id |
+| `usage_counters` | user_id, feature_key, period_start, used · PK |
+| `products` / `purchases` | id, key, price, currency / id, user_id, product_id, provider_ref, status |
+
+In the MVP every user resolves to plan `free` (no `subscriptions` row needed).
+
+## 10. AI
+
+| Table | Key columns |
+| --- | --- |
+| `ai_routes` | capability (PK), provider, model, params jsonb, fallback_provider, fallback_model, enabled |
+| `prompts` | id, key, version, text, output_schema_key, suggested_model, is_active, notes · unique (key, version) |
+| `ai_calls` | id, capability, provider, model, prompt_id, user_id, input_tokens, output_tokens, audio_seconds, cost_usd_estimate, latency_ms, status (`ok`,`invalid_output`,`error`,`fallback`), error_code |
+| `ai_evaluations` | id, capability, provider, model, prompt_id, cases_count, mean_abs_error, details jsonb, run_by, run_at |
+| `golden_cases` | id, capability, template_id, input jsonb, human_scores jsonb, source (`team`,`opt_in_user`) |
+| `tts_cache` | hash (PK), text, voice, provider, audio_key |
+
+## 11. Admin, privacy and settings
+
+| Table | Key columns |
+| --- | --- |
+| `app_settings` | key (PK), value jsonb, group, description, updated_by |
+| `audit_log` | id, actor_id, action, entity, entity_id, before jsonb, after jsonb, reason, ip |
+| `consents` | id, user_id, type, version, granted bool, ip, user_agent, granted_at |
+| `legal_documents` | id, type (`terms`,`privacy`), version, body_es, body_en, published_at |
+| `data_requests` | id, user_id, type (`export`,`delete`), status, requested_at, completed_at, file_key |
+
+## 12. Future (mapped, not created in the MVP)
+
+`friendships`, `leagues`, `league_members`, `shared_achievements`, `chests`, `monthly_challenges`, `guardian_consents`.

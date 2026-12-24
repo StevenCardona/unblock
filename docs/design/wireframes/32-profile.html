@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 32 Perfil</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .profile-layout { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .profile-side { position: sticky; top: calc(var(--topbar-height) + var(--space-5)); display: flex; flex-direction: column; gap: var(--space-4); }
+  .profile-main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+  .profile-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-3); padding: var(--space-6) var(--space-5) var(--space-5); border-radius: var(--radius-xl); background: var(--gradient-night); color: var(--color-night-text); }
+  .profile-card h1 { color: #fff; }
+  .profile-card .avatar-frame { width: 220px; height: 220px; border-radius: 48px; background: radial-gradient(circle at 50% 40%, rgba(132, 204, 22, .22), rgba(255, 255, 255, .06) 65%); display: grid; place-items: end center; overflow: hidden; }
+  .profile-card .avatar-frame img { width: 200px; }
+  .profile-card .cluster { justify-content: center; }
+  .stat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .stat-tiles .card b { font-family: var(--font-display); font-size: 1.75rem; display: block; }
+  .profile-side .radar { max-width: 320px; margin: 0 auto; }
+  @media (max-width: 1000px) { .profile-layout { grid-template-columns: minmax(0, 1fr); } .profile-side { position: static; } }
+  @media (max-width: 800px) { .stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .profile-card .avatar-frame { width: 170px; height: 170px; } .profile-card .avatar-frame img { width: 155px; } }
+</style>
+</head>
+<body data-wf="32" data-shell="app" data-nav="profile">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/profile</code></dd>
+    <dt>Datos</dt><dd><code>GET /api/me</code> · <code>GET /api/me/gamification</code> · <code>GET /api/me/stats</code> (estadísticas detalladas: beneficio <code>advanced_stats</code>)</dd>
+    <dt>Acceso</dt><dd>Sesión. Exploración: radar vacío con CTA. Estadísticas detalladas: estado <code>plan</code> cuando el beneficio no esté incluido</dd>
+    <dt>SEO</dt><dd>Fila <code>/profile</code> · noindex</dd>
+    <dt>Spec</dt><dd>S35 (<code>ProfileScreen</code>, <code>SkillRadar</code>, <code>StatsGrid</code>) · logros S28</dd>
+  </dl>
+  <ul class="mt-3"><li>Rango general = promedio de los índices de las 4 habilidades (informativo).</li><li>Radar con la línea de la prueba de nivel para ver el avance.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Perfil">
+  <div class="profile-layout">
+    <aside class="profile-side">
+      <div class="profile-card"><span class="avatar-frame"><img src="../assets/avatar/learner-cap.svg" alt="Tu personaje"></span><div><span class="eyebrow" style="color:var(--color-xp-bright)">Frontend · Semi-senior</span><h1 class="h1">Camila</h1></div><div class="cluster"><span class="level-pill">Rango A2</span><span class="small">Mapa A2 · desde el 12 dic 2026</span></div><div class="cluster"><a class="btn btn-on-night btn-sm" href="11-avatar.html"><svg class="i i-sm"><use href="#i-palette"/></svg>Personaje</a><a class="btn btn-on-night btn-sm" href="35-settings.html"><svg class="i i-sm"><use href="#i-settings"/></svg>Ajustes</a></div></div>
+      <div class="card"><div class="card-head"><h2 class="h3">Tus habilidades</h2><div class="legend"><span><i></i>Hoy</span><span><i style="background:none;border:2px dashed var(--color-ink-faint)"></i>Prueba</span></div></div>
+      <svg class="radar" viewBox="0 0 340 320" role="img" aria-label="Listening A2.3, Speaking A2.2, Reading B1.2, Writing A2.2">
+        <g transform="translate(170 160)">
+          <polygon class="grid-line" points="0,-110 110,0 0,110 -110,0"/><polygon class="grid-line" points="0,-73 73,0 0,73 -73,0"/><polygon class="grid-line" points="0,-37 37,0 0,37 -37,0"/>
+          <line class="axis" x1="0" y1="-110" x2="0" y2="110"/><line class="axis" x1="-110" y1="0" x2="110" y2="0"/>
+          <polygon class="area is-previous" points="0,-44 29,0 0,59 -29,0"/>
+          <polygon class="area" points="0,-44 37,0 0,59 -37,0"/>
+          <circle class="dot" cx="0" cy="-44" r="5"/><circle class="dot" cx="37" cy="0" r="5"/><circle class="dot" cx="0" cy="59" r="5"/><circle class="dot" cx="-37" cy="0" r="5"/>
+          <text x="0" y="-128" text-anchor="middle">L · Escuchar</text><text class="sub" x="0" y="-114" text-anchor="middle">A2.3</text>
+          <text x="122" y="-4">S</text><text class="sub" x="122" y="12">A2.2</text>
+          <text x="0" y="132" text-anchor="middle">R · Leer</text><text class="sub" x="0" y="148" text-anchor="middle">B1.2</text>
+          <text x="-122" y="-4" text-anchor="end">W</text><text class="sub" x="-122" y="12" text-anchor="end">A2.2</text>
+        </g>
+      </svg>
+    </div>
+    </aside>
+    <div class="profile-main">
+      <div class="stat-tiles">
+    <div class="card card-tight"><span class="small muted">Racha</span><b>🔥 12</b><span class="small muted">Mejor: 15</span></div>
+    <div class="card card-tight"><span class="small muted">XP total</span><b>2.340</b><span class="small muted">Esta semana: 310</span></div>
+    <div class="card card-tight"><span class="small muted">Gemas</span><b>💎 250</b><a class="small" href="34-store.html">Tienda</a></div>
+    <div class="card card-tight"><span class="small muted">Mundos</span><b>2 / 10</b><span class="small muted">Temporada A2</span></div>
+  </div>
+      <div class="card stack-sm"><h2 class="h3">Dominio en tu subnivel</h2>
+      <div class="skill-bar" data-skill="L"><span class="small">Escuchar A2.3</span><div class="progress"><span style="--value:68%"></span></div><b class="small">68%</b></div>
+      <div class="skill-bar" data-skill="S"><span class="small">Hablar A2.2</span><div class="progress"><span style="--value:54%"></span></div><b class="small">54%</b></div>
+      <div class="skill-bar" data-skill="R"><span class="small">Leer B1.2</span><div class="progress"><span style="--value:81%"></span></div><b class="small">81%</b></div>
+      <div class="skill-bar" data-skill="W"><span class="small">Escribir A2.2</span><div class="progress"><span style="--value:76%"></span></div><b class="small">76%</b></div>
+      <p class="micro muted">Subes de subnivel con 80% y al menos 10 intentos.</p>
+    </div>
+      <div class="card"><div class="card-head"><h2 class="h3">Logros</h2><a class="small" href="33-achievements.html">Ver todos · 4 de 12</a></div>
+    <div class="cluster" style="gap:var(--space-4)">
+      <div class="achievement"><span class="medal is-brand"><svg class="i"><use href="#i-flag"/></svg></span><span class="small">Primer paso</span></div>
+      <div class="achievement"><span class="medal is-brand"><svg class="i"><use href="#i-target"/></svg></span><span class="small">Ya sé dónde estoy</span></div>
+      <div class="achievement"><span class="medal is-streak"><svg class="i"><use href="#i-flame"/></svg></span><span class="small">Una semana</span></div>
+      <div class="achievement"><span class="medal"><svg class="i"><use href="#i-trophy"/></svg></span><span class="small">Mundo conquistado</span></div>
+      <div class="achievement is-locked"><span class="medal"><svg class="i"><use href="#i-lock"/></svg></span><span class="small">Oído fino</span></div>
+    </div>
+  </div>
+      <div class="card locked-overlay"><div class="locked-veil"><span class="lock-chip"><svg class="i i-sm"><use href="#i-lock"/></svg>Plan</span><b>Estadísticas detalladas</b><p class="small muted">Disponible en un plan futuro.</p></div>
+    <h2 class="h3">Estadísticas detalladas</h2><div class="bars mt-3" style="height:120px"><div class="bar"><span style="--h:40%"></span></div><div class="bar"><span style="--h:62%"></span></div><div class="bar"><span style="--h:55%"></span></div><div class="bar"><span style="--h:80%"></span></div><div class="bar"><span style="--h:70%"></span></div><div class="bar is-alt"><span style="--h:35%"></span></div><div class="bar is-alt"><span style="--h:28%"></span></div></div>
+  </div>
+      <p class="micro muted mt-2">El bloque bloqueado muestra el estado <code>plan</code> de <code>advanced_stats</code>; hoy, con todo gratis, se ve abierto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Exploración (sin prueba)" data-explore data-streak="0" data-xp="0" data-review="0">
+  <div class="profile-layout">
+    <aside class="profile-side">
+      <div class="profile-card"><span class="avatar-frame"><img src="../assets/avatar/learner-transparent.svg" alt="Tu personaje"></span><div><span class="eyebrow" style="color:var(--color-xp-bright)">Frontend · Semi-senior</span><h1 class="h1">Camila</h1></div><span class="small">Nivel: sin prueba</span><div class="cluster"><a class="btn btn-on-night btn-sm" href="11-avatar.html"><svg class="i i-sm"><use href="#i-palette"/></svg>Personaje</a><a class="btn btn-on-night btn-sm" href="35-settings.html"><svg class="i i-sm"><use href="#i-settings"/></svg>Ajustes</a></div></div>
+      <div class="card locked"><svg class="radar" viewBox="0 0 340 260" aria-hidden="true" style="max-width:220px"><g transform="translate(170 130)"><polygon class="grid-line" points="0,-110 110,0 0,110 -110,0"/><polygon class="grid-line" points="0,-73 73,0 0,73 -73,0"/><line class="axis" x1="0" y1="-110" x2="0" y2="110"/><line class="axis" x1="-110" y1="0" x2="110" y2="0"/></g></svg><b>Tu radar aparece con la prueba de nivel</b><p class="small">~12 minutos para conocer tu nivel en cada habilidad.</p><a class="btn btn-primary btn-sm" href="15-placement.html">Hacer la prueba</a></div>
+    </aside>
+    <div class="profile-main">
+      <div class="stat-tiles"><div class="card card-tight"><span class="small muted">Racha</span><b>0</b><span class="small muted">Empieza hoy</span></div><div class="card card-tight"><span class="small muted">XP total</span><b>0</b></div><div class="card card-tight"><span class="small muted">Gemas</span><b>💎 200</b><a class="small" href="34-store.html">Tienda</a></div><div class="card card-tight"><span class="small muted">Mundos</span><b>0 / 10</b><span class="small muted">Con candado</span></div></div>
+      <div class="card locked"><span class="icon-badge"><svg class="i"><use href="#i-lock"/></svg></span><b>Tu dominio por habilidad aparece con la prueba</b><p class="small">Ahí verás tu subnivel y cuánto te falta para subir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <div class="profile-layout">
+    <aside class="profile-side"><div class="sk-block" style="height:420px;border-radius:var(--radius-xl)"></div><div class="sk-block" style="height:340px"></div></aside>
+    <div class="profile-main"><div class="stat-tiles"><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div></div><div class="sk-block" style="height:220px"></div><div class="sk-block" style="height:160px"></div></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

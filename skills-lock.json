@@ -1,0 +1,69 @@
+{
+  "skills": {
+    "caveman": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31",
+      "installMode": "copy",
+      "skillPath": "skills/caveman/SKILL.md",
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "design-doc-mermaid": {
+      "commit": "c36d83503d2ba9c1e51638dc2d8a34758a377dea",
+      "computedHash": "964fe47363d1c14bd000215d9ad9461d8210f0ed809599abac8fc10847b0f130",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "SpillwaveSolutions/design-doc-mermaid",
+      "sourceType": "github"
+    },
+    "documentation": {
+      "commit": "80b0da77af6efaed18e8741d9905cac5b95ead08",
+      "computedHash": "094a77781b4f2fbd8c8ba82c7d67b80820657b5600a00c7dd5c90b462b226b3d",
+      "installMode": "copy",
+      "skillPath": "skills/documentation/SKILL.md",
+      "source": "mcollina/skills",
+      "sourceType": "github"
+    },
+    "documentation-and-adrs": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "893023c3ae9f2092950fdf39344a43bfb245f86018af312c86b0db0d8878762d",
+      "installMode": "copy",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "tdd": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "bffd3030bb0bf970d839dbff3e643492a45932d2a33e61edc8f193f4f69159a1",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "turborepo": {
+      "commit": "21a6c9b14c6230eb514d2f3eeceae8ae4ea1e21e",
+      "computedHash": "49bb6427015253ce5d93f15dfa6c9ade3f8528f0fbe54769b6da1e1458f058d4",
+      "installMode": "copy",
+      "skillPath": "skills/turborepo/SKILL.md",
+      "source": "vercel/turborepo",
+      "sourceType": "github"
+    },
+    "typescript-magician": {
+      "commit": "80b0da77af6efaed18e8741d9905cac5b95ead08",
+      "computedHash": "61c5ae79e5591227fa87a34e7866d3ba9080414ca0f518054e7803b5914790b9",
+      "installMode": "copy",
+      "skillPath": "skills/typescript-magician/SKILL.md",
+      "source": "mcollina/skills",
+      "sourceType": "github"
+    },
+    "writing-changelogs": {
+      "commit": "d6c17be81adad54ee9b0fc90af54e3817846011d",
+      "computedHash": "189a8b60293de1849905a73dd429dc33282a30142cbfa9229d74f8b02a7bfc95",
+      "installMode": "copy",
+      "skillPath": "plugins/technical-writer/skills/writing-changelogs/SKILL.md",
+      "source": "riekelt/technical-writer",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

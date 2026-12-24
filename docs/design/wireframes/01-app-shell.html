@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 01 App shell</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="01" data-shell="app" data-nav="map">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>Layout <code>(product)/(app)/layout.tsx</code> — envuelve /map, /study, /profile, /store, /avatar</dd>
+    <dt>Datos</dt><dd><code>GET /api/me</code> (nombre, avatar, onboarding, prueba) · <code>GET /api/me/gamification</code> (racha, gemas, XP de hoy / meta) · conteo de repaso de <code>/api/review-sessions</code></dd>
+    <dt>Acceso</dt><dd>Sesión + onboarding completo. Sin prueba → modo exploración (botón "Hacer la prueba" en la barra superior, nunca redirección)</dd>
+    <dt>SEO</dt><dd>Privado: <code>noindex</code>; el título lo pone cada página</dd>
+    <dt>Spec</dt><dd>S08 (shell), S27 (stats), S28 (gemas), S25 (conteo de repaso)</dd>
+  </dl>
+  <ul class="mt-3">
+    <li>Escritorio: barra superior oscura sin sidebar. Izquierda: logo + Mapa · Estudio. Derecha: racha, gemas, meta y menú de usuario (avatar).</li>
+    <li>Menú de usuario: Perfil, Logros, Tu personaje, Tienda, Ajustes, Cerrar sesión. Se cierra con clic fuera o <span class="kbd">Esc</span>.</li>
+    <li>Móvil (&lt; 900 px): arriba logo, racha, gemas y avatar; barra inferior con Mapa · Estudio.</li>
+    <li>El Mapa es la vista principal y va a pantalla completa (ver 12); las demás pantallas usan el contenedor de 1600 px con 32 px de margen.</li>
+    <li>Stats son enlaces: racha → Perfil, gemas → Tienda, meta → Mapa.</li>
+    <li>Skip link al enfocar con <span class="kbd">Tab</span>.</li>
+  </ul>
+</template>
+
+<section class="wf-view" data-label="Escritorio · día normal">
+  <div class="page-head"><div><span class="eyebrow">Área de contenido</span><h1 class="h1">Hola, Camila</h1><p>Cada pantalla vive aquí. La barra superior es la misma en Mapa, Estudio y en todo lo que abre el menú de usuario.</p></div></div>
+  <div class="with-rail">
+    <div class="stack">
+      <div class="card" style="min-height:320px;display:grid;place-items:center;border-style:dashed"><div class="text-center muted"><svg class="i i-xl" style="margin:0 auto 8px"><use href="#i-layers"/></svg>Contenido de la pantalla<br><span class="small">máx. 1600 px · padding 32 px (16 px en móvil)</span></div></div>
+      <div class="grid-3"><div class="card card-tight"><span class="skeleton sk-line w-60"></span><span class="skeleton sk-line mt-2"></span></div><div class="card card-tight"><span class="skeleton sk-line w-60"></span><span class="skeleton sk-line mt-2"></span></div><div class="card card-tight"><span class="skeleton sk-line w-60"></span><span class="skeleton sk-line mt-2"></span></div></div>
+    </div>
+    <aside class="rail"><div class="card" style="min-height:220px;display:grid;place-items:center;border-style:dashed"><span class="small muted">Riel derecho (400 px) — en &lt; 1100 px baja debajo</span></div></aside>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Menú de usuario abierto">
+  <div class="page-head"><div><h1 class="h1">Menú de usuario</h1><p>Se abre con el avatar de la barra superior (prueba a hacer clic arriba a la derecha).</p></div></div>
+  <div class="user-menu is-static">
+    <div class="user-menu-head"><span class="avatar"><img src="../assets/avatar/learner.svg" alt=""></span><div><b>Camila</b><div class="small muted">Mapa A2.2 · Rango A2</div></div></div>
+    <a class="user-menu-item" href="32-profile.html"><svg class="i"><use href="#i-user"/></svg>Perfil</a><a class="user-menu-item" href="33-achievements.html"><svg class="i"><use href="#i-trophy"/></svg>Logros</a><a class="user-menu-item" href="11-avatar.html"><svg class="i"><use href="#i-smile"/></svg>Tu personaje</a><a class="user-menu-item" href="34-store.html"><svg class="i"><use href="#i-bag"/></svg>Tienda</a><a class="user-menu-item" href="35-settings.html"><svg class="i"><use href="#i-settings"/></svg>Ajustes</a>
+    <hr>
+    <a class="user-menu-item" href="07-sign-in.html"><svg class="i"><use href="#i-logout"/></svg>Cerrar sesión</a>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Modo exploración (sin prueba)" data-explore data-streak="0">
+  <div class="banner banner-night mb-4"><svg class="i"><use href="#i-target"/></svg><div class="grow"><div class="title">Haz tu prueba de nivel y armamos tu camino.</div><div class="small">10–12 minutos · +50 XP y +100 gemas</div></div><div class="banner-actions"><a class="btn btn-success btn-sm" href="15-placement.html">Hacer la prueba</a></div></div>
+  <div class="page-head"><div><h1 class="h1">Hola, Camila</h1><p>Puedes recorrer todo. Lo jugable muestra un candado hasta que hagas la prueba. La barra superior muestra "Hacer la prueba".</p></div></div>
+  <div class="card" style="min-height:320px;display:grid;place-items:center;border-style:dashed"><div class="text-center muted"><svg class="i i-xl" style="margin:0 auto 8px"><use href="#i-lock"/></svg>Contenido con candados · ver 12 Mapa</div></div>
+</section>
+
+<section class="wf-view" data-label="Mensajes sobre el shell" data-xp="50">
+  <div class="banner banner-warning mb-4"><svg class="i"><use href="#i-flame"/></svg><div class="grow"><b>Se cortó tu racha, pero puedes recuperarla hoy.</b><div class="small">Tienes 31 h para repararla por 200 gemas.</div></div><div class="banner-actions"><a class="btn btn-secondary btn-sm" href="34-store.html">Reparar racha</a><button class="btn btn-ghost btn-sm">Ahora no</button></div></div>
+  <div class="page-head"><div><h1 class="h1">Meta cumplida</h1><p>El anillo de la barra superior pasa a verde con check. Los toasts aparecen abajo a la derecha (arriba de la barra inferior en móvil).</p></div></div>
+  <div class="cluster"><button class="btn btn-secondary" data-toast="success" data-toast-title="¡Meta de hoy cumplida!" data-toast-text="+5 gemas">Toast meta cumplida</button><button class="btn btn-secondary" data-toast="level" data-toast-title="Ajustamos tu nivel de Writing a A2.2" data-toast-text="Para que vayas a tu ritmo.">Toast calibración</button><button class="btn btn-secondary" data-toast="error" data-toast-title="Sin conexión" data-toast-text="Reintentaremos cuando vuelva.">Toast sin conexión</button></div>
+  <div class="toast-stack" style="position:static;margin-top:24px;width:min(380px,100%)"><div class="toast toast-success is-static"><svg class="i"><use href="#i-check-circle"/></svg><div class="grow"><div class="title">¡Meta de hoy cumplida!</div><div class="small">+5 gemas</div></div></div></div>
+</section>
+
+<section class="wf-view" data-label="Cargando (skeleton del shell)">
+  <div class="stack">
+    <span class="skeleton sk-line is-lg w-40"></span><span class="skeleton sk-line w-60"></span>
+    <div class="with-rail mt-4"><span class="skeleton sk-block" style="height:360px"></span><div class="stack"><span class="skeleton sk-block"></span><span class="skeleton sk-block"></span></div></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

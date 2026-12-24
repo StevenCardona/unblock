@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 11 Avatar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .builder { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .stage-preview { position: sticky; top: calc(var(--topbar-height) + var(--space-4)); text-align: center; background: linear-gradient(170deg, var(--color-brand-tint), var(--color-card)); }
+  .stage-preview img { width: 240px; margin: 0 auto; }
+  .piece-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-3); }
+  .piece { position: relative; border: 2px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-card); padding: 4px; cursor: pointer; }
+  .piece img { border-radius: calc(var(--radius-md) - 4px); width: 100%; }
+  .piece.is-selected { border-color: var(--color-brand); box-shadow: var(--focus-ring); }
+  .piece.is-locked img { filter: grayscale(.6); opacity: .55; }
+  .piece .gem-price, .piece .lock-chip { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); white-space: nowrap; }
+  .swatches { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+  .swatch { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--color-card); box-shadow: 0 0 0 1px var(--color-border); cursor: pointer; }
+  .swatch.is-selected { box-shadow: 0 0 0 3px var(--color-brand); }
+  @media (max-width: 900px) { .builder { grid-template-columns: minmax(0, 1fr); } .stage-preview { position: static; } .stage-preview img { width: 180px; } }
+</style>
+</head>
+<body data-wf="11" data-shell="app" data-nav="profile">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/avatar</code> (también paso 15 del onboarding)</dd>
+    <dt>Datos</dt><dd><code>/api/me/avatar</code> · <code>/api/avatar-parts</code> (guardar requiere onboarding completo)</dd>
+    <dt>Acceso</dt><dd>Sesión. Disponible en modo exploración. Ítems de tienda: comprados con gemas (<code>/store</code>)</dd>
+    <dt>SEO</dt><dd><code>avatar.metaTitle</code> · noindex</dd>
+    <dt>Spec</dt><dd>S14 (avatar) · S29 (tienda e inventario)</dd>
+  </dl>
+  <ul class="mt-3"><li>Piezas por capas (SVG flat; animación Rive en S14 [por confirmar]).</li><li>Las piezas base son gratis; las de tienda muestran precio (50–500 💎, valores de ejemplo) o candado.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Editor">
+  <div class="page-head"><div><span class="eyebrow">Perfil</span><h1 class="h1">Tu personaje</h1></div><div class="cluster"><a class="btn btn-ghost" href="32-profile.html">Cancelar</a><button class="btn btn-primary" data-toast="success" data-toast-title="Guardado" data-toast-text="Tu personaje ya está en el mapa.">Guardar</button></div></div>
+  <div class="builder">
+    <div class="card stage-preview stack"><img src="../assets/avatar/learner-transparent.svg" alt="Vista previa del personaje"><div class="cluster" style="justify-content:center"><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-refresh"/></svg>Aleatorio</button></div></div>
+    <div class="card stack">
+      <div class="tabs" role="tablist" data-tabs><button class="tab" role="tab" aria-selected="true" aria-controls="t-face">Cara</button><button class="tab" role="tab" aria-selected="false" aria-controls="t-hair">Peinado</button><button class="tab" role="tab" aria-selected="false" aria-controls="t-clothes">Ropa</button><button class="tab" role="tab" aria-selected="false" aria-controls="t-acc">Accesorios</button><button class="tab" role="tab" aria-selected="false" aria-controls="t-bg">Fondo</button></div>
+      <div class="tab-panel stack" id="t-face">
+        <span class="label">Tono de piel</span>
+        <div class="swatches"><img class="swatch" src="../assets/avatar/skin-1.svg" alt="Tono 1"><img class="swatch" src="../assets/avatar/skin-2.svg" alt="Tono 2"><img class="swatch is-selected" src="../assets/avatar/skin-3.svg" alt="Tono 3"><img class="swatch" src="../assets/avatar/skin-4.svg" alt="Tono 4"><img class="swatch" src="../assets/avatar/skin-5.svg" alt="Tono 5"></div>
+        <span class="label">Ojos y expresión</span>
+        <div class="segmented"><button class="is-active">Sonriente</button><button>Serena</button><button>Decidida</button></div>
+      </div>
+      <div class="tab-panel stack" id="t-hair" hidden>
+        <span class="label">Peinado</span>
+        <div class="piece-grid"><div class="piece"><img src="../assets/avatar/hair-1.svg" alt="Peinado 1"></div><div class="piece"><img src="../assets/avatar/hair-2.svg" alt="Peinado 2"></div><div class="piece"><img src="../assets/avatar/hair-3.svg" alt="Peinado 3"></div><div class="piece"><img src="../assets/avatar/hair-4.svg" alt="Peinado 4"></div><div class="piece"><img src="../assets/avatar/hair-5.svg" alt="Peinado 5"></div><div class="piece"><img src="../assets/avatar/hair-6.svg" alt="Peinado 6"></div><div class="piece is-selected"><img src="../assets/avatar/hair-7.svg" alt="Peinado 7"></div><div class="piece"><img src="../assets/avatar/hair-8.svg" alt="Peinado 8"></div></div>
+        <span class="label">Color del cabello</span>
+        <div class="swatches"><span class="swatch" style="background:#2b1a12"></span><span class="swatch is-selected" style="background:#4a2c1d"></span><span class="swatch" style="background:#8a5a2b"></span><span class="swatch" style="background:#d9a441"></span><span class="swatch" style="background:#9ca3af"></span><span class="swatch" style="background:#7c3aed"></span></div>
+        <p class="micro muted">Colores de pieza de ilustración (no son tokens de interfaz).</p>
+      </div>
+      <div class="tab-panel stack" id="t-clothes" hidden>
+        <span class="label">Ropa</span>
+        <div class="piece-grid"><div class="piece is-selected"><img src="../assets/items/tshirt.svg" alt="Camiseta"></div><div class="piece is-locked"><img src="../assets/items/hoodie.svg" alt="Hoodie"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>150</span></div></div>
+      </div>
+      <div class="tab-panel stack" id="t-acc" hidden>
+        <span class="label">Accesorios</span>
+        <div class="piece-grid"><div class="piece is-selected"><span class="empty-art" style="display:grid;place-items:center;aspect-ratio:1;color:var(--color-ink-faint)"><svg class="i i-lg"><use href="#i-x"/></svg></span></div><div class="piece"><img src="../assets/items/cap.svg" alt="Gorra"></div><div class="piece is-locked"><img src="../assets/items/sunglasses.svg" alt="Gafas de sol"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>120</span></div><div class="piece is-locked"><img src="../assets/items/headphones.svg" alt="Audífonos"><span class="lock-chip"><svg class="i i-sm"><use href="#i-lock"/></svg>Logro</span></div></div>
+      </div>
+      <div class="tab-panel stack" id="t-bg" hidden>
+        <span class="label">Fondo del perfil</span>
+        <div class="piece-grid"><div class="piece is-selected"><span style="display:block;aspect-ratio:1;border-radius:8px;background:var(--color-brand-tint)"></span></div><div class="piece is-locked"><img src="../assets/items/background-space.svg" alt="Espacio"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>300</span></div></div>
+      </div>
+      <div class="tip"><svg class="i"><use href="#i-bag"/></svg><span>Más piezas en la <a href="34-store.html">tienda</a>. Ítems del avatar: 50–500 💎 (KB 09 §7). Precios de ejemplo.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Ítem bloqueado · tocar">
+  <div class="page-head"><div><span class="eyebrow">Perfil</span><h1 class="h1">Tu personaje</h1></div></div>
+  <div class="modal-inline" style="max-width:420px;margin:var(--space-6) auto">
+    <div class="modal-hero" style="background:var(--color-gems-tint)"><img src="../assets/items/sunglasses.svg" alt="" width="120"></div>
+    <div class="modal-body stack-sm"><h2 class="h3">Gafas de sol</h2><p class="muted">Cómprala en la tienda para usarla con tu personaje.</p><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>100</span></div>
+    <div class="modal-foot"><button class="btn btn-ghost">Ahora no</button><a class="btn btn-primary" href="34-store.html#v=1">Ver en la tienda</a></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <div class="page-head"><div class="sk-line is-lg w-40"></div></div>
+  <div class="builder"><div class="card"><div class="sk-block" style="height:320px"></div></div><div class="card stack"><div class="sk-line w-60"></div><div class="piece-grid"><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div></div></div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

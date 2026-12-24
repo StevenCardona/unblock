@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 29 Guardados</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .saved { display: flex; flex-direction: column; gap: var(--space-3); }
+  .saved .note { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-warning-tint); font-size: var(--text-small); }
+</style>
+</head>
+<body data-wf="29" data-shell="app" data-nav="study">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/study/saved</code> (filtros en la URL)</dd>
+    <dt>Datos</dt><dd><code>/api/saved-items/*</code> (lista paginada, nota, quitar) · "Practicar otra vez" crea una sesión de práctica (<code>/practice/[sessionId]</code>)</dd>
+    <dt>Acceso</dt><dd>Sesión</dd>
+    <dt>SEO</dt><dd>Fila nueva · noindex</dd>
+    <dt>Spec</dt><dd>S32 (<code>SavedScreen</code>)</dd>
+  </dl>
+  <ul class="mt-3"><li>Tipos: palabra, frase, ejercicio, respuesta, concepto. Filtros: tipo, mundo, fecha, "con nota".</li><li>Nota personal ≤ 300 caracteres. Lo guardado entra al repaso.</li><li>Ejercicio guardado → variante nueva; respuesta mal → ejercicio enfocado en esos errores.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Lista">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Guardados</h1><p class="muted mt-1">24 cosas guardadas · entran a tu repaso</p></div></div>
+  <nav data-study-subnav="saved"></nav>
+  <div class="filters"><select class="select" aria-label="Tipo"><option>Todos los tipos</option><option>Palabras</option><option>Frases</option><option>Ejercicios</option><option>Respuestas</option><option>Conceptos</option></select><select class="select" aria-label="Mundo"><option>Todos los mundos</option></select><select class="select" aria-label="Fecha"><option>Más recientes</option></select><label class="check"><input type="checkbox"><span>Con nota</span></label></div>
+  <div class="grid-2 mt-4">
+    <div class="card saved"><div class="row-between"><span class="badge badge-brand">Frase</span><span class="small muted">Feedback &amp; Code Review · hoy</span></div><div class="row"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><b class="en">Could you add a test…?</b></div><div class="note"><svg class="i i-sm"><use href="#i-pencil"/></svg> Usarla en los PR de Laura.</div><div class="cluster"><button class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-edit"/></svg>Editar nota</button><button class="btn btn-ghost btn-sm is-danger"><svg class="i i-sm"><use href="#i-trash"/></svg>Quitar</button></div></div>
+    <div class="card saved"><div class="row-between"><span class="badge badge-warning">Respuesta</span><span class="small muted">Daily Standup · 19 dic</span></div><p class="small"><span class="en" style="text-decoration:line-through;color:var(--color-danger-text)">Yesterday I have finish the tests.</span> → <b class="en text-success">Yesterday I finished the tests.</b></p><div class="cluster"><a class="btn btn-primary btn-sm" href="17-player-listening.html"><svg class="i i-sm"><use href="#i-target"/></svg>Practicar mis errores</a><button class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-plus"/></svg>Nota</button></div></div>
+    <div class="card saved"><div class="row-between"><span class="badge">Ejercicio</span><span class="small muted">Slack &amp; Email · 15 dic</span></div><b>Escribe un correo pidiendo más plazo</b><span class="small muted">WRITE_TASK · tu puntaje: 71</span><div class="cluster"><a class="btn btn-secondary btn-sm" href="19-player-reading-writing.html#v=1"><svg class="i i-sm"><use href="#i-refresh"/></svg>Practicar otra vez</a></div></div>
+    <div class="card saved"><div class="row-between"><span class="badge badge-success">Palabra</span><span class="small muted">Glosario · 12 dic</span></div><div class="row"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><b class="en">heads-up</b></div><span class="small muted">Aviso anticipado</span></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Editar nota">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Guardados</h1></div></div>
+  <div class="modal-inline" style="max-width:480px">
+    <div class="modal-body stack-sm" style="padding:var(--space-5)"><h2 class="h3">Tu nota</h2><p class="en small muted">Could you add a test…?</p><textarea class="textarea" rows="4" data-chars="0-300" data-output="note-count">Usarla en los PR de Laura.</textarea><div class="row-between"><span class="hint">Solo tú la ves.</span><span class="counter" id="note-count"></span></div></div>
+    <div class="modal-foot"><button class="btn btn-ghost">Cancelar</button><button class="btn btn-primary" data-toast="success" data-toast-title="Nota guardada">Guardar</button></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Quitado">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Guardados</h1></div></div>
+  <nav data-study-subnav="saved"></nav>
+  <div class="toast is-static" style="max-width:440px"><svg class="i"><use href="#i-trash"/></svg><div class="grow"><b>Quitado de Guardados</b><div class="small">Ya no entra a tu repaso.</div></div></div>
+</section>
+
+<section class="wf-view" data-label="Vacío">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Guardados</h1></div></div>
+  <nav data-study-subnav="saved"></nav>
+  <div class="card empty"><img class="empty-art" src="../assets/states/empty.svg" alt=""><h2 class="h3">Aún no guardas nada</h2><p>Toca ⭐ en una frase clave, una palabra del glosario o un feedback. Lo que guardes vuelve en tu repaso.</p><a class="btn btn-primary" href="12-map.html">Ir al mapa</a></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 18 Ejercicios hablados</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .read-text { font-family: var(--font-display); font-size: 1.625rem; line-height: 1.5; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-card); border: 2px solid var(--color-border); }
+  .screen-q { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-night); color: #fff; font-size: 1.25rem; line-height: 1.5; }
+  .phase-row { display: flex; justify-content: center; gap: var(--space-2); }
+  .phase-row .badge.is-active { background: var(--color-brand); color: #fff; }
+</style>
+</head>
+<body data-wf="18">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/stage-sessions/[sessionId]</code> (foco)</dd>
+    <dt>Datos</dt><dd><code>POST /api/media/uploads</code> (URL firmada, subida directa) · <code>POST /api/me/consents/voice</code> · <code>POST /api/attempts/:attemptId/submit</code></dd>
+    <dt>Acceso</dt><dd>Sesión abierta. Cupo <code>speaking_minutes</code> al calificar voz (hoy sin límite)</dd>
+    <dt>SEO</dt><dd>— (foco)</dd>
+    <dt>Spec</dt><dd>S20 (<code>useRecorder</code>, <code>MicCheck</code>, <code>RecordButton</code>, <code>PrepCountdown</code>, <code>VoiceConsentDialog</code>)</dd>
+  </dl>
+  <ul class="mt-3"><li><code>LISTEN_ANSWER</code> y <code>SCREEN_QUESTION_SPOKEN</code>: 20 s para pensar + 45 s para responder (60 s desde B2). +10 s de preparación los primeros 7 días si se siente 😰/🥶.</li><li><code>READ_ALOUD</code>: hasta 30 s.</li><li>Máx. duración del tipo + 5 s · ≤ 2 MB. Un reintento en producción.</li><li>"No puedo hablar ahora": cambia los hablados de la sesión por escritos o de escucha; no cuenta para Speaking.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Consentimiento de voz (primera vez)">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:60%"></span></div><span></span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="modal-inline">
+        <div class="modal-hero"><span class="icon-badge is-lg"><svg class="i i-xl"><use href="#i-mic"/></svg></span></div>
+        <div class="modal-body stack-sm" style="padding:var(--space-5)">
+          <h2 class="h2">Antes de grabar tu voz</h2>
+          <ul class="stack-sm small">
+            <li class="row" style="align-items:flex-start"><svg class="i text-success"><use href="#i-check-circle"/></svg><span>Usamos tu voz solo para transcribirla y calificar tu speaking y pronunciación.</span></li>
+            <li class="row" style="align-items:flex-start"><svg class="i text-success"><use href="#i-check-circle"/></svg><span>Se guarda cifrada. El audio de práctica se borra a los 90 días; la transcripción queda en tu historial.</span></li>
+            <li class="row" style="align-items:flex-start"><svg class="i text-success"><use href="#i-check-circle"/></svg><span>No la usamos para entrenar modelos sin tu permiso aparte.</span></li>
+          </ul>
+          <a class="small" href="04-legal.html#v=1">Leer la política de datos</a>
+        </div>
+        <div class="modal-foot"><a class="btn btn-ghost" href="#v=7">No puedo hablar ahora</a><a class="btn btn-primary" href="#v=1">Acepto, seguir</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Permiso del micrófono negado">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:60%"></span></div><span></span></div>
+    <div class="focus-body">
+      <div class="alert alert-danger"><svg class="i"><use href="#i-mic-off"/></svg><span><b>El navegador bloqueó el micrófono.</b> Actívalo para hacer ejercicios hablados.</span></div>
+      <div class="card stack-sm"><h2 class="h3">Safari en iPhone</h2><ol class="small stack-sm" style="padding-left:1.2em;list-style:decimal"><li>Toca <b>aA</b> en la barra de direcciones.</li><li><b>Configuración del sitio web</b> → <b>Micrófono</b> → <b>Permitir</b>.</li><li>Vuelve y toca "Probar de nuevo".</li></ol><div class="segmented mt-2"><a class="is-active">iPhone</a><a>Android</a><a>Chrome</a><a>Firefox</a></div></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="#v=7">No puedo hablar ahora</a><a class="btn btn-primary btn-lg" href="#v=2"><svg class="i"><use href="#i-refresh"/></svg>Probar de nuevo</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="LISTEN_ANSWER · pensar (20 s)">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:60%"></span></div><span class="timer is-prep"><svg class="i i-sm"><use href="#i-lightbulb"/></svg>0:14</span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-mic"/></svg>Escucha y responde hablando</span>
+      <div class="guide"><span class="guide-portrait"><img src="../assets/guides/05-kenji.svg" alt=""></span><div class="audio-player grow"><button class="audio-play is-sm" data-audio aria-label="Escuchar la pregunta"><svg class="i"><use href="#i-play"/></svg></button><div class="audio-track"><div class="audio-wave" data-played="1"></div><span class="plays-left">Te queda <b>1</b> reproducción</span></div></div></div>
+      <h1 class="exercise-prompt">Laura te pregunta por qué pediste el cambio. Responde con tacto.</h1>
+      <div class="phase-row"><span class="badge is-active">1 · Piensa 20 s</span><span class="badge">2 · Responde 45 s</span></div>
+      <div class="recorder"><span class="rec-btn is-countdown">14</span><span class="rec-status">Piensa tu respuesta. La grabación empieza sola.</span></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="#v=7">No puedo hablar ahora</a><span></span></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Grabando (45 s)">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:60%"></span></div><span class="timer" data-countdown="45"><svg class="i i-sm"><use href="#i-mic"/></svg><span data-time>0:45</span></span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-mic"/></svg>Escucha y responde hablando</span>
+      <h1 class="exercise-prompt">Laura te pregunta por qué pediste el cambio. Responde con tacto.</h1>
+      <div class="phase-row"><span class="badge badge-success">1 · Listo</span><span class="badge is-active">2 · Responde 45 s</span></div>
+      <div class="recorder"><button class="rec-btn is-recording" aria-label="Detener grabación"><svg class="i i-fill"><use href="#i-stop"/></svg></button><div class="live-wave"></div><span class="rec-status text-danger" aria-live="polite">Grabando · 0:12</span><span class="small muted">Toca para terminar</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Subiendo / listo / volver a grabar">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:60%"></span></div><span></span></div>
+    <div class="focus-body">
+      <h1 class="exercise-prompt">Laura te pregunta por qué pediste el cambio.</h1>
+      <div class="grid-2">
+        <div class="recorder"><span class="rec-btn is-uploading"><span class="spinner"></span></span><span class="rec-status">Subiendo tu audio…</span><div class="progress is-brand" style="width:80%"><span style="--value:65%"></span></div></div>
+        <div class="recorder"><span class="rec-btn is-done"><svg class="i"><use href="#i-check"/></svg></span><span class="rec-status">Grabación lista · 0:31</span><div class="cluster" style="justify-content:center"><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-play"/></svg>Escuchar</button><button class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-refresh"/></svg>Volver a grabar</button></div></div>
+      </div>
+      <div class="alert alert-warning"><svg class="i"><use href="#i-wifi-off"/></svg><span><b>Falló la subida.</b> Reintentamos automáticamente… <button class="link-btn">Reintentar ahora</button></span></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span></span><a class="btn btn-primary btn-lg" href="20-player-feedback.html#v=0">Enviar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="SCREEN_QUESTION_SPOKEN">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:80%"></span></div><span class="timer is-prep"><svg class="i i-sm"><use href="#i-lightbulb"/></svg>0:20</span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-mic"/></svg>Lee y responde hablando</span>
+      <div class="screen-q en">"In the daily, your Team Lead asks: <b>what are you working on today and is anything blocking you?</b>"</div>
+      <div class="phase-row"><span class="badge is-active">1 · Piensa 20 s</span><span class="badge">2 · Responde 45 s</span></div>
+      <div class="recorder"><button class="rec-btn" aria-label="Grabar"><svg class="i"><use href="#i-mic"/></svg></button><span class="rec-status">La grabación empieza al terminar los 20 s</span></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="#v=7">No puedo hablar ahora</a><span></span></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="READ_ALOUD">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:40%"></span></div><span class="timer"><svg class="i i-sm"><use href="#i-clock"/></svg>0:30</span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-mic"/></svg>Lee en voz alta</span>
+      <div class="read-text en">Could you add a test for the empty state? It might be worth moving the date logic to a hook.</div>
+      <div class="row" style="justify-content:center"><button class="speak-btn" aria-label="Escuchar el modelo"><svg class="i"><use href="#i-volume"/></svg></button><span class="small muted">Escuchar cómo suena</span></div>
+      <div class="recorder"><button class="rec-btn" aria-label="Grabar"><svg class="i"><use href="#i-mic"/></svg></button><span class="rec-status">Toca y lee el texto</span></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="#v=7">No puedo hablar ahora</a><span></span></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="No puedo hablar ahora">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:60%"></span></div><span></span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="modal-inline">
+        <div class="modal-body stack-sm" style="padding:var(--space-5)"><span class="icon-badge is-lg"><svg class="i i-lg"><use href="#i-mic-off"/></svg></span><h2 class="h3">¿Sin hablar por ahora?</h2><p class="muted">Cambiamos los ejercicios hablados de esta sesión por ejercicios escritos o de escucha. Esta sesión no cuenta para tu nivel de Speaking.</p></div>
+        <div class="modal-foot"><a class="btn btn-ghost" href="#v=2">Volver</a><a class="btn btn-primary" href="19-player-reading-writing.html#v=1">Cambiar ejercicios</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

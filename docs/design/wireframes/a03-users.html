@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock admin — a03 Usuarios</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="a03" data-shell="admin" data-nav="users">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>admin <code>/users</code> · <code>/users/[userId]</code></dd>
+    <dt>Datos</dt><dd><code>/api/admin/users/*</code></dd>
+    <dt>Acceso</dt><dd><code>super_admin</code>, <code>support</code> (datos sensibles enmascarados; audio solo con motivo)</dd>
+    <dt>SEO</dt><dd>noindex</dd>
+    <dt>Spec</dt><dd>S39 · KB 11 §2.2</dd>
+  </dl>
+  <ul class="mt-3"><li>Acciones con motivo y audit log: resetear 2FA, cerrar sesiones, bloquear/desbloquear, ajustar gemas, exportar, borrar. "Ver como el usuario" [por confirmar en S39].</li></ul>
+</template>
+
+<section class="wf-view" data-label="Lista">
+  <div class="page-head"><div><h1 class="h1">Usuarios</h1><p class="muted mt-1">1.284 en total</p></div></div>
+  <div class="filters"><div class="input-group"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Correo, nombre o id" aria-label="Buscar"></div><select class="select" aria-label="Nivel"><option>Todos los niveles</option></select><select class="select" aria-label="Rol"><option>Todos los roles</option></select><select class="select" aria-label="País"><option>Todos los países</option></select><select class="select" aria-label="Actividad"><option>Activos 15 días</option></select></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Usuario</th><th>Rol</th><th>País</th><th>Mapa</th><th class="num">Racha</th><th>Último activo</th><th>Estado</th></tr></thead><tbody>
+    <tr><td><a href="#v=1"><b>Camila R.</b></a><div class="masked micro">c•••@g•••.com</div></td><td>Frontend</td><td>CO</td><td><span class="level-pill is-light">A2</span></td><td class="num">12</td><td>hoy</td><td><span class="badge badge-success">Activo</span></td></tr>
+    <tr><td><b>Usuario 8f3a</b><div class="masked micro">j•••@o•••.com</div></td><td>QA</td><td>MX</td><td><span class="level-pill is-light">B1</span></td><td class="num">0</td><td>hace 9 d</td><td><span class="badge badge-danger">Bloqueado</span></td></tr>
+    <tr><td><b>Usuario 2c71</b><div class="masked micro">l•••@h•••.com</div></td><td>Backend</td><td>AR</td><td><span class="badge">Sin prueba</span></td><td class="num">1</td><td>ayer</td><td><span class="badge badge-success">Activo</span></td></tr>
+    <tr><td><b>Usuario 90bd</b><div class="masked micro">m•••@g•••.com</div></td><td>Data / BI</td><td>PE</td><td><span class="level-pill is-light">A2</span></td><td class="num">34</td><td>hoy</td><td><span class="badge badge-warning">Borrado en 9 d</span></td></tr>
+  </tbody></table><div class="pagination"><span class="muted">1–25 de 1.284</span><div class="cluster"><button class="btn btn-secondary btn-sm" disabled>Anterior</button><button class="btn btn-secondary btn-sm">Siguiente</button></div></div></div>
+</section>
+
+<section class="wf-view" data-label="Ficha del usuario">
+  <nav class="breadcrumb"><a href="#v=0">Usuarios</a><svg class="i i-sm"><use href="#i-chevron-right"/></svg><span>Camila R.</span></nav>
+  <div class="page-head mt-3"><div class="row"><span class="avatar avatar-initials is-lg">CR</span><div><h1 class="h2">Camila R.</h1><div class="small muted"><span class="masked">c•••@g•••.com</span> · id 7a21… · CO · registro 10 dic 2026</div></div></div>
+    <div class="cluster"><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-key"/></svg>Resetear 2FA</button><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-logout"/></svg>Cerrar sesiones</button><button class="btn btn-secondary btn-sm" data-open="dlg-gems"><svg class="i i-sm"><use href="#i-gem"/></svg>Ajustar gemas</button><button class="btn btn-secondary btn-sm is-danger" data-open="dlg-block"><svg class="i i-sm"><use href="#i-lock"/></svg>Bloquear</button><button class="icon-btn" aria-label="Más acciones"><svg class="i"><use href="#i-more"/></svg></button></div></div>
+  <div class="tabs" role="tablist" data-tabs><button class="tab" role="tab" aria-selected="true" aria-controls="u-prog">Progreso</button><button class="tab" role="tab" aria-selected="false" aria-controls="u-att">Intentos</button><button class="tab" role="tab" aria-selected="false" aria-controls="u-prof">Perfil y onboarding</button><button class="tab" role="tab" aria-selected="false" aria-controls="u-sec">Sesiones y alertas</button><button class="tab" role="tab" aria-selected="false" aria-controls="u-priv">Consentimientos</button></div>
+  <div class="tab-panel mt-4" id="u-prog"><div class="grid-4"><div class="card kpi"><span class="small muted">Mapa</span><b class="h2">A2</b></div><div class="card kpi"><span class="small muted">Racha</span><b class="h2">12</b></div><div class="card kpi"><span class="small muted">Gemas</span><b class="h2">250</b></div><div class="card kpi"><span class="small muted">XP</span><b class="h2">2.340</b></div></div>
+    <div class="card mt-4"><h2 class="h3">Subniveles</h2><div class="table-wrap mt-3"><table class="table"><thead><tr><th>Habilidad</th><th>Subnivel</th><th class="num">Dominio</th><th>Calibración</th></tr></thead><tbody><tr><td>Escuchar</td><td>A2.3</td><td class="num">68%</td><td>8 / 20</td></tr><tr><td>Hablar</td><td>A2.2</td><td class="num">54%</td><td>11 / 20</td></tr><tr><td>Leer</td><td>B1.2</td><td class="num">81%</td><td>14 / 20</td></tr><tr><td>Escribir</td><td>A2.2 <span class="badge">ajustado</span></td><td class="num">76%</td><td>20 / 20</td></tr></tbody></table></div></div></div>
+  <div class="tab-panel mt-4" id="u-att" hidden><div class="table-wrap"><table class="table"><thead><tr><th>Fecha</th><th>Tipo</th><th>Paso</th><th class="num">Puntaje</th><th>Alertas</th><th></th></tr></thead><tbody><tr><td>hoy 19:10</td><td>LISTEN_ANSWER</td><td>F&amp;CR · P3</td><td class="num">81</td><td>—</td><td><button class="btn btn-ghost btn-sm" data-open="dlg-audio"><svg class="i i-sm"><use href="#i-play"/></svg>Audio</button></td></tr><tr><td>hoy 19:06</td><td>WRITE_TASK</td><td>F&amp;CR · P3</td><td class="num">74</td><td><span class="badge badge-warning">Salió de la pestaña</span></td><td><button class="btn btn-ghost btn-sm">Feedback</button></td></tr></tbody></table></div></div>
+  <div class="tab-panel mt-4" id="u-prof" hidden><div class="card"><p class="muted small">Respuestas del onboarding, memorias, perfil de comunicación (texto libre enmascarado para <code>support</code>).</p></div></div>
+  <div class="tab-panel mt-4" id="u-sec" hidden><div class="card"><p class="muted small">Sesiones y dispositivos, notificaciones enviadas, alertas de integridad.</p></div></div>
+  <div class="tab-panel mt-4" id="u-priv" hidden><div class="card"><p class="muted small">Consentimientos con versión y fecha · Exportar datos (JSON) · Borrar cuenta.</p></div></div>
+
+  <dialog class="modal" id="dlg-audio"><div class="modal-head"><h2 class="h3">Escuchar audio</h2></div><div class="modal-body stack-sm"><p class="small muted">Escuchar un audio del usuario queda registrado. Escribe el motivo.</p><textarea class="textarea" rows="3" placeholder="Ej.: el usuario reportó una calificación injusta (ticket #123)"></textarea></div><div class="modal-foot"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-close>Escuchar</button></div></dialog>
+  <dialog class="modal" id="dlg-gems"><div class="modal-head"><h2 class="h3">Ajustar gemas</h2></div><div class="modal-body stack-sm"><div class="grid-2"><div class="field"><label class="label" for="g-amt">Cantidad (+/−)</label><input class="input" id="g-amt" value="+100"></div><div class="field"><label class="label">Saldo</label><input class="input" value="250 → 350" disabled></div></div><div class="field"><label class="label" for="g-why">Motivo (obligatorio)</label><textarea class="textarea" id="g-why" rows="2"></textarea></div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" data-close>Aplicar</button></div></dialog>
+  <dialog class="modal" id="dlg-block"><div class="modal-head"><h2 class="h3">¿Bloquear a Camila R.?</h2></div><div class="modal-body stack-sm"><p class="small muted">No podrá entrar hasta que la desbloquees. Se cierran sus sesiones.</p><div class="field"><label class="label" for="b-why">Motivo (obligatorio)</label><textarea class="textarea" id="b-why" rows="2"></textarea></div></div><div class="modal-foot"><button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-danger" data-close>Bloquear</button></div></dialog>
+</section>
+
+<section class="wf-view" data-label="Sin resultados">
+  <div class="page-head"><div><h1 class="h1">Usuarios</h1></div></div>
+  <div class="filters"><div class="input-group"><svg class="i"><use href="#i-search"/></svg><input class="input" value="zzz@" aria-label="Buscar"></div></div>
+  <div class="card empty"><img class="empty-art" src="../assets/states/search.svg" alt=""><h2 class="h3">Ningún usuario coincide</h2><p>Revisa el correo o el id.</p></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

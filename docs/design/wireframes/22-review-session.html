@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 22 Sesión de repaso</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .flash { border-radius: var(--radius-xl); background: var(--color-card); border: 2px solid var(--color-border); box-shadow: 0 6px 0 var(--color-border); padding: var(--space-6) var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); align-items: center; text-align: center; }
+  .flash .card-origin { font-size: var(--text-micro); color: var(--color-ink-soft); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+  .flash .phrase { font-family: var(--font-display); font-size: 1.625rem; line-height: 1.4; }
+  .blank { display: inline-block; min-width: 120px; border-bottom: 3px solid var(--color-brand); color: var(--color-brand-text); }
+  .rating { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); font-size: var(--text-small); text-align: center; }
+  .rating span { padding: var(--space-2); border-radius: var(--radius-md); background: var(--color-sunken); }
+  .rating span.is-on { background: var(--color-success-tint); color: var(--color-success-text); font-weight: 700; }
+</style>
+</head>
+<body data-wf="22">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/review/[sessionId]</code> (foco). Se entra desde el Plan de hoy o <code>/study/review</code></dd>
+    <dt>Datos</dt><dd><code>/api/review-sessions/*</code> (crear sesión con tarjetas vencidas, responder, resumen)</dd>
+    <dt>Acceso</dt><dd><code>placement_completed</code></dd>
+    <dt>SEO</dt><dd>Fila nueva · noindex</dd>
+    <dt>Spec</dt><dd>S25 (<code>ReviewSessionScreen</code>, <code>ReviewSummary</code>) · formato hablado de S20</dd>
+  </dl>
+  <ul class="mt-3"><li>Tarjetas: frases clave, errores, guardados, palabras favoritas. Formato rota: completar, elegir, escribir, decir.</li><li>FSRS: &lt; 60 Again · 60–79 Hard · 80–94 Good · ≥ 95 Easy (no lo elige el usuario: sale del puntaje).</li><li>3 XP por tarjeta · +10 por sesión de ≥ 5 tarjetas · ≥ 5 tarjetas cuentan para la racha.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Completar">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="31-study-review.html" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:25%"></span></div><span class="small muted mono">3/8</span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="flash">
+        <span class="card-origin">Frase clave · Feedback &amp; Code Review</span>
+        <span class="small muted">Completa la frase</span>
+        <p class="phrase en">It might be <span class="blank">&nbsp;</span> moving the date logic to a hook.</p>
+        <input class="input en" style="max-width:320px;text-align:center" spellcheck="false" autocomplete="off" value="worth" aria-label="Palabra que falta">
+        <span class="small muted">"Valdría la pena…"</span>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span></span><a class="btn btn-primary btn-lg" href="#v=1">Comprobar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Resultado de tarjeta">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:25%"></span></div><span class="small muted mono">3/8</span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="flash" style="border-color:var(--color-success);box-shadow:0 6px 0 var(--color-xp-deep)">
+        <span class="card-origin">Frase clave</span>
+        <p class="phrase en">It might be <b class="text-success">worth</b> moving the date logic to a hook.</p>
+        <button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button>
+        <div class="rating w-full" aria-label="Próximo repaso"><span>Otra vez</span><span>Difícil</span><span class="is-on">Bien · en 4 días</span><span>Fácil</span></div>
+        <p class="micro muted">Cuándo vuelve la tarjeta (sale de tu puntaje). Mostrarlo: [por confirmar en S25].</p>
+      </div>
+    </div>
+    <div class="focus-foot is-correct"><div class="focus-foot-inner"><b class="text-success">¡Bien! +3 XP</b><a class="btn btn-success btn-lg" href="#v=2">Siguiente</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Elegir (error)">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="31-study-review.html" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:50%"></span></div><span class="small muted mono">5/8</span></div>
+    <div class="focus-body">
+      <div class="flash" style="align-items:stretch;text-align:left">
+        <span class="card-origin">Tu error · Preguntas con "do"</span>
+        <p class="phrase">¿Cuál es correcta?</p>
+        <div class="option-list en" data-options>
+          <button class="option"><span class="option-key">1</span>What you think about the new API?</button>
+          <button class="option"><span class="option-key">2</span>What do you think about the new API?</button>
+          <button class="option"><span class="option-key">3</span>What you are thinking about the new API?</button>
+        </div>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span></span><button class="btn btn-primary btn-lg">Comprobar</button></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Decir la frase">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="31-study-review.html" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:75%"></span></div><span class="small muted mono">7/8</span></div>
+    <div class="focus-body">
+      <div class="flash">
+        <span class="card-origin">Guardado ⭐ · Daily Standup</span>
+        <span class="small muted">Dilo en inglés</span>
+        <p class="phrase">"Estoy bloqueado por el ticket de la API."</p>
+        <div class="recorder" style="border:0;padding:0"><button class="rec-btn" aria-label="Grabar"><svg class="i"><use href="#i-mic"/></svg></button><span class="rec-status small">Toca para grabar</span></div>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="18-player-speaking.html#v=7">No puedo hablar ahora</a><span></span></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Resumen">
+  <div class="focus">
+    <div class="focus-bar"><span></span><b>Repaso de hoy</b><span></span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="card stack" style="text-align:center;align-items:center">
+        <span class="icon-badge is-lg is-xp"><svg class="i i-xl"><use href="#i-check"/></svg></span>
+        <h1 class="h1">¡Repaso listo!</h1>
+        <p class="muted">8 tarjetas · 6 bien a la primera</p>
+        <div class="cluster" style="justify-content:center"><span class="badge badge-success">+34 XP</span><span class="badge" style="background:var(--color-streak-tint);color:var(--color-streak-text)"><svg class="i i-sm"><use href="#i-flame"/></svg>Cuenta para tu racha</span></div>
+        <div class="list w-full" style="text-align:left">
+          <div class="list-item"><span class="icon-badge is-danger"><svg class="i"><use href="#i-refresh"/></svg></span><span class="grow"><span class="title en">What do you think?</span><span class="small muted d-block">Vuelve mañana</span></span></div>
+          <div class="list-item"><span class="icon-badge is-danger"><svg class="i"><use href="#i-refresh"/></svg></span><span class="grow"><span class="title en">I'm blocked by…</span><span class="small muted d-block">Vuelve mañana</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="31-study-review.html">Repaso libre</a><a class="btn btn-primary btn-lg" href="12-map.html">Volver al mapa</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Sin tarjetas pendientes">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="31-study-review.html" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></a><b>Repaso de hoy</b><span></span></div>
+    <div class="focus-body" style="justify-content:center"><div class="card empty"><img class="empty-art" src="../assets/states/done.svg" alt=""><h1 class="h2">Hoy no tienes tarjetas por repasar</h1><p>Vuelven cuando toca, para que no se te olviden. Si quieres, practica libre con un mundo o tus guardados.</p><a class="btn btn-primary" href="31-study-review.html#v=0">Repaso libre</a></div></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

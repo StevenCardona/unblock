@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 20 Feedback del ejercicio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .score { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+  .split-bars { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 180px; }
+  .diff { font-size: 1.25rem; line-height: 1.8; }
+  .diff .ok { color: var(--color-success-text); }
+  .diff .miss { color: var(--color-danger-text); text-decoration: line-through; }
+  .diff .add { background: var(--color-success-tint); color: var(--color-success-text); border-radius: 4px; padding: 0 3px; }
+</style>
+</head>
+<body data-wf="20">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/stage-sessions/[sessionId]</code> (foco)</dd>
+    <dt>Datos</dt><dd>Resultado del intento por <code>/api/attempts/*</code> (consulta con espera creciente para tipos abiertos); reintento; calificación 👍/👎</dd>
+    <dt>Acceso</dt><dd>Sesión abierta</dd>
+    <dt>SEO</dt><dd>— (foco)</dd>
+    <dt>Spec</dt><dd>S19 (<code>FeedbackPanel</code>) · S17 (calificación abierta y hablada) · ⭐ S32 · 📖 S30 · XP S27</dd>
+  </dl>
+  <ul class="mt-3"><li>Orden (KB 05 §3): puntaje y reparto → bien hecho → máx. 3 correcciones → versión corregida → pronunciación → acciones.</li><li>↻ Reintentar: producción, una vez; no cambia el puntaje del paso, da 5 XP.</li><li>Error de IA: mensaje amable, no afecta progreso.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Calificando…">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:60%"></span></div><span></span></div>
+    <div class="focus-body" style="justify-content:center"><div class="grading"><div class="grading-dots"><span></span><span></span><span></span></div><h1 class="h2">Revisando tu respuesta…</h1><p class="muted">Transcribimos tu audio y preparamos tu feedback. Puede tardar unos segundos.</p></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Automático · dictado">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:60%"></span></div><span></span></div>
+    <div class="focus-body">
+      <div class="feedback-panel">
+        <div class="feedback-top is-mid"><span class="ring" style="--p:86;--size:72px"><span class="score">86</span></span><div class="split-bars"><div class="skill-bar" data-skill="L"><span class="small">Escuchar 50%</span><div class="progress"><span style="--value:92%"></span></div><b class="small">92</b></div><div class="skill-bar" data-skill="W"><span class="small">Escribir 50%</span><div class="progress"><span style="--value:80%"></span></div><b class="small">80</b></div></div></div>
+        <div class="feedback-section"><h3>Comparación</h3><p class="diff en"><span class="ok">It might be worth moving the date logic</span> <span class="add">to a hook.</span></p><p class="small muted">Te faltó el final: "to a hook".</p></div>
+      </div>
+    </div>
+    <div class="focus-foot is-neutral"><div class="focus-foot-inner"><div><b>¡Casi perfecto! +10 XP · +5 XP por ≥ 85</b></div><a class="btn btn-primary btn-lg" href="#v=2">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Abierto · escritura con correcciones">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:80%"></span></div><span></span></div>
+    <div class="focus-body">
+      <div class="feedback-panel">
+        <div class="feedback-top is-mid"><span class="ring" style="--p:74;--size:72px"><span class="score">74</span></span><div class="grow"><b>Buen tono, unos detalles de gramática</b><div class="split-bars mt-2"><div class="skill-bar" data-skill="W"><span class="small">Escribir 100%</span><div class="progress"><span style="--value:74%"></span></div><b class="small">74</b></div></div></div></div>
+        <div class="feedback-section"><h3>Lo que hiciste bien</h3><p>Abriste con un elogio y pediste el cambio con "Could you…". Suena amable y profesional.</p></div>
+        <div class="feedback-section"><h3>3 correcciones</h3>
+          <div class="correction"><span class="from en">it might be worth to move</span><span class="to en">it might be worth moving</span><span class="why">Después de "worth" va el verbo con -ing.</span><a class="small" href="26-concept.html">📖 Ver concepto</a></div>
+          <div class="correction"><span class="from en">what you think?</span><span class="to en">What do you think?</span><span class="why">En preguntas con presente simple se usa "do".</span></div>
+          <div class="correction"><span class="from en">the date logic to a hook, what</span><span class="to en">the date logic to a hook. What</span><span class="why">Separa la sugerencia y la pregunta en dos frases.</span></div>
+        </div>
+        <div class="feedback-section"><h3>Versión corregida</h3><p class="corrected en">Hi Laura, great job with the filter! Could you add a test for the empty state, please? I think it might be worth <del>to move</del> <ins>moving</ins> the date logic to a hook. <ins>What do</ins> you think?</p></div>
+        <div class="feedback-actions"><button class="btn btn-secondary btn-sm" data-toast="success" data-toast-title="Guardado" data-toast-text="En Estudio → Guardados."><svg class="i i-sm"><use href="#i-star"/></svg>Guardar</button><a class="btn btn-secondary btn-sm" href="26-concept.html"><svg class="i i-sm"><use href="#i-book-open"/></svg>Ver concepto</a><a class="btn btn-secondary btn-sm" href="19-player-reading-writing.html#v=1"><svg class="i i-sm"><use href="#i-refresh"/></svg>Reintentar (+5 XP)</a><span class="grow"></span><button class="icon-btn" aria-label="Me gustó este ejercicio"><svg class="i"><use href="#i-thumbs-up"/></svg></button><a class="icon-btn" href="#v=4" aria-label="No me gustó este ejercicio"><svg class="i"><use href="#i-thumbs-down"/></svg></a></div>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><b>+10 XP</b><a class="btn btn-primary btn-lg" href="21-stage-results.html">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Hablado · pronunciación">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:40%"></span></div><span></span></div>
+    <div class="focus-body">
+      <div class="feedback-panel">
+        <div class="feedback-top"><span class="ring" style="--p:88;--size:72px"><span class="score">88</span></span><div class="grow"><b>¡Se te entiende muy bien!</b><div class="split-bars mt-2"><div class="skill-bar" data-skill="S"><span class="small">Hablar 100%</span><div class="progress"><span style="--value:88%"></span></div><b class="small">88</b></div></div><div class="cluster mt-2 small"><span class="badge">Precisión 90</span><span class="badge">Fluidez 84</span><span class="badge">Completitud 100</span></div></div></div>
+        <div class="feedback-section"><h3>Tu pronunciación · toca una palabra para escucharla</h3>
+          <p class="pron en">Could you add a test for the empty <span class="pron-word is-meh" tabindex="0">state</span>? It might be worth moving the date <span class="pron-word is-bad" tabindex="0">logic</span> to a hook.</p>
+          <div class="row small"><span class="pron-word is-bad">rojo</span> se entendió diferente · <span class="pron-word is-meh">amarillo</span> mejorable</div>
+          <div class="correction"><div class="row"><button class="speak-btn" aria-label="Escuchar logic"><svg class="i"><use href="#i-volume"/></svg></button><b class="en">logic</b><span class="mono small muted">/ˈlɒdʒ.ɪk/</span></div><span class="why">La "g" suena /dʒ/, como la "j" de "jazz", no como la "g" de "gato".</span></div>
+        </div>
+        <div class="feedback-section"><h3>Lo que entendimos</h3><p class="en">"Could you add a test for the empty state? It might be worth moving the date logic to a hook."</p></div>
+        <div class="feedback-actions"><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-play"/></svg>Escuchar mi audio</button><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-star"/></svg>Guardar</button><span class="grow"></span><button class="icon-btn" aria-label="Me gustó"><svg class="i"><use href="#i-thumbs-up"/></svg></button><button class="icon-btn" aria-label="No me gustó"><svg class="i"><use href="#i-thumbs-down"/></svg></button></div>
+      </div>
+    </div>
+    <div class="focus-foot is-correct"><div class="focus-foot-inner"><b class="text-success">+10 XP · +5 por ≥ 85</b><a class="btn btn-success btn-lg" href="#v=2">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="👎 con motivo">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:80%"></span></div><span></span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="modal-inline">
+        <div class="modal-head" style="padding:var(--space-5) var(--space-5) 0"><h2 class="h3">¿Qué no te gustó?</h2><p class="small muted">Opcional. Nos ayuda a mejorar los ejercicios.</p></div>
+        <div class="modal-body stack-sm" style="padding:var(--space-5)">
+          <div class="cluster"><label class="chip"><input type="checkbox" checked>La calificación no es justa</label><label class="chip"><input type="checkbox">El ejercicio no se entiende</label><label class="chip"><input type="checkbox">El audio no se oye bien</label><label class="chip"><input type="checkbox">Muy fácil o muy difícil</label><label class="chip"><input type="checkbox">Otro</label></div>
+          <textarea class="textarea" rows="3" placeholder="Cuéntanos más (opcional)"></textarea>
+          <p class="micro muted">Motivos de ejemplo [por confirmar en S19].</p>
+        </div>
+        <div class="modal-foot"><a class="btn btn-ghost" href="#v=2">Omitir</a><a class="btn btn-primary" href="#v=2">Enviar</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Error de IA">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:80%"></span></div><span></span></div>
+    <div class="focus-body" style="justify-content:center"><div class="card error-state"><img class="empty-art" src="../assets/states/error.svg" alt=""><h1 class="h2">No pudimos revisar esta respuesta</h1><p>Guardamos lo que hiciste. Esto <b>no afecta tu progreso</b> ni tu racha.</p><p class="micro">Qué pasa con el ejercicio sin calificar: [por confirmar en S17/S19].</p><div class="cluster" style="justify-content:center"><a class="btn btn-ghost" href="21-stage-results.html">Seguir con el siguiente</a><button class="btn btn-primary"><svg class="i"><use href="#i-refresh"/></svg>Intentar de nuevo</button></div></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Confirmar salir del paso">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:60%"></span></div><span></span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="modal-inline">
+        <div class="modal-body stack-sm" style="padding:var(--space-5);text-align:center;align-items:center"><span class="guide-portrait is-lg"><img src="../assets/guides/05-kenji.svg" alt=""></span><h2 class="h3">¿Seguro que quieres salir?</h2><p class="muted">Guardamos tu avance. Al volver retomas en el ejercicio 4 de 5.</p></div>
+        <div class="modal-foot"><a class="btn btn-ghost is-danger" href="14-world.html">Salir</a><a class="btn btn-primary" href="17-player-listening.html">Seguir practicando</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

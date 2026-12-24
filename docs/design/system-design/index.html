@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — Design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  /* Page-only layout of the design system document (not a product component). */
+  .ds { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+  .ds-nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: var(--space-5) var(--space-4); background: var(--gradient-night); color: var(--color-night-text); display: flex; flex-direction: column; gap: var(--space-4); }
+  .ds-nav a.ds-link { display: block; padding: 7px var(--space-3); border-radius: var(--radius-sm); color: var(--color-night-text); text-decoration: none; font-size: var(--text-small); font-weight: var(--weight-semibold); }
+  .ds-nav a.ds-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .ds-nav .ds-group { font-size: var(--text-micro); text-transform: uppercase; letter-spacing: .1em; color: var(--color-night-muted); padding: var(--space-3) var(--space-3) var(--space-1); font-weight: var(--weight-bold); }
+  .ds-main { min-width: 0; }
+  .ds-hero { padding: var(--space-8) var(--space-7) var(--space-7); background: var(--gradient-hero); color: var(--color-night-text); position: relative; overflow: hidden; }
+  .ds-hero h1 { color: #fff; max-width: 18ch; }
+  .ds-hero .lead { color: var(--color-night-text); margin-top: var(--space-3); }
+  .ds-hero-art { position: absolute; right: var(--space-7); bottom: -10px; display: flex; gap: var(--space-3); align-items: flex-end; }
+  .ds-hero-art img { width: 120px; border-radius: 50%; border: 4px solid rgba(255,255,255,.15); }
+  .ds-hero-art img:nth-child(2) { width: 150px; }
+  .ds-body { max-width: 1120px; padding: var(--space-6) var(--space-7) var(--space-8); }
+  .ds-section { padding: var(--space-7) 0 var(--space-5); border-top: 1px solid var(--color-border); scroll-margin-top: var(--space-4); }
+  .ds-section:first-child { border-top: 0; padding-top: 0; }
+  .ds-section > .h2 { margin-bottom: var(--space-2); }
+  .ds-section > .lead { margin-bottom: var(--space-5); font-size: 1rem; }
+  .ds-sub { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h3); margin: var(--space-6) 0 var(--space-3); }
+  .ds-demo { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-card); border: 1px solid var(--color-border); }
+  .ds-demo.is-page { background: var(--color-page); }
+  .ds-demo.is-night { background: var(--gradient-night); border: 0; }
+  .ds-note { margin-top: var(--space-3); font-size: var(--text-small); color: var(--color-ink-soft); }
+  .ds-note code, .ds-code { font-family: var(--font-mono); font-size: .85em; background: var(--color-sunken); padding: 1px 6px; border-radius: 5px; color: var(--color-ink); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+  .swatch { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-card); }
+  .swatch-color { height: 76px; display: flex; align-items: flex-end; padding: var(--space-2); font-weight: var(--weight-bold); font-size: var(--text-small); }
+  .swatch-meta { padding: var(--space-2) var(--space-3); font-size: var(--text-micro); line-height: 1.5; }
+  .swatch-meta b { display: block; font-size: var(--text-small); }
+  .swatch-meta code { font-family: var(--font-mono); color: var(--color-ink-soft); }
+  .type-row { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+  .type-row:last-child { border-bottom: 0; }
+  .space-row { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-small); padding: 4px 0; }
+  .space-row span:first-child { width: 120px; font-family: var(--font-mono); color: var(--color-ink-soft); }
+  .space-bar { height: 14px; border-radius: 4px; background: var(--color-brand); }
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-2); }
+  .icon-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--space-3) var(--space-2); border-radius: var(--radius-md); background: var(--color-page); font-size: var(--text-micro); color: var(--color-ink-soft); font-family: var(--font-mono); }
+  .icon-cell .i { width: 24px; height: 24px; color: var(--color-ink); }
+  .voice { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-card); font-size: var(--text-small); }
+  .voice > div { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .voice .vh { background: var(--color-sunken); font-weight: var(--weight-bold); }
+  .voice .yes { color: var(--color-success-text); }
+  .voice .no { color: var(--color-danger-text); text-decoration: line-through; text-decoration-color: rgba(196,38,43,.4); }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-3); }
+  .guide-card { text-align: center; padding: var(--space-4) var(--space-3); border-radius: var(--radius-lg); background: var(--color-card); border: 1px solid var(--color-border); }
+  .guide-card img { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto var(--space-2); }
+  .motion-demo { width: 48px; height: 48px; border-radius: 14px; background: var(--color-brand); }
+  .motion-track:hover .motion-demo, .motion-track:focus-within .motion-demo { transform: translateX(220px); }
+  .motion-track { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-page); }
+  .contrast-table td:nth-child(4), .contrast-table td:nth-child(5) { font-family: var(--font-mono); }
+  .chip-sample { display: inline-flex; width: 26px; height: 26px; border-radius: 6px; vertical-align: middle; border: 1px solid var(--color-border); }
+  @media (max-width: 1000px) { .ds { grid-template-columns: minmax(0, 1fr); } .ds-nav { position: static; height: auto; flex-direction: row; flex-wrap: wrap; } .ds-nav .ds-group { display: none; } .ds-hero, .ds-body { padding-left: var(--space-4); padding-right: var(--space-4); } .ds-hero-art { display: none; } .voice { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .type-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } .type-row .display { font-size: 2.25rem; } .voice { grid-template-columns: minmax(0, 1fr); } .ds-demo { padding: var(--space-4); } }
+</style>
+</head>
+<body>
+<div class="ds">
+  <nav class="ds-nav" aria-label="Secciones del design system">
+    <a class="brand" href="#marca"><img src="../assets/logo/mark.svg" alt="">unblock</a>
+    <a class="btn btn-on-night btn-sm" href="../wireframes/index.html"><svg class="i i-sm"><use href="#i-grid"/></svg>Ver wireframes</a>
+    <div>
+      <div class="ds-group">Fundamentos</div>
+      <a class="ds-link" href="#marca">Marca y voz</a>
+      <a class="ds-link" href="#color">Color</a>
+      <a class="ds-link" href="#contraste">Contraste AA</a>
+      <a class="ds-link" href="#tipografia">Tipografía</a>
+      <a class="ds-link" href="#espacio">Espacio, forma, sombra</a>
+      <a class="ds-link" href="#movimiento">Movimiento</a>
+      <a class="ds-link" href="#iconos">Íconos</a>
+      <a class="ds-link" href="#ilustracion">Ilustración y guías</a>
+      <div class="ds-group">Controles</div>
+      <a class="ds-link" href="#botones">Botones</a>
+      <a class="ds-link" href="#formularios">Formularios</a>
+      <a class="ds-link" href="#tarjetas-respuesta">Tarjetas de respuesta</a>
+      <a class="ds-link" href="#chips">Chips, insignias, habilidades</a>
+      <div class="ds-group">Juego</div>
+      <a class="ds-link" href="#progreso">Progreso y stats</a>
+      <a class="ds-link" href="#juego">Mapa, mundos y pasos</a>
+      <a class="ds-link" href="#recompensas">Plan, misiones, logros, tienda</a>
+      <div class="ds-group">Reproductor</div>
+      <a class="ds-link" href="#reproductor">Temporizador, audio, grabadora</a>
+      <a class="ds-link" href="#ejercicio">Textos y opciones</a>
+      <a class="ds-link" href="#feedback">Feedback</a>
+      <div class="ds-group">Estructura</div>
+      <a class="ds-link" href="#graficos">Radar y gráficos</a>
+      <a class="ds-link" href="#navegacion">Navegación</a>
+      <a class="ds-link" href="#mensajes">Mensajes y diálogos</a>
+      <a class="ds-link" href="#estados">Estados</a>
+      <a class="ds-link" href="#celebracion">Celebraciones</a>
+      <a class="ds-link" href="#tablas">Tablas (admin)</a>
+    </div>
+  </nav>
+
+  <main class="ds-main">
+    <header class="ds-hero">
+      <span class="badge badge-night">Propuesta en revisión · S06 · 2026-12-22</span>
+      <h1 class="display mt-4">Un sistema que se siente a juego, no a curso.</h1>
+      <p class="lead">Dirección <b style="color:#fff">"Noche de código"</b>: violeta eléctrico para actuar, lima para avanzar, naranja para la racha y cian para las gemas. Todo lo que ves aquí es lo que usan los wireframes y lo que S08 copiará a Tailwind y shadcn.</p>
+      <div class="cluster mt-5">
+        <span class="badge badge-night"><svg class="i"><use href="#i-check"/></svg>WCAG 2.2 AA</span>
+        <span class="badge badge-night"><svg class="i"><use href="#i-monitor"/></svg>Escritorio primero · 360 px perfecto</span>
+        <span class="badge badge-night"><svg class="i"><use href="#i-sparkles"/></svg>Movimiento reducido respetado</span>
+      </div>
+      <div class="ds-hero-art" aria-hidden="true"><img src="../assets/guides/02-tom.svg" alt=""><img src="../assets/avatar/learner.svg" alt=""><img src="../assets/guides/03-priya.svg" alt=""></div>
+    </header>
+
+    <div class="ds-body">
+
+    <!-- ═════════ MARCA ═════════ -->
+    <section class="ds-section" id="marca">
+      <h2 class="h2">Marca y voz</h2>
+      <p class="lead">"Unblock" es el <b>nombre de trabajo</b> (P-1 abierto). El logo es un placeholder de texto: símbolo de candado abierto en forma de "U" y un cursor lima que dice "dev". El logo final se pide con <a href="../prompts.md">prompts.md</a>.</p>
+      <div class="grid-3">
+        <div class="ds-demo" style="display:grid;place-items:center;"><img src="../assets/logo/wordmark.svg" alt="Unblock" width="240"></div>
+        <div class="ds-demo is-night" style="display:grid;place-items:center;"><img src="../assets/logo/wordmark-light.svg" alt="Unblock" width="240"></div>
+        <div class="ds-demo" style="display:flex;gap:var(--space-4);align-items:center;justify-content:center;"><img src="../assets/logo/mark.svg" alt="" width="64"><img src="../assets/logo/mark.svg" alt="" width="40"><img src="../assets/logo/mark.svg" alt="" width="24"></div>
+      </div>
+      <p class="ds-note">Personalidad propuesta (KB 17 §4): <b>cercana, retadora, optimista</b>. Tú, frases de menos de 15 palabras, nunca culpa ni presión falsa.</p>
+      <h3 class="ds-sub">Así sí / así no (KB 16 §7)</h3>
+      <div class="voice">
+        <div class="vh">Situación</div><div class="vh">✅ Así</div><div class="vh">❌ Así no</div>
+        <div>Paso no aprobado</div><div class="yes">"Casi. Repasemos esto y lo vuelves a intentar."</div><div class="no">"Fallaste el paso."</div>
+        <div>Racha perdida</div><div class="yes">"Se cortó tu racha, pero puedes recuperarla hoy."</div><div class="no">"Perdiste tu racha de 30 días 😢"</div>
+        <div>Error de la IA</div><div class="yes">"No pudimos calificar esta respuesta. No afecta tu progreso."</div><div class="no">"Error 500"</div>
+        <div>Llamado a la prueba</div><div class="yes">"Haz tu prueba de nivel y armamos tu camino."</div><div class="no">"Debe completar la evaluación diagnóstica."</div>
+        <div style="border-bottom:0">Subnivel subido</div><div class="yes" style="border-bottom:0">"¡Subiste a Writing A2.3! 🎉"</div><div class="no" style="border-bottom:0">"Nivel actualizado."</div>
+      </div>
+    </section>
+
+    <!-- ═════════ COLOR ═════════ -->
+    <section class="ds-section" id="color">
+      <h2 class="h2">Color</h2>
+      <p class="lead">Una sola marca (violeta). Los colores del juego tienen un significado fijo y nunca se usan como decoración. Cada color de texto tiene su versión <code class="ds-code">-text</code> que pasa AA sobre blanco y sobre su tinte.</p>
+      <h3 class="ds-sub">Marca y noche</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-brand);color:#fff">Aa</div><div class="swatch-meta"><b>Brand</b><code>--color-brand</code><br>#5B4BE6 · acción principal</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-brand-deep);color:#fff">Aa</div><div class="swatch-meta"><b>Brand deep</b><code>--color-brand-deep</code><br>#3B2DB0 · borde 3D</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-brand-tint);color:var(--color-brand-text)">Aa</div><div class="swatch-meta"><b>Brand tint</b><code>--color-brand-tint</code><br>#EEECFF · seleccionado</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-night);color:#fff">Aa</div><div class="swatch-meta"><b>Night</b><code>--color-night</code><br>#1C1846 · sidebar, héroe</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--gradient-hero);color:#fff">Aa</div><div class="swatch-meta"><b>Gradiente héroe</b><code>--gradient-hero</code><br>bienvenida, auth, banners</div></div>
+      </div>
+      <h3 class="ds-sub">Neutros</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-ink);color:#fff">Aa</div><div class="swatch-meta"><b>Ink</b><code>--color-ink</code><br>#17153A · texto</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-ink-soft);color:#fff">Aa</div><div class="swatch-meta"><b>Ink soft</b><code>--color-ink-soft</code><br>#55526F · secundario</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-ink-faint);color:#fff">Aa</div><div class="swatch-meta"><b>Ink faint</b><code>--color-ink-faint</code><br>#8E8AAE · placeholder, bordes UI</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-border)">&nbsp;</div><div class="swatch-meta"><b>Border</b><code>--color-border</code><br>#E4E2F0</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-sunken)">&nbsp;</div><div class="swatch-meta"><b>Sunken</b><code>--color-sunken</code><br>#EFEEF7 · pistas, inputs</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-page)">&nbsp;</div><div class="swatch-meta"><b>Page</b><code>--color-page</code><br>#F6F5FB · fondo</div></div>
+      </div>
+      <h3 class="ds-sub">Monedas del juego y semánticos</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-xp);color:var(--color-on-success)"><svg class="i"><use href="#i-bolt"/></svg>&nbsp;XP</div><div class="swatch-meta"><b>XP / éxito</b><code>--color-xp</code><br>#84CC16 · texto #3F7A0C</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-streak);color:#fff"><svg class="i"><use href="#i-flame"/></svg>&nbsp;Racha</div><div class="swatch-meta"><b>Racha</b><code>--color-streak</code><br>#F97316 · texto #C2410C</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-gems);color:#fff"><svg class="i"><use href="#i-gem"/></svg>&nbsp;Gemas</div><div class="swatch-meta"><b>Gemas</b><code>--color-gems</code><br>#06B6D4 · texto #0E7490</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-star);color:var(--color-ink)"><svg class="i"><use href="#i-star"/></svg>&nbsp;Estrella</div><div class="swatch-meta"><b>Estrellas</b><code>--color-star</code><br>#FBBF24</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-warning);color:var(--color-ink)">Aviso</div><div class="swatch-meta"><b>Warning</b><code>--color-warning</code><br>#F59E0B · texto #A84E05</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-danger);color:#fff">Error</div><div class="swatch-meta"><b>Danger</b><code>--color-danger</code><br>#D42F35 · texto #C4262B</div></div>
+      </div>
+      <h3 class="ds-sub">Habilidades (siempre letra + color + nombre)</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-skill-l);color:#fff"><svg class="i"><use href="#i-headphones"/></svg>&nbsp;L</div><div class="swatch-meta"><b>Listening</b>#2563EB · texto #1D5FD8</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-skill-s);color:#fff"><svg class="i"><use href="#i-mic"/></svg>&nbsp;S</div><div class="swatch-meta"><b>Speaking</b>#DB2777 · texto #BE1D6B</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-skill-r);color:#fff"><svg class="i"><use href="#i-book-open"/></svg>&nbsp;R</div><div class="swatch-meta"><b>Reading</b>#0D9488 · texto #0B7A70</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--color-skill-w);color:#fff"><svg class="i"><use href="#i-pencil"/></svg>&nbsp;W</div><div class="swatch-meta"><b>Writing</b>#D97706 · texto #A65A00</div></div>
+      </div>
+      <p class="ds-note">Tema oscuro: <b>fuera de esta propuesta</b> (decisión de S06). La sidebar y los héroes ya son oscuros; el contenido es claro para sesiones largas.</p>
+    </section>
+
+    <section class="ds-section" id="contraste">
+      <h2 class="h2">Contraste AA verificado</h2>
+      <p class="lead">Calculado con la fórmula WCAG 2.x (script del 2026-12-22). Texto normal ≥ 4.5:1; texto grande y partes de UI ≥ 3:1.</p>
+      <div class="table-wrap">
+        <table class="table contrast-table">
+          <thead><tr><th>Par</th><th>Muestra</th><th>Texto / fondo</th><th class="num">Ratio</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>Texto / tarjeta</td><td><span style="color:var(--color-ink);font-weight:700">Aa</span></td><td>#17153A / #FFFFFF</td><td class="num">17.43</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Texto secundario / página</td><td><span style="color:var(--color-ink-soft);font-weight:700">Aa</span></td><td>#55526F / #F6F5FB</td><td class="num">6.86</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Blanco / botón primario</td><td><span class="chip-sample" style="background:var(--color-brand)"></span></td><td>#FFFFFF / #5B4BE6</td><td class="num">5.84</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Enlace / tarjeta</td><td><span style="color:var(--color-brand-text);font-weight:700">Aa</span></td><td>#4F3FD6 / #FFFFFF</td><td class="num">6.97</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Tinta / botón lima</td><td><span class="chip-sample" style="background:var(--color-xp)"></span></td><td>#1A2E05 / #84CC16</td><td class="num">7.40</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Éxito / su tinte</td><td><span class="badge badge-success">Bien</span></td><td>#3F7A0C / #EEF9DC</td><td class="num">4.80</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Racha / su tinte</td><td><span class="badge badge-streak">12</span></td><td>#C2410C / #FFF1E6</td><td class="num">4.68</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Gemas / su tinte</td><td><span class="badge badge-gems">250</span></td><td>#0E7490 / #E3F8FC</td><td class="num">4.87</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Aviso / su tinte</td><td><span class="badge badge-warning">Pronto</span></td><td>#A84E05 / #FFF6DB</td><td class="num">5.18</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Error / su tinte</td><td><span class="badge badge-danger">Error</span></td><td>#C4262B / #FDECEC</td><td class="num">5.02</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Blanco / botón peligro</td><td><span class="chip-sample" style="background:var(--color-danger)"></span></td><td>#FFFFFF / #D42F35</td><td class="num">4.93</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Habilidades L · S · R · W / tarjeta</td><td><span class="skill"><span class="skill-letter">L</span></span></td><td>#1D5FD8 · #BE1D6B · #0B7A70 · #A65A00</td><td class="num">5.71 · 5.87 · 5.21 · 5.14</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Texto sidebar / noche</td><td><span class="chip-sample" style="background:var(--color-night)"></span></td><td>#D7D4F5 / #1C1846</td><td class="num">11.53</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Texto tenue sidebar / noche</td><td><span class="chip-sample" style="background:var(--color-night)"></span></td><td>#A29DD6 / #1C1846</td><td class="num">6.57</td><td><span class="badge badge-success">AA ✓</span></td></tr>
+            <tr><td>Borde fuerte / tarjeta (UI)</td><td><span class="chip-sample" style="background:var(--color-border-strong)"></span></td><td>#8E8AAE / #FFFFFF</td><td class="num">3.28</td><td><span class="badge badge-success">≥ 3 ✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═════════ TIPOGRAFÍA ═════════ -->
+    <section class="ds-section" id="tipografia">
+      <h2 class="h2">Tipografía</h2>
+      <p class="lead"><b>Space Grotesk</b> para títulos y números (geométrica, con guiño técnico). <b>Inter</b> para todo el texto. <b>JetBrains Mono</b> solo para códigos, atajos y temporizadores. En código se cargan con <code class="ds-code">next/font</code>.</p>
+      <div class="ds-demo">
+        <div class="type-row"><span class="small muted">Display · 48/52</span><span class="display">Desbloquea tu inglés</span></div>
+        <div class="type-row"><span class="small muted">H1 · 32/38</span><span class="h1">Tu plan de hoy</span></div>
+        <div class="type-row"><span class="small muted">H2 · 24/31</span><span class="h2">Daily Standup</span></div>
+        <div class="type-row"><span class="small muted">H3 · 18/25</span><span class="h3">Misiones del día</span></div>
+        <div class="type-row"><span class="small muted">Body · 16/25</span><span>Un buen update de daily dura menos de un minuto: qué hiciste, qué harás y qué te bloquea.</span></div>
+        <div class="type-row"><span class="small muted">Ejercicio (EN) · 20</span><span class="en">"I'm blocked by the login bug, so I'll pair with Ana after the call."</span></div>
+        <div class="type-row"><span class="small muted">Small · 14/20</span><span class="small">Se guarda ejercicio a ejercicio. Puedes salir y retomar.</span></div>
+        <div class="type-row"><span class="small muted">Micro · 12 (insignias)</span><span class="eyebrow">Mundo 2 · Temporada A2</span></div>
+        <div class="type-row"><span class="small muted">Número · 28</span><span class="number">1.240 XP</span></div>
+        <div class="type-row"><span class="small muted">Mono</span><span class="mono">0:42 · Enter · B1.2</span></div>
+      </div>
+    </section>
+
+    <!-- ═════════ ESPACIO ═════════ -->
+    <section class="ds-section" id="espacio">
+      <h2 class="h2">Espacio, forma y sombra</h2>
+      <p class="lead">Base de 4 px. Radios generosos (juego), sombras suaves para tarjetas y un <b>borde 3D de 4 px</b> bajo botones y tarjetas de respuesta: al presionar, el elemento "se hunde".</p>
+      <div class="grid-2">
+        <div class="ds-demo">
+          <div class="space-row"><span>space-1 · 4</span><span class="space-bar" style="width:4px"></span></div>
+          <div class="space-row"><span>space-2 · 8</span><span class="space-bar" style="width:8px"></span></div>
+          <div class="space-row"><span>space-3 · 12</span><span class="space-bar" style="width:12px"></span></div>
+          <div class="space-row"><span>space-4 · 16</span><span class="space-bar" style="width:16px"></span></div>
+          <div class="space-row"><span>space-5 · 24</span><span class="space-bar" style="width:24px"></span></div>
+          <div class="space-row"><span>space-6 · 32</span><span class="space-bar" style="width:32px"></span></div>
+          <div class="space-row"><span>space-7 · 48</span><span class="space-bar" style="width:48px"></span></div>
+          <div class="space-row"><span>space-8 · 64</span><span class="space-bar" style="width:64px"></span></div>
+        </div>
+        <div class="ds-demo is-page">
+          <div class="grid-2">
+            <div class="card card-tight" style="border-radius:var(--radius-sm)"><b class="small">radius-sm · 8</b><p class="micro muted">chips pequeños, teclas</p></div>
+            <div class="card card-tight" style="border-radius:var(--radius-md)"><b class="small">radius-md · 12</b><p class="micro muted">controles</p></div>
+            <div class="card card-tight"><b class="small">radius-lg · 18</b><p class="micro muted">tarjetas</p></div>
+            <div class="card card-tight" style="border-radius:var(--radius-xl)"><b class="small">radius-xl · 28</b><p class="micro muted">diálogos, héroes</p></div>
+            <div class="card card-tight" style="box-shadow:var(--shadow-card)"><b class="small">shadow-card</b></div>
+            <div class="card card-tight" style="box-shadow:var(--shadow-raised)"><b class="small">shadow-raised</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="ds-note">Contenedor de contenido máx. 1600 px (el Mapa va a pantalla completa) · barra superior 64 px · sidebar 248 px solo en el admin · barra inferior móvil 68 px · objetivos táctiles ≥ 44 px.</p>
+    </section>
+
+    <!-- ═════════ MOVIMIENTO ═════════ -->
+    <section class="ds-section" id="movimiento">
+      <h2 class="h2">Movimiento</h2>
+      <p class="lead">Rápido y con rebote al confirmar; nunca bloquea. Las celebraciones duran ≤ 2,4 s y se pueden saltar. Con <code class="ds-code">prefers-reduced-motion</code> o "Animaciones reducidas" todo se vuelve instantáneo y la celebración es una insignia estática.</p>
+      <div class="grid-2">
+        <div class="ds-demo stack-sm">
+          <div class="row-between small"><span><b>instant</b> · 90 ms</span><span class="muted">presionar botón</span></div>
+          <div class="row-between small"><span><b>fast</b> · 160 ms</span><span class="muted">hover, foco, chips</span></div>
+          <div class="row-between small"><span><b>base</b> · 240 ms</span><span class="muted">diálogos, toasts</span></div>
+          <div class="row-between small"><span><b>slow</b> · 420 ms</span><span class="muted">barras de progreso</span></div>
+          <div class="row-between small"><span><b>celebration</b> · 2400 ms</span><span class="muted">máximo 3 s (KB 09 §9)</span></div>
+        </div>
+        <div class="ds-demo stack">
+          <div class="motion-track" tabindex="0"><div class="motion-demo" style="transition:transform var(--duration-slow) var(--ease-spring)"></div></div>
+          <p class="small muted">Pasa el mouse o enfoca: <code class="ds-code">--ease-spring</code>.</p>
+          <label class="switch"><input type="checkbox" data-reduce-motion><span class="small"><b>Simular "Animaciones reducidas"</b> en toda la página</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ ÍCONOS ═════════ -->
+    <section class="ds-section" id="iconos">
+      <h2 class="h2">Íconos</h2>
+      <p class="lead">Línea de 2 px, esquinas redondeadas, heredan <code class="ds-code">currentColor</code>. En código: <b>lucide-react</b> (mismo lenguaje). Tamaños 16 · 20 · 24 · 32.</p>
+      <div class="ds-demo"><div class="icon-grid" id="icon-grid"></div></div>
+    </section>
+
+    <!-- ═════════ ILUSTRACIÓN ═════════ -->
+    <section class="ds-section" id="ilustracion">
+      <h2 class="h2">Ilustración flat y guías</h2>
+      <p class="lead">Formas planas, sin contornos, una sombra suave por objeto, colores de la paleta. Los mundos son "islas" con un ícono; las guías y el avatar son bustos. Todo es placeholder SVG: el arte final sale de <a href="../prompts.md">prompts.md</a>. Nombres de las guías <b>provisionales</b> (<a href="../guides.md">guides.md</a>, P-2).</p>
+      <div class="guide-grid">
+        <div class="guide-card"><img src="../assets/guides/01-maya.svg" alt=""><b>Maya</b><p class="micro muted">HR · First Day</p></div>
+        <div class="guide-card"><img src="../assets/guides/02-tom.svg" alt=""><b>Tom</b><p class="micro muted">Scrum Master · Daily</p></div>
+        <div class="guide-card"><img src="../assets/guides/03-priya.svg" alt=""><b>Priya</b><p class="micro muted">QA Lead · Tickets</p></div>
+        <div class="guide-card"><img src="../assets/guides/04-daniel.svg" alt=""><b>Daniel</b><p class="micro muted">Team Lead · Slack</p></div>
+        <div class="guide-card"><img src="../assets/guides/05-kenji.svg" alt=""><b>Kenji</b><p class="micro muted">Senior Dev · Review</p></div>
+        <div class="guide-card"><img src="../assets/guides/06-amara.svg" alt=""><b>Amara</b><p class="micro muted">Product Owner · Client</p></div>
+        <div class="guide-card"><img src="../assets/guides/07-lena.svg" alt=""><b>Lena</b><p class="micro muted">PM · Demo</p></div>
+        <div class="guide-card"><img src="../assets/guides/08-marcus.svg" alt=""><b>Marcus</b><p class="micro muted">Eng. Manager · 1:1</p></div>
+        <div class="guide-card"><img src="../assets/guides/09-chloe.svg" alt=""><b>Chloe</b><p class="micro muted">SRE · Incidents</p></div>
+        <div class="guide-card"><img src="../assets/guides/10-omar.svg" alt=""><b>Omar</b><p class="micro muted">Recruiter · Interview</p></div>
+      </div>
+      <h3 class="ds-sub">Mundos</h3>
+      <div class="ds-demo is-page"><div class="cluster" style="gap:var(--space-4);justify-content:space-between">
+        <img src="../assets/worlds/01-first-day.svg" width="84" alt="First Day"><img src="../assets/worlds/02-daily-standup.svg" width="84" alt="Daily Standup"><img src="../assets/worlds/03-tickets-bugs.svg" width="84" alt="Tickets & Bugs"><img src="../assets/worlds/04-slack-email.svg" width="84" alt="Slack & Email"><img src="../assets/worlds/05-feedback-review.svg" width="84" alt="Feedback & Code Review"><img src="../assets/worlds/06-client-meeting.svg" width="84" alt="Client Meeting"><img src="../assets/worlds/07-demo-presentation.svg" width="84" alt="Demo & Presentation"><img src="../assets/worlds/08-one-on-one.svg" width="84" alt="1:1 & Career"><img src="../assets/worlds/09-incidents.svg" width="84" alt="Incidents"><img src="../assets/worlds/10-job-interview.svg" width="84" alt="Job Interview">
+      </div></div>
+      <h3 class="ds-sub">Estados ilustrados</h3>
+      <div class="ds-demo"><div class="cluster" style="gap:var(--space-5);justify-content:space-around">
+        <figure class="text-center"><img src="../assets/states/empty.svg" width="120" alt=""><figcaption class="micro muted">vacío</figcaption></figure>
+        <figure class="text-center"><img src="../assets/states/search.svg" width="120" alt=""><figcaption class="micro muted">sin resultados</figcaption></figure>
+        <figure class="text-center"><img src="../assets/states/offline.svg" width="120" alt=""><figcaption class="micro muted">sin conexión</figcaption></figure>
+        <figure class="text-center"><img src="../assets/states/error.svg" width="120" alt=""><figcaption class="micro muted">error</figcaption></figure>
+        <figure class="text-center"><img src="../assets/states/lock.svg" width="120" alt=""><figcaption class="micro muted">bloqueado</figcaption></figure>
+        <figure class="text-center"><img src="../assets/states/done.svg" width="120" alt=""><figcaption class="micro muted">todo listo</figcaption></figure>
+      </div></div>
+    </section>
+
+    <!-- ═════════ BOTONES ═════════ -->
+    <section class="ds-section" id="botones">
+      <h2 class="h2">Botones</h2>
+      <p class="lead">Un solo primario por vista. Los botones tienen relieve: al presionar bajan 4 px. Verbos claros: "Continuar", "Comprobar", "Ver mi camino".</p>
+      <div class="ds-demo stack">
+        <div class="cluster">
+          <button class="btn btn-primary">Continuar <svg class="i"><use href="#i-arrow-right"/></svg></button>
+          <button class="btn btn-success">Comprobar</button>
+          <button class="btn btn-secondary">Ver concepto</button>
+          <button class="btn btn-ghost">Saltar</button>
+          <button class="btn btn-danger">Borrar mi cuenta</button>
+          <button class="btn btn-primary" disabled>Desactivado</button>
+          <button class="btn btn-primary is-loading">Guardando</button>
+        </div>
+        <div class="cluster">
+          <button class="btn btn-primary btn-lg">Empezar paso</button>
+          <button class="btn btn-primary">Normal</button>
+          <button class="btn btn-primary btn-sm">Pequeño</button>
+          <button class="btn btn-secondary btn-icon" aria-label="Reproducir"><svg class="i"><use href="#i-volume"/></svg></button>
+          <button class="btn btn-secondary btn-icon btn-sm" aria-label="Guardar"><svg class="i"><use href="#i-star"/></svg></button>
+          <button class="icon-btn" aria-label="Más"><svg class="i"><use href="#i-more"/></svg></button>
+          <button class="icon-btn is-on" aria-label="Guardado"><svg class="i"><use href="#i-star"/></svg></button>
+          <button class="btn btn-ghost is-danger btn-sm"><svg class="i"><use href="#i-trash"/></svg>Quitar</button>
+        </div>
+        <div style="max-width:420px"><button class="btn btn-google btn-block btn-lg"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar con Google</button></div>
+      </div>
+      <div class="ds-demo is-night mt-3"><div class="cluster"><button class="btn btn-primary">Primario sobre noche</button><button class="btn btn-on-night">Secundario sobre noche</button><button class="btn btn-success">Ver mi camino</button></div></div>
+      <p class="ds-note">Estados obligatorios: hover · foco visible (anillo de 2 px violeta con separación blanca) · presionado · desactivado · cargando. Prueba con <span class="kbd">Tab</span>.</p>
+    </section>
+
+    <!-- ═════════ FORMULARIOS ═════════ -->
+    <section class="ds-section" id="formularios">
+      <h2 class="h2">Formularios</h2>
+      <p class="lead">Etiqueta siempre visible, ayuda debajo, error con ícono y texto (nunca solo rojo). Al enviar con errores aparece un resumen arriba con enlaces a cada campo.</p>
+      <div class="grid-2">
+        <div class="ds-demo stack">
+          <div class="field"><label class="label" for="f-email">Correo</label><div class="input-group"><svg class="i"><use href="#i-mail"/></svg><input class="input" id="f-email" type="email" placeholder="tu@correo.com"></div></div>
+          <div class="field"><label class="label" for="f-pass">Contraseña</label><div class="input-group"><svg class="i"><use href="#i-lock"/></svg><input class="input" id="f-pass" type="password" data-strength="ds-strength" placeholder="Mínimo 10 caracteres"><button class="icon-btn input-action" type="button" aria-label="Mostrar contraseña"><svg class="i"><use href="#i-eye"/></svg></button></div><div class="strength" id="ds-strength" data-level="0"><span></span><span></span><span></span><span></span></div><span class="hint" id="ds-strength-label">Mínimo 10 caracteres</span></div>
+          <div class="field has-error"><label class="label" for="f-name">¿Cómo quieres que te llamemos?</label><input class="input" id="f-name" value="C" aria-describedby="f-name-err"><span class="field-error" id="f-name-err"><svg class="i i-sm"><use href="#i-alert"/></svg>Escribe entre 2 y 30 caracteres.</span></div>
+          <div class="field is-valid"><label class="label" for="f-ok">Nombre</label><input class="input" id="f-ok" value="Camila"></div>
+          <div class="field"><label class="label" for="f-country">País</label><select class="select" id="f-country"><option>Colombia</option><option>México</option><option>Argentina</option><option>Otro</option></select></div>
+          <div class="grid-2"><div class="field"><label class="label" for="f-date">Fecha</label><input class="input" id="f-date" type="date" value="2027-01-15"></div><div class="field"><label class="label" for="f-time">Hora</label><input class="input" id="f-time" type="time" value="19:30"></div></div>
+          <div class="field"><label class="label" for="f-search">Buscar</label><div class="input-group"><svg class="i"><use href="#i-search"/></svg><input class="input" id="f-search" type="search" placeholder="Busca un término: blocker, deploy…"></div></div>
+        </div>
+        <div class="ds-demo stack">
+          <div class="field"><span class="label">Código de verificación</span><div class="otp" aria-label="Código de 6 dígitos"><input inputmode="numeric" maxlength="1" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" aria-label="Dígito 3"><span class="otp-gap"></span><input inputmode="numeric" maxlength="1" aria-label="Dígito 4"><input inputmode="numeric" maxlength="1" aria-label="Dígito 5"><input inputmode="numeric" maxlength="1" aria-label="Dígito 6"></div><span class="hint">Vence en 10 minutos.</span></div>
+          <div class="field"><label class="label" for="f-about">Cuéntanos un poco de ti <span class="optional">(opcional)</span></label><textarea class="textarea" id="f-about" data-chars="20-600" data-output="f-about-count" placeholder="Hi! I'm a frontend developer…"></textarea><span class="counter" id="f-about-count"></span></div>
+          <label class="check"><input type="checkbox" checked><span>Acepto los <a href="#">términos y condiciones</a></span></label>
+          <label class="check"><input type="checkbox"><span>Soy mayor de 18 años</span></label>
+          <div class="cluster"><label class="radio"><input type="radio" name="r1" checked><span>Push</span></label><label class="radio"><input type="radio" name="r1"><span>Correo</span></label></div>
+          <label class="switch"><input type="checkbox" checked><span>Recordatorio diario</span></label>
+          <label class="switch"><input type="checkbox" disabled><span class="muted">Desactivado</span></label>
+          <div class="error-summary" role="alert"><b>Revisa 2 campos</b><ul><li><a href="#f-name">Nombre: escribe entre 2 y 30 caracteres</a></li><li><a href="#f-pass">Contraseña: mínimo 10 caracteres</a></li></ul></div>
+        </div>
+      </div>
+      <h3 class="ds-sub">Slider 1–5 con "puedo…" (onboarding, pregunta 11)</h3>
+      <div class="ds-demo">
+        <div class="row mb-2"><span class="skill" data-skill="L"><span class="skill-letter">L</span>Escuchar</span></div>
+        <div class="slider-scale" role="radiogroup" aria-label="Escuchar">
+          <label><input type="radio" name="sl"><b>1</b>Palabras sueltas</label>
+          <label><input type="radio" name="sl"><b>2</b>Frases lentas</label>
+          <label><input type="radio" name="sl" checked><b>3</b>Conversación clara</label>
+          <label><input type="radio" name="sl"><b>4</b>Reuniones con acentos</label>
+          <label><input type="radio" name="sl"><b>5</b>Casi todo</label>
+        </div>
+        <div class="slider-caption">Puedo seguir una conversación de trabajo si es clara.</div>
+      </div>
+    </section>
+
+    <!-- ═════════ TARJETAS DE RESPUESTA ═════════ -->
+    <section class="ds-section" id="tarjetas-respuesta">
+      <h2 class="h2">Tarjetas de respuesta</h2>
+      <p class="lead"><b>single</b>: tarjetas grandes con ícono. <b>multi</b>: chips con límite visible ("2 de 3"). El estado seleccionado nunca depende solo del color: lleva check.</p>
+      <div class="ds-demo stack">
+        <div class="choice-grid" role="radiogroup" aria-label="Experiencia">
+          <label class="choice"><input type="radio" name="sen"><span class="choice-icon">🎓</span><span>Estudiante</span><span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+          <label class="choice"><input type="radio" name="sen"><span class="choice-icon">🌱</span><span>Junior<span class="choice-desc">0–2 años</span></span><span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+          <label class="choice"><input type="radio" name="sen" checked><span class="choice-icon">🚀</span><span>Semi-senior<span class="choice-desc">2–5 años</span></span><span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+          <label class="choice"><input type="radio" name="sen"><span class="choice-icon">⭐</span><span>Senior<span class="choice-desc">5+ años</span></span><span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        </div>
+        <div>
+          <div class="row-between mb-2"><span class="label">¿Para qué quieres mejorar tu inglés? · máximo 3</span><span class="badge badge-brand" data-max-counter></span></div>
+          <div class="cluster" data-max="3">
+            <label class="chip"><input type="checkbox" checked>Conseguir trabajo remoto</label>
+            <label class="chip"><input type="checkbox" checked>Pasar entrevistas</label>
+            <label class="chip"><input type="checkbox">Desenvolverme en mi trabajo</label>
+            <label class="chip"><input type="checkbox">Ascender</label>
+            <label class="chip"><input type="checkbox">Leer documentación</label>
+            <label class="chip"><input type="checkbox">Hablar con clientes</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ CHIPS ═════════ -->
+    <section class="ds-section" id="chips">
+      <h2 class="h2">Chips, insignias y habilidades</h2>
+      <div class="grid-2">
+        <div class="ds-demo stack">
+          <div class="cluster"><span class="badge">Neutro</span><span class="badge badge-brand">Nuevo</span><span class="badge badge-success"><svg class="i"><use href="#i-check"/></svg>Aprobado</span><span class="badge badge-warning">Pendiente</span><span class="badge badge-danger">Bloqueada</span><span class="badge badge-streak"><svg class="i"><use href="#i-flame"/></svg>12 días</span><span class="badge badge-gems"><svg class="i"><use href="#i-gem"/></svg>+50</span><span class="badge badge-solid">Reto final</span></div>
+          <div class="cluster"><span class="badge badge-danger"><svg class="i"><use href="#i-arrow-up"/></svg>Activo</span><span class="badge badge-warning"><svg class="i"><use href="#i-refresh"/></svg>Mejorando</span><span class="badge badge-success"><svg class="i"><use href="#i-check"/></svg>Vencido</span></div>
+          <p class="ds-note" style="margin:0">Estados del banco de errores: <code>active</code> → <code>improving</code> → <code>mastered</code>.</p>
+          <div class="cluster"><span class="level-pill">B1.2</span><span class="level-pill is-light">A2.3</span><span class="lock-chip"><svg class="i i-sm"><use href="#i-lock"/></svg>Bloqueado</span></div>
+        </div>
+        <div class="ds-demo stack">
+          <div class="cluster"><span class="skill" data-skill="L"><span class="skill-letter">L</span>Listening B1.2</span><span class="skill" data-skill="S"><span class="skill-letter">S</span>Speaking A2.3</span><span class="skill" data-skill="R"><span class="skill-letter">R</span>Reading B2.1</span><span class="skill" data-skill="W"><span class="skill-letter">W</span>Writing A2.1</span></div>
+          <div class="skill-bar" data-skill="L"><span class="skill"><span class="skill-letter">L</span>Listening</span><div class="progress"><span style="--value:72%"></span></div><b class="small">72%</b></div>
+          <div class="skill-bar" data-skill="S"><span class="skill"><span class="skill-letter">S</span>Speaking</span><div class="progress"><span style="--value:48%"></span></div><b class="small">48%</b></div>
+          <div class="skill-bar" data-skill="R"><span class="skill"><span class="skill-letter">R</span>Reading</span><div class="progress"><span style="--value:86%"></span></div><b class="small">86%</b></div>
+          <div class="skill-bar" data-skill="W"><span class="skill"><span class="skill-letter">W</span>Writing</span><div class="progress"><span style="--value:35%"></span></div><b class="small">35%</b></div>
+          <div class="chip-scroll"><a class="chip is-selected" href="#chips">Todos</a><a class="chip" href="#chips">A2</a><a class="chip" href="#chips">B1</a><a class="chip" href="#chips">Daily Standup</a><a class="chip" href="#chips">Con nota</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ PROGRESO ═════════ -->
+    <section class="ds-section" id="progreso">
+      <h2 class="h2">Progreso y stats</h2>
+      <p class="lead">Barras con brillo interno, anillo para la meta diaria y estrellas 0–3. Las stats de la barra superior son enlaces: racha → perfil, gemas → tienda, meta → plan de hoy.</p>
+      <div class="grid-2">
+        <div class="ds-demo stack">
+          <div class="progress"><span style="--value:64%"></span></div>
+          <div class="progress is-brand"><span style="--value:40%"></span></div>
+          <div class="progress is-streak is-thin"><span style="--value:80%"></span></div>
+          <div class="cluster" style="gap:var(--space-5)">
+            <div class="ring" style="--p:70"><span>35</span></div>
+            <div class="ring is-done" style="--p:100"><svg class="i i-lg"><use href="#i-check"/></svg></div>
+            <div class="ring is-brand" style="--p:30;--size:56px;--stroke:6px"><span>3/10</span></div>
+            <span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span>
+            <span class="stars is-lg"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span>
+          </div>
+          <div class="steps-dots"><span class="is-done"></span><span class="is-done"></span><span class="is-current"></span><span></span><span></span></div>
+        </div>
+        <div class="ds-demo is-page stack">
+          <div class="cluster">
+            <a class="stat stat-streak" href="#progreso" aria-label="Racha: 12 días"><svg class="i"><use href="#i-flame"/></svg>12</a>
+            <a class="stat stat-gems" href="#progreso" aria-label="Gemas: 250"><svg class="i"><use href="#i-gem"/></svg>250</a>
+            <a class="stat stat-goal" href="#progreso" aria-label="Meta de hoy: 35 de 50 XP"><span class="ring" style="--p:70"></span>35/50 XP</a>
+          </div>
+          <div class="cluster">
+            <span class="stat stat-streak is-off"><svg class="i"><use href="#i-flame"/></svg>0</span>
+            <span class="stat stat-goal"><span class="ring is-done" style="--p:100"></span>50/50 XP</span>
+          </div>
+          <p class="small muted">Racha en 0: ícono gris, sin rojo ni culpa. Meta cumplida: anillo verde con check.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ JUEGO ═════════ -->
+    <section class="ds-section" id="juego">
+      <h2 class="h2">Mapa, mundos y pasos</h2>
+      <p class="lead">El mundo actual late suavemente; los bloqueados se ven en gris con candado y dicen por qué. El paso actual muestra una burbuja "Empezar". En la app el mapa es la vista principal: va a pantalla completa (<code>.map-stage</code>) con Plan de hoy y Misiones en tarjetas flotantes a la derecha (<code>.card.is-glass</code>); en móvil, una tarjeta fija abajo abre el plan en una hoja.</p>
+      <div class="grid-2">
+        <div class="ds-demo is-page" style="position:relative;height:260px">
+          <a class="world-node is-done" style="left:18%;top:48%" href="#juego"><span class="world-art"><img src="../assets/worlds/01-first-day.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">First Day</span></a>
+          <a class="world-node is-current" style="left:50%;top:45%" href="#juego"><span class="world-art"><img src="../assets/worlds/02-daily-standup.svg" alt=""></span><span class="world-name">Daily Standup</span></a>
+          <a class="world-node is-locked" style="left:82%;top:48%" href="#juego"><span class="world-art"><img src="../assets/worlds/03-tickets-bugs.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Tickets &amp; Bugs</span></a>
+        </div>
+        <div class="ds-demo is-page"><div class="cluster" style="justify-content:space-around;align-items:flex-end;padding-top:var(--space-6);row-gap:var(--space-6)">
+          <div class="stage-node is-done"><span class="stage-btn"><svg class="i"><use href="#i-check"/></svg></span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span><span class="stage-label">Hecho</span></div>
+          <div class="stage-node is-current"><span class="stage-start">Empezar</span><span class="stage-btn"><svg class="i i-fill"><use href="#i-play"/></svg></span><span class="stage-label">Actual</span></div>
+          <div class="stage-node is-locked"><span class="stage-btn"><svg class="i"><use href="#i-lock"/></svg></span><span class="stage-label">Bloqueado</span></div>
+          <div class="stage-node is-final"><span class="stage-btn"><svg class="i i-xl"><use href="#i-trophy"/></svg></span><span class="stage-label">Reto final</span></div>
+        </div></div>
+      </div>
+      <h3 class="ds-sub">Guía y avatar</h3>
+      <div class="grid-2">
+        <div class="ds-demo"><div class="guide"><span class="guide-portrait is-lg"><img src="../assets/guides/02-tom.svg" alt="Tom, Scrum Master"></span><p class="bubble"><span class="bubble-name">Tom · Scrum Master</span>Hola, soy Tom. Aquí vas a aprender a dar tu update en menos de un minuto.</p></div></div>
+        <div class="ds-demo row" style="justify-content:space-around"><span class="avatar"><img src="../assets/avatar/learner.svg" alt=""></span><span class="avatar is-lg"><img src="../assets/avatar/learner.svg" alt=""></span><span class="avatar is-xl"><img src="../assets/avatar/learner-cap.svg" alt=""></span></div>
+      </div>
+      <p class="ds-note">La guía habla en el idioma de la interfaz, máximo 2 frases, solo texto (sin voz).</p>
+    </section>
+
+    <!-- ═════════ RECOMPENSAS ═════════ -->
+    <section class="ds-section" id="recompensas">
+      <h2 class="h2">Plan de hoy, misiones, logros y tienda</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head"><h3>Plan de hoy</h3><span class="badge badge-brand">10 min</span></div>
+          <a class="plan-item is-done" href="#recompensas"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="grow"><span class="title">Paso 2 · Ayer hice, hoy haré</span><span class="micro muted" style="display:block">4 ejercicios</span></span></a>
+          <a class="plan-item is-next" href="#recompensas"><span class="plan-check"></span><span class="grow"><span class="title">Repaso corto</span><span class="micro muted" style="display:block">3 tarjetas</span></span><svg class="i"><use href="#i-chevron-right"/></svg></a>
+          <button class="btn btn-primary btn-block mt-4">Continuar</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Misiones</h3><span class="micro muted">Se renuevan en 6 h</span></div>
+          <div class="quest"><span class="icon-badge is-xp"><svg class="i"><use href="#i-bolt"/></svg></span><div class="quest-body"><span class="title small">Gana 50 XP</span><div class="progress is-thin"><span style="--value:70%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+          <div class="quest is-done"><span class="icon-badge is-xp"><svg class="i"><use href="#i-check"/></svg></span><div class="quest-body"><span class="title small">Repasa 10 tarjetas</span><div class="progress is-thin"><span style="--value:100%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+          <div class="quest"><span class="icon-badge is-streak"><svg class="i"><use href="#i-mic"/></svg></span><div class="quest-body"><span class="title small">Ejercicio hablado ≥ 80</span><div class="progress is-thin"><span style="--value:0%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        </div>
+        <div class="stack">
+          <div class="grid-2">
+            <div class="achievement"><span class="medal">🔥</span><span class="title small">Una semana</span><span class="micro muted">Racha de 7</span></div>
+            <div class="achievement is-locked"><span class="medal"><svg class="i i-lg"><use href="#i-lock"/></svg></span><span class="title small">Oído fino</span><span class="micro muted">3/10 dictados</span></div>
+          </div>
+          <div class="store-item"><div class="store-art"><img src="../assets/items/cap.svg" alt=""><span class="badge badge-brand">Tutorial</span></div><div class="row-between"><b>Gorra lima</b><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>50</span></div><button class="btn btn-secondary btn-sm btn-block">Comprar</button></div>
+        </div>
+      </div>
+      <div class="tip mt-4"><span class="icon-badge"><svg class="i"><use href="#i-lightbulb"/></svg></span><div><b>Tip</b><p class="small">Un buen update de daily dura menos de un minuto: qué hiciste, qué harás, qué te bloquea.</p></div></div>
+    </section>
+
+    <!-- ═════════ REPRODUCTOR ═════════ -->
+    <section class="ds-section" id="reproductor">
+      <h2 class="h2">Temporizador, audio y grabadora</h2>
+      <p class="lead">El temporizador se vuelve rojo y late a los 10 s (y se anuncia a lectores de pantalla). El audio muestra cuántas reproducciones quedan. La grabadora tiene cinco estados.</p>
+      <div class="grid-2">
+        <div class="ds-demo stack">
+          <div class="cluster"><span class="timer" data-countdown="45"><svg class="i i-sm"><use href="#i-clock"/></svg><span data-time>0:45</span></span><span class="timer is-warning"><svg class="i i-sm"><use href="#i-clock"/></svg>0:08</span><span class="timer is-prep"><svg class="i i-sm"><use href="#i-clock"/></svg>Piensa · 0:20</span></div>
+          <div class="audio-player"><button class="audio-play" data-audio aria-label="Reproducir audio (Espacio)"><svg class="i"><use href="#i-play"/></svg></button><div class="audio-track"><div class="audio-wave" data-played="0"></div><div class="row-between"><span class="plays-left"><svg class="i i-sm"><use href="#i-refresh"/></svg>Te quedan <b>2</b> reproducciones</span><span class="micro muted mono">0:32</span></div></div></div>
+          <div class="audio-player"><button class="audio-play" disabled aria-label="Sin reproducciones"><svg class="i"><use href="#i-play"/></svg></button><div class="audio-track"><div class="audio-wave" data-played="1"></div><span class="plays-left">Ya escuchaste el audio 2 veces</span></div></div>
+        </div>
+        <div class="ds-demo">
+          <div class="grid-2" style="gap:var(--space-3)">
+            <div class="recorder" style="padding:var(--space-4)"><button class="rec-btn" aria-label="Grabar"><svg class="i"><use href="#i-mic"/></svg></button><span class="rec-status small">Toca para grabar</span></div>
+            <div class="recorder" style="padding:var(--space-4)"><span class="rec-btn is-countdown">3</span><span class="rec-status small">Prepárate…</span></div>
+            <div class="recorder" style="padding:var(--space-4)"><button class="rec-btn is-recording" aria-label="Detener"><svg class="i i-fill"><use href="#i-stop"/></svg></button><div class="live-wave" style="height:36px"></div><span class="rec-status small text-danger">Grabando · 0:12</span></div>
+            <div class="recorder" style="padding:var(--space-4)"><span class="rec-btn is-uploading"><span class="spinner"></span></span><span class="rec-status small">Subiendo…</span></div>
+            <div class="recorder" style="padding:var(--space-4);grid-column:span 2"><span class="rec-btn is-done"><svg class="i"><use href="#i-check"/></svg></span><span class="rec-status small">Listo · 0:38</span><div class="cluster"><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-play"/></svg>Escuchar</button><button class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-refresh"/></svg>Volver a grabar (1)</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ EJERCICIO ═════════ -->
+    <section class="ds-section" id="ejercicio">
+      <h2 class="h2">Textos de trabajo y opciones</h2>
+      <p class="lead">Los ejercicios simulan documentos reales: correo, Slack, ticket. Las opciones tienen su número (atajo de teclado) y al corregir muestran check o X con palabra.</p>
+      <div class="grid-2">
+        <div class="stack">
+          <div class="doc doc-slack"><div class="doc-head"><svg class="i i-sm"><use href="#i-message"/></svg><b>#team-payments</b></div><div class="doc-body"><div class="slack-msg"><span class="avatar"><img src="../assets/guides/04-daniel.svg" alt=""></span><div><b>Daniel</b><time>9:14</time><p class="small">Hey! Could you share a quick <span class="key-highlight">status update</span> on the login bug before the client call?</p></div></div></div></div>
+          <div class="doc"><div class="doc-head"><svg class="i i-sm"><use href="#i-bug"/></svg><b>PAY-482</b><span class="badge badge-warning">In progress</span></div><div class="doc-body"><dl><div class="ticket-field"><dt>Summary</dt><dd>Login button not visible on Safari</dd></div><div class="ticket-field"><dt>Steps</dt><dd>1. Open the app on Safari 17<br>2. Go to <span class="glossary-word">/sign-in</span></dd></div></dl></div></div>
+        </div>
+        <div class="option-list" data-options>
+          <button class="option"><span class="option-key">1</span>She will deploy on Friday.</button>
+          <button class="option is-selected"><span class="option-key">2</span>She is blocked by the API.</button>
+          <button class="option is-correct"><span class="option-key">3</span>She needs the designs.<span class="option-mark text-success"><svg class="i i-sm"><use href="#i-check"/></svg>Correcta</span></button>
+          <button class="option is-wrong"><span class="option-key">4</span>She finished the ticket.<span class="option-mark text-danger"><svg class="i i-sm"><use href="#i-x"/></svg>Tu respuesta</span></button>
+        </div>
+      </div>
+      <h3 class="ds-sub">Construir oraciones (toca las palabras)</h3>
+      <div class="ds-demo stack" data-sentence-build>
+        <div class="answer-line"></div>
+        <div class="word-bank"><button class="word-chip" type="button">I'm</button><button class="word-chip" type="button">blocked</button><button class="word-chip" type="button">by</button><button class="word-chip" type="button">the</button><button class="word-chip" type="button">API</button><button class="word-chip" type="button">team</button></div>
+      </div>
+      <h3 class="ds-sub">Frase clave</h3>
+      <div class="key-phrase"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div class="grow"><div class="en">I'm blocked by…</div><div class="tr">Estoy bloqueado por…</div></div><button class="icon-btn is-on" aria-label="Guardada"><svg class="i"><use href="#i-star"/></svg></button></div>
+    </section>
+
+    <!-- ═════════ FEEDBACK ═════════ -->
+    <section class="ds-section" id="feedback">
+      <h2 class="h2">Feedback</h2>
+      <p class="lead">Puntaje + reparto por habilidad, una línea de lo bueno, máximo 3 correcciones (2 si el estilo es suave), versión corregida y acciones. Mientras califica la IA, una espera amable que no bloquea más de lo necesario.</p>
+      <div class="grid-2">
+        <div class="feedback-panel">
+          <div class="feedback-top is-mid"><div class="ring" style="--p:78"><span>78</span></div><div class="stack-sm"><b class="h3">¡Bien! Se entiende tu idea.</b><div class="cluster"><span class="skill" data-skill="L"><span class="skill-letter">L</span>85</span><span class="skill" data-skill="S"><span class="skill-letter">S</span>75</span></div></div></div>
+          <div class="feedback-section"><h3>Corrige esto</h3>
+            <div class="correction"><span class="from en" style="font-size:1rem">Yesterday I finish the login fix.</span><span class="to en" style="font-size:1rem">Yesterday I finished the login fix.</span><span class="why">Pasado simple: acción terminada ayer → <b>-ed</b>.</span></div>
+          </div>
+          <div class="feedback-actions"><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-star"/></svg>Guardar</button><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-book-open"/></svg>Ver concepto</button><button class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-refresh"/></svg>Reintentar</button><span class="grow"></span><button class="icon-btn" aria-label="Me sirvió"><svg class="i"><use href="#i-thumbs-up"/></svg></button><button class="icon-btn" aria-label="No me sirvió"><svg class="i"><use href="#i-thumbs-down"/></svg></button></div>
+        </div>
+        <div class="stack">
+          <div class="card"><div class="grading"><div class="grading-dots"><span></span><span></span><span></span></div><b>Calificando tu respuesta…</b><p class="small muted">Suele tardar unos segundos. Puedes seguir leyendo tu respuesta.</p></div></div>
+          <div class="card"><p class="small muted mb-2">Pronunciación (toca una palabra para escucharla)</p><p class="pron en">I <span class="pron-word">worked</span> on the <span class="pron-word is-bad">three</span> <span class="pron-word is-meh">tickets</span> and <span class="pron-word">fixed</span> the <span class="pron-word is-bad">very</span> first one.</p><div class="legend mt-2"><span><i style="background:var(--color-danger)"></i>Por mejorar (rojo, ondulado)</span><span><i style="background:var(--color-warning)"></i>Casi (amarillo, punteado)</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ GRÁFICOS ═════════ -->
+    <section class="ds-section" id="graficos">
+      <h2 class="h2">Radar de habilidades y gráficos</h2>
+      <p class="lead">El radar muestra el subnivel de cada habilidad (A1.1 = centro, C1.3 = borde). Cada eje tiene letra, nombre y subnivel en texto. Los gráficos del admin son simples y con leyenda.</p>
+      <div class="grid-2">
+        <div class="ds-demo">
+          <svg class="radar" viewBox="0 0 340 320" role="img" aria-label="Listening B1.2, Speaking A2.3, Reading B2.1, Writing A2.1">
+            <g transform="translate(170 160)">
+              <polygon class="grid-line" points="0,-110 110,0 0,110 -110,0"/><polygon class="grid-line" points="0,-73 73,0 0,73 -73,0"/><polygon class="grid-line" points="0,-37 37,0 0,37 -37,0"/>
+              <line class="axis" x1="0" y1="-110" x2="0" y2="110"/><line class="axis" x1="-110" y1="0" x2="110" y2="0"/>
+              <polygon class="area is-previous" points="0,-50 45,0 0,58 -36,0"/>
+              <polygon class="area" points="0,-59 52,0 0,73 -44,0"/>
+              <circle class="dot" cx="0" cy="-59" r="5"/><circle class="dot" cx="52" cy="0" r="5"/><circle class="dot" cx="0" cy="73" r="5"/><circle class="dot" cx="-44" cy="0" r="5"/>
+              <text x="0" y="-128" text-anchor="middle">L · Listening</text><text class="sub" x="0" y="-114" text-anchor="middle" dy="-0">B1.2</text>
+              <text x="122" y="-4" text-anchor="start">S</text><text class="sub" x="122" y="12">A2.3</text>
+              <text x="0" y="132" text-anchor="middle">R · Reading</text><text class="sub" x="0" y="148" text-anchor="middle">B2.1</text>
+              <text x="-122" y="-4" text-anchor="end">W</text><text class="sub" x="-122" y="12" text-anchor="end">A2.1</text>
+            </g>
+          </svg>
+          <div class="legend" style="justify-content:center"><span><i></i>Hoy</span><span><i style="background:none;border:2px dashed var(--color-ink-faint)"></i>Prueba de nivel</span></div>
+        </div>
+        <div class="ds-demo stack">
+          <div><div class="bars"><div class="bar"><span style="--h:40%"></span></div><div class="bar"><span style="--h:62%"></span></div><div class="bar"><span style="--h:55%"></span></div><div class="bar"><span style="--h:80%"></span></div><div class="bar"><span style="--h:70%"></span></div><div class="bar is-alt"><span style="--h:35%"></span></div><div class="bar is-alt"><span style="--h:28%"></span></div></div><div class="bar-labels"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div></div>
+          <div class="funnel">
+            <div class="funnel-step"><span>Registro</span><div class="progress"><span style="--value:100%"></span></div><b>1.000</b></div>
+            <div class="funnel-step"><span>Onboarding</span><div class="progress"><span style="--value:82%"></span></div><b>82%</b></div>
+            <div class="funnel-step"><span>Prueba de nivel</span><div class="progress"><span style="--value:61%"></span></div><b>61%</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ NAVEGACIÓN ═════════ -->
+    <section class="ds-section" id="navegacion">
+      <h2 class="h2">Navegación</h2>
+      <p class="lead">Alumno: barra superior oscura sin sidebar — logo + Mapa · Estudio a la izquierda; racha, gemas, meta y menú de usuario (avatar: Perfil, Logros, Tu personaje, Tienda, Ajustes, Cerrar sesión) a la derecha. Móvil: barra inferior con Mapa · Estudio. Admin: sidebar. Modo foco: solo barra de progreso, temporizador y "X". Estudio usa sub-rutas con píldoras.</p>
+      <div class="grid-2">
+        <div class="stack">
+          <div class="ds-demo" style="padding:0;overflow:hidden"><div class="topbar is-night" style="position:static;padding:0 var(--space-4)"><span class="brand"><img src="../assets/logo/mark.svg" alt="">unblock</span><nav class="topnav" aria-label="Demo"><a class="is-active" href="#navegacion"><svg class="i"><use href="#i-map"/></svg>Mapa</a><a href="#navegacion"><svg class="i"><use href="#i-book"/></svg>Estudio<span class="nav-count">8</span></a></nav><span class="topbar-end"><span class="stat on-night stat-streak"><svg class="i"><use href="#i-flame"/></svg>12</span><span class="user-button"><span class="avatar"><img src="../assets/avatar/learner.svg" alt=""></span><svg class="i i-sm"><use href="#i-chevron-down"/></svg></span></span></div></div>
+          <div class="ds-demo is-page"><div class="user-menu is-static" style="margin-left:auto">
+            <div class="user-menu-head"><span class="avatar"><img src="../assets/avatar/learner.svg" alt=""></span><div><b>Camila</b><div class="small muted">Mapa A2.2 · Rango A2</div></div></div>
+            <a class="user-menu-item" href="#navegacion"><svg class="i"><use href="#i-user"/></svg>Perfil</a><a class="user-menu-item" href="#navegacion"><svg class="i"><use href="#i-trophy"/></svg>Logros</a><a class="user-menu-item" href="#navegacion"><svg class="i"><use href="#i-settings"/></svg>Ajustes</a><hr><a class="user-menu-item" href="#navegacion"><svg class="i"><use href="#i-logout"/></svg>Cerrar sesión</a>
+          </div></div>
+          <div class="ds-demo is-night" style="padding:var(--space-4)"><span class="micro" style="color:var(--color-night-muted)">Sidebar (solo admin)</span><nav class="nav mt-2" aria-label="Demo admin"><a class="nav-link is-active" href="#navegacion"><svg class="i"><use href="#i-chart"/></svg>Dashboard</a><a class="nav-link" href="#navegacion"><svg class="i"><use href="#i-users"/></svg>Usuarios</a></nav></div>
+        </div>
+        <div class="ds-demo stack">
+          <div class="tabs" role="tablist" data-tabs><button class="tab" role="tab" aria-selected="true" aria-controls="t-a">Ganados</button><button class="tab" role="tab" aria-selected="false" aria-controls="t-b">Por ganar</button></div>
+          <div id="t-a" class="tab-panel small muted">Panel de logros ganados.</div><div id="t-b" class="tab-panel small muted" hidden>Panel de logros por ganar.</div>
+          <div class="subnav" style="margin:0"><a class="is-active" href="#navegacion">Para ti</a><a href="#navegacion">Conceptos</a><a href="#navegacion">Mis apuntes</a><a href="#navegacion">Glosario</a><a href="#navegacion">Guardados</a><a href="#navegacion">Mis errores</a><a href="#navegacion">Repaso <span class="nav-count">8</span></a></div>
+          <div class="segmented"><button class="is-active">Semana</button><button>Mes</button><button>Todo</button></div>
+          <nav class="breadcrumb"><a href="#navegacion">Estudio</a><svg class="i i-sm"><use href="#i-chevron-right"/></svg><a href="#navegacion">Conceptos</a><svg class="i i-sm"><use href="#i-chevron-right"/></svg><span>Present perfect</span></nav>
+        </div>
+      </div>
+      <div class="ds-demo is-page mt-3" style="padding:0;overflow:hidden">
+        <div class="focus-bar" style="position:static"><button class="icon-btn" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></button><div class="progress"><span style="--value:45%"></span></div><span class="timer"><svg class="i i-sm"><use href="#i-clock"/></svg>1:24</span></div>
+      </div>
+    </section>
+
+    <!-- ═════════ MENSAJES ═════════ -->
+    <section class="ds-section" id="mensajes">
+      <h2 class="h2">Mensajes y diálogos</h2>
+      <p class="lead"><b>Toast</b>: confirmación breve (4,5 s, se puede cerrar). <b>Banner</b>: algo de la página que pide acción. <b>Alerta</b>: dentro de un formulario o tarjeta. <b>Diálogo</b>: confirmar algo que cambia o se pierde.</p>
+      <div class="ds-demo stack">
+        <div class="cluster">
+          <button class="btn btn-secondary btn-sm" data-toast="success" data-toast-title="Guardado en Estudio" data-toast-text="Lo encuentras en Guardados.">Toast éxito</button>
+          <button class="btn btn-secondary btn-sm" data-toast="info" data-toast-title="Progreso guardado" data-toast-text="Retomas en el ejercicio 3.">Toast info</button>
+          <button class="btn btn-secondary btn-sm" data-toast="warning" data-toast-title="Pegar está desactivado" data-toast-text="Escribe tu respuesta con tus palabras.">Toast aviso</button>
+          <button class="btn btn-secondary btn-sm" data-toast="error" data-toast-title="No pudimos guardar" data-toast-text="Revisa tu conexión y reintenta.">Toast error</button>
+          <button class="btn btn-secondary btn-sm" data-toast="level" data-toast-title="Ajustamos tu nivel de Writing a A2.2" data-toast-text="Para que vayas a tu ritmo.">Toast calibración</button>
+        </div>
+        <div class="grid-2">
+          <div class="toast toast-success is-static"><svg class="i"><use href="#i-check-circle"/></svg><div class="grow"><div class="title">Guardado en Estudio</div><div class="small">Lo encuentras en Guardados.</div></div></div>
+          <div class="toast toast-level is-static"><svg class="i"><use href="#i-sparkles"/></svg><div class="grow"><div class="title">Ajustamos tu nivel de Writing a A2.2</div><div class="small">Para que vayas a tu ritmo.</div></div></div>
+        </div>
+        <div class="banner banner-night"><svg class="i"><use href="#i-target"/></svg><div class="grow"><div class="title">Haz tu prueba de nivel y armamos tu camino.</div><div class="small">10–12 minutos · +100 gemas</div></div><div class="banner-actions"><a class="btn btn-success btn-sm" href="#mensajes">Hacer la prueba</a></div></div>
+        <div class="banner banner-warning"><svg class="i"><use href="#i-flame"/></svg><div class="grow"><b>Se cortó tu racha, pero puedes recuperarla hoy.</b><div class="small">Quedan 31 h · 200 gemas</div></div><div class="banner-actions"><a class="btn btn-secondary btn-sm" href="#mensajes">Reparar racha</a></div></div>
+        <div class="banner banner-danger"><svg class="i"><use href="#i-bell-off"/></svg><div class="grow"><b>Las notificaciones están bloqueadas en este navegador.</b><div class="small">Te enviaremos los recordatorios por correo.</div></div><div class="banner-actions"><a class="btn btn-ghost btn-sm" href="#mensajes">Cómo activarlas</a></div></div>
+        <div class="grid-2">
+          <div class="alert"><svg class="i"><use href="#i-info"/></svg><span>Si el correo existe, te enviamos un código.</span></div>
+          <div class="alert alert-success"><svg class="i"><use href="#i-check-circle"/></svg><span>Tu contraseña cambió. Cerramos las demás sesiones.</span></div>
+          <div class="alert alert-warning"><svg class="i"><use href="#i-alert"/></svg><span>Saliste de la pestaña. En la práctica no afecta tu puntaje.</span></div>
+          <div class="alert alert-danger"><svg class="i"><use href="#i-x-circle"/></svg><span>Demasiados intentos. Espera 15 minutos.</span></div>
+        </div>
+        <div class="cluster"><span class="tooltip"><button class="btn btn-ghost btn-sm" aria-describedby="tt1"><svg class="i i-sm"><use href="#i-help"/></svg>¿Qué es el dominio?</button><span class="tooltip-bubble" role="tooltip" id="tt1">El promedio de tus últimos 15 puntajes en este subnivel.</span></span>
+          <button class="btn btn-secondary btn-sm" data-open="dlg-exit">Diálogo: salir del paso</button>
+          <button class="btn btn-secondary btn-sm" data-open="dlg-delete">Diálogo destructivo</button>
+        </div>
+        <div class="grid-2">
+          <div class="backdrop-demo"><div class="modal-inline"><div class="modal-head"><b class="h3">¿Salir del paso?</b><button class="icon-btn" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div><div class="modal-body"><p>Si sales, el paso se guarda hasta aquí.</p></div><div class="modal-foot"><button class="btn btn-ghost">Salir</button><button class="btn btn-primary">Seguir practicando</button></div></div></div>
+          <div class="backdrop-demo" style="display:flex;align-items:flex-end;padding-bottom:0"><div class="sheet"><b class="h3">Comprar protector de racha</b><p class="small muted mt-2">Salva tu racha si un día no puedes practicar.</p><div class="row-between mt-4"><span class="gem-price"><svg class="i"><use href="#i-gem"/></svg>100</span><span class="small muted">Te quedan 150</span></div><button class="btn btn-primary btn-block mt-4">Comprar</button></div></div>
+        </div>
+      </div>
+      <dialog class="modal" id="dlg-exit" aria-labelledby="dlg-exit-t"><div class="modal-head"><b class="h3" id="dlg-exit-t">¿Salir del paso?</b><button class="icon-btn" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div><div class="modal-body"><p>Si sales, el paso se guarda hasta aquí.</p></div><div class="modal-foot"><button class="btn btn-ghost" data-close>Salir</button><button class="btn btn-primary" data-close>Seguir practicando</button></div></dialog>
+      <dialog class="modal" id="dlg-delete" aria-labelledby="dlg-del-t"><div class="modal-hero"><span class="icon-badge is-danger is-lg"><svg class="i i-xl"><use href="#i-trash"/></svg></span></div><div class="modal-head" style="justify-content:center;text-align:center"><b class="h3" id="dlg-del-t">¿Borrar tu cuenta?</b></div><div class="modal-body text-center"><p>Tienes 14 días para arrepentirte: solo entra de nuevo. Después borramos tus datos y audios.</p></div><div class="modal-foot" style="justify-content:center"><button class="btn btn-secondary" data-close>Cancelar</button><button class="btn btn-danger" data-close>Sí, borrar mi cuenta</button></div></dialog>
+    </section>
+
+    <!-- ═════════ ESTADOS ═════════ -->
+    <section class="ds-section" id="estados">
+      <h2 class="h2">Estados</h2>
+      <p class="lead">Cada pantalla dibuja: <b>cargando</b> (skeleton con la forma real), <b>vacío</b> (con la siguiente acción), <b>error</b> (amable + "Reintentar"), <b>éxito</b> y <b>bloqueado</b> según <code class="ds-code">feature-access.md</code>: <code>explore_mode</code>, <code>progression</code>, <code>plan</code>, <code>quota</code>.</p>
+      <div class="grid-3">
+        <div class="card stack-sm"><div class="row"><span class="skeleton sk-circle" style="width:44px;height:44px"></span><div class="grow stack-sm"><span class="skeleton sk-line w-60"></span><span class="skeleton sk-line w-40"></span></div></div><span class="skeleton sk-block"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line w-80"></span></div>
+        <div class="card empty" style="padding:var(--space-5)"><img class="empty-art" src="../assets/states/empty.svg" alt=""><b class="h3">Aún no guardas nada</b><p class="small">Toca ⭐ en una frase o un ejercicio para tenerlo aquí.</p><button class="btn btn-secondary btn-sm">Ir al mapa</button></div>
+        <div class="card error-state" style="padding:var(--space-5)"><img class="empty-art" src="../assets/states/error.svg" alt=""><b class="h3">No pudimos cargar esto</b><p class="small">No es tu culpa. Intenta de nuevo en un momento.</p><button class="btn btn-primary btn-sm"><svg class="i i-sm"><use href="#i-refresh"/></svg>Reintentar</button></div>
+      </div>
+      <div class="grid-4 mt-4">
+        <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-target"/></svg></span><b>Modo exploración</b><p class="small">Haz tu prueba de nivel y armamos tu camino.</p><button class="btn btn-success btn-sm">Hacer la prueba</button></div>
+        <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-lock"/></svg></span><b>Progreso</b><p class="small">Aprueba el paso 3 para desbloquear este.</p></div>
+        <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-sparkles"/></svg></span><b>Plan</b><p class="small">Disponible en un plan futuro. [por confirmar P-5]</p></div>
+        <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-clock"/></svg></span><b>Límite de hoy</b><p class="small">Ya hiciste tus pasos de hoy. Vuelve mañana a las 00:00.</p></div>
+      </div>
+      <div class="cluster mt-4"><span class="spinner" role="status" aria-label="Cargando"></span><div class="grading-dots"><span></span><span></span><span></span></div></div>
+    </section>
+
+    <!-- ═════════ CELEBRACIÓN ═════════ -->
+    <section class="ds-section" id="celebracion">
+      <h2 class="h2">Celebraciones</h2>
+      <p class="lead">Overlay ≤ 2,4 s con barra que se consume, botón "Saltar" y confeti. En S28 se hace con Rive; aquí es CSS. Con movimiento reducido: sin confeti ni rebote, solo la insignia.</p>
+      <div class="celebration is-inline" id="cel-demo" style="background:var(--gradient-hero)">
+        <div class="confetti"></div><div class="celebration-glow"></div>
+        <button class="btn btn-on-night btn-sm celebration-skip">Saltar</button>
+        <div class="celebration-card"><span class="stars is-lg"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span><b class="h1">¡Paso aprobado!</b><p>3 estrellas en "Ayer hice, hoy haré"</p><div class="cluster" style="justify-content:center"><span class="badge badge-night"><svg class="i"><use href="#i-bolt"/></svg>+40 XP</span><span class="badge badge-night"><svg class="i"><use href="#i-gem"/></svg>+10</span></div></div>
+        <div class="celebration-progress"></div>
+      </div>
+      <button class="btn btn-secondary btn-sm mt-3" data-replay="#cel-demo"><svg class="i i-sm"><use href="#i-refresh"/></svg>Repetir animación</button>
+    </section>
+
+    <!-- ═════════ TABLAS ═════════ -->
+    <section class="ds-section" id="tablas">
+      <h2 class="h2">Tablas y filtros (admin)</h2>
+      <p class="lead">Solo en el panel interno. Datos personales enmascarados según el rol (KB 11 §1).</p>
+      <div class="filters"><div class="input-group"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Correo, nombre o id"></div><select class="select"><option>Todos los roles</option></select><select class="select"><option>Últimos 15 días</option></select></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Usuario</th><th>Rol</th><th>Mapa</th><th class="num">Racha</th><th>Estado</th></tr></thead><tbody>
+        <tr><td><b>Camila R.</b><div class="masked micro">c•••@g•••.com</div></td><td>Frontend</td><td><span class="level-pill is-light">A2</span></td><td class="num">12</td><td><span class="badge badge-success">Activo</span></td></tr>
+        <tr><td><b>Usuario 8f3a</b><div class="masked micro">j•••@o•••.com</div></td><td>QA</td><td><span class="level-pill is-light">B1</span></td><td class="num">0</td><td><span class="badge badge-danger">Bloqueado</span></td></tr>
+      </tbody></table><div class="pagination"><span>1–2 de 2</span><div class="cluster"><button class="btn btn-secondary btn-sm" disabled>Anterior</button><button class="btn btn-secondary btn-sm" disabled>Siguiente</button></div></div></div>
+    </section>
+
+    </div>
+  </main>
+</div>
+<script src="js/ui.js"></script>
+<script>
+  // Icon catalogue for the page: reads the sprite injected by ui.js.
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('icon-grid');
+    document.querySelectorAll('#ub-sprite symbol').forEach((symbol) => {
+      const name = symbol.id.replace('i-', '');
+      grid.insertAdjacentHTML('beforeend', `<div class="icon-cell"><svg class="i"><use href="#${symbol.id}"/></svg>${name}</div>`);
+    });
+  });
+</script>
+</body>
+</html>

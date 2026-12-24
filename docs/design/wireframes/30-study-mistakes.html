@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 30 Mis errores</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .mistake { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); }
+  .mistake .count { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; text-align: right; line-height: 1; }
+  .trend-up, .trend-down { display: inline-flex; align-items: center; gap: 4px; }
+  .trend-up { color: var(--color-danger-text); }
+  .trend-down { color: var(--color-success-text); }
+  .mistake .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+</style>
+</head>
+<body data-wf="30" data-shell="app" data-nav="study">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/study/mistakes</code> · "Practicar esto" abre <code>/practice/[sessionId]</code> (foco)</dd>
+    <dt>Datos</dt><dd><code>/api/study/*</code> (categorías de error con conteo, tendencia 14 días, estado, último ejemplo)</dd>
+    <dt>Acceso</dt><dd>Sesión (vacío en exploración)</dd>
+    <dt>SEO</dt><dd>Fila nueva · noindex</dd>
+    <dt>Spec</dt><dd>S32 (<code>MistakesScreen</code>) · S24 (banco de errores)</dd>
+  </dl>
+  <ul class="mt-3"><li>Estados: <code>active</code> · <code>improving</code> · <code>mastered</code>. Celebración al pasar a mastered.</li><li>🎯 Practicar esto: 4 ejercicios de esa categoría, da XP.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Lista">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Mis errores</h1><p class="muted mt-1">Los que más se repiten, primero. Practícalos y desaparecen.</p></div></div>
+  <nav data-study-subnav="mistakes"></nav>
+
+  <div class="grid-2">
+    <div class="card mistake"><div class="stack-sm"><div class="row"><b class="h3">Pasado simple</b><span class="badge badge-danger">active</span></div><span class="small trend-up"><svg class="i i-sm"><use href="#i-arrow-up"/></svg>Sube en 14 días</span><p class="small en muted">"Yesterday I <s>finish</s> → <b>finished</b> the ticket."</p></div><span class="count">9<span class="d-block micro muted">veces</span></span><div class="actions"><a class="btn btn-secondary btn-sm" href="26-concept.html"><svg class="i i-sm"><use href="#i-book-open"/></svg>Ver concepto</a><a class="btn btn-primary btn-sm" href="17-player-listening.html"><svg class="i i-sm"><use href="#i-target"/></svg>Practicar esto</a></div></div>
+    <div class="card mistake"><div class="stack-sm"><div class="row"><b class="h3">Preguntas con do / does</b><span class="badge badge-danger">active</span></div><span class="small muted">Igual en 14 días</span><p class="small en muted">"<s>What you think</s> → <b>What do you think</b>?"</p></div><span class="count">4<span class="d-block micro muted">veces</span></span><div class="actions"><a class="btn btn-secondary btn-sm" href="26-concept.html"><svg class="i i-sm"><use href="#i-book-open"/></svg>Ver concepto</a><a class="btn btn-primary btn-sm" href="17-player-listening.html"><svg class="i i-sm"><use href="#i-target"/></svg>Practicar esto</a></div></div>
+    <div class="card mistake"><div class="stack-sm"><div class="row"><b class="h3">Artículos (a / the)</b><span class="badge badge-warning">improving</span></div><span class="small trend-down"><svg class="i i-sm"><use href="#i-arrow-down"/></svg>Baja en 14 días</span><p class="small en muted">"I opened <s>ticket</s> → <b>a ticket</b>."</p></div><span class="count">3<span class="d-block micro muted">veces</span></span><div class="actions"><a class="btn btn-secondary btn-sm" href="26-concept.html"><svg class="i i-sm"><use href="#i-book-open"/></svg>Ver concepto</a><a class="btn btn-primary btn-sm" href="17-player-listening.html"><svg class="i i-sm"><use href="#i-target"/></svg>Practicar esto</a></div></div>
+    <div class="card mistake" style="background:var(--color-success-tint)"><div class="stack-sm"><div class="row"><b class="h3">Pronunciación de "-ed"</b><span class="badge badge-success"><svg class="i i-sm"><use href="#i-check"/></svg>mastered</span></div><span class="small trend-down">Vencido el 18 dic</span></div><span class="count text-success"><svg class="i i-lg"><use href="#i-trophy"/></svg></span></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Vacío">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Mis errores</h1></div></div>
+  <nav data-study-subnav="mistakes"></nav>
+  <div class="card empty"><img class="empty-art" src="../assets/states/done.svg" alt=""><h2 class="h3">Aún no tenemos errores tuyos</h2><p>Aparecen cuando haces ejercicios. Equivocarte no cuesta nada: así sabemos qué practicar.</p><a class="btn btn-primary" href="12-map.html">Ir al mapa</a></div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <div class="page-head"><div class="sk-line is-lg w-40"></div></div>
+  <div class="grid-2"><div class="sk-block" style="height:170px"></div><div class="sk-block" style="height:170px"></div><div class="sk-block" style="height:170px"></div><div class="sk-block" style="height:170px"></div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

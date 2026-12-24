@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 10 Onboarding</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .ob { min-height: 100vh; display: flex; flex-direction: column; background: var(--color-page); }
+  .ob-top { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-6); background: var(--color-card); border-bottom: 1px solid var(--color-border); }
+  .ob-top .progress { flex: 1; height: 12px; }
+  .ob-body { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: var(--space-7) var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); }
+  .ob-q { display: flex; align-items: flex-start; gap: var(--space-4); }
+  .ob-q .guide-portrait { width: 64px; height: 64px; }
+  .ob-q h1 { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.25; letter-spacing: -0.02em; }
+  .ob-q p { color: var(--color-ink-soft); margin-top: var(--space-2); }
+  .ob-foot { position: sticky; bottom: 0; background: var(--color-card); border-top: 1px solid var(--color-border); }
+  .ob-foot > div { max-width: 760px; margin: 0 auto; padding: var(--space-4) var(--space-5); display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+  .choice-grid.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .choice-grid.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .feel { flex-direction: column; text-align: center; padding: var(--space-5) var(--space-3); min-height: 150px; justify-content: center; }
+  .feel .choice-icon { width: 64px; height: 64px; font-size: 2.2rem; background: transparent; }
+  .feel:has(input:checked) .choice-icon { background: var(--color-card); }
+  .self-row + .self-row { margin-top: var(--space-5); }
+  .avatar-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .date-row { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: var(--space-3); }
+  .minutes .choice { justify-content: center; flex-direction: column; min-height: 96px; }
+  .minutes b { font-family: var(--font-display); font-size: 1.75rem; }
+  .notif-art { position: relative; border-radius: var(--radius-xl); background: var(--gradient-hero); padding: var(--space-6); display: grid; place-items: center; min-height: 220px; }
+  .push-mock { width: min(360px, 100%); background: rgba(255,255,255,.96); border-radius: 18px; padding: 12px 14px; display: flex; gap: 12px; box-shadow: var(--shadow-modal); }
+  .push-mock img { width: 40px; height: 40px; border-radius: 10px; }
+  @media (max-width: 640px) {
+    .ob-top { padding: var(--space-3) var(--space-4); }
+    .ob-body { padding: var(--space-5) var(--space-4); }
+    .ob-q h1 { font-size: 1.375rem; }
+    .ob-q .guide-portrait { display: none; }
+    .choice-grid.is-2, .choice-grid.is-3, .avatar-grid { grid-template-columns: minmax(0, 1fr); }
+    .minutes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .ob-foot > div { padding: var(--space-3) var(--space-4); }
+    .ob-foot .btn-primary { flex: 1; }
+    .ob-foot > div { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body data-wf="10">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/onboarding</code> — una pregunta por pantalla, sin navegación de la app</dd>
+    <dt>Datos</dt><dd><code>/api/onboarding/*</code> (preguntas, respuestas, siguiente; una escritura idempotente por respuesta; completar). Preguntas y opciones vienen de la base (editables en el panel)</dd>
+    <dt>Acceso</dt><dd>Sesión + onboarding pendiente. Completo → <code>/map</code></dd>
+    <dt>SEO</dt><dd><code>onboarding.metaTitle</code> · noindex</dd>
+    <dt>Spec</dt><dd>S13 (wizard) · S14 (pregunta 15 avatar) · S34 (pregunta 16 permiso) · S28/S29 (200 💎 y tutorial al terminar)</dd>
+  </dl>
+  <ul class="mt-3"><li>~3 minutos; se guarda pregunta a pregunta y se retoma donde quedó.</li><li>Tipos: single, multi, open, slider, date, time.</li><li>Marcadas ✏️ se pueden cambiar luego en Ajustes.</li></ul>
+</template>
+
+<!-- Top bar and footer are repeated per view: progress changes. -->
+
+<section class="wf-view" data-label="Retomar (vuelve a mitad)">
+  <div class="ob"><div class="ob-body" style="justify-content:center;text-align:center;align-items:center">
+    <span class="guide-portrait is-xl"><img src="../assets/guides/01-maya.svg" alt="Maya"></span>
+    <h1 class="h1">¡Volviste, Camila!</h1>
+    <p class="lead">Seguimos donde quedaste: pregunta 7 de 16. Ya guardamos lo anterior.</p>
+    <div class="progress is-brand" style="width:280px"><span style="--value:40%"></span></div>
+    <a class="btn btn-primary btn-lg" href="#v=7">Seguir <svg class="i"><use href="#i-arrow-right"/></svg></a>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="1 · Nombre (open)">
+  <div class="ob">
+    <div class="ob-top"><button class="icon-btn" aria-label="Atrás" disabled><svg class="i"><use href="#i-arrow-left"/></svg></button><div class="progress is-brand" role="progressbar" aria-valuenow="1" aria-valuemax="16" aria-label="Pregunta 1 de 16"><span style="--value:6%"></span></div><span class="small muted mono">1/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><span class="eyebrow">Maya · Onboarding buddy</span><h1>¿Cómo quieres que te llamemos?</h1><p>Así te saludaremos en la app.</p></div></div>
+      <div class="field"><label class="label sr-only" for="ob-name">Nombre</label><input class="input" id="ob-name" value="Camila" style="min-height:60px;font-size:1.25rem"><span class="hint">Lo tomamos de Google. Entre 2 y 30 caracteres.</span></div>
+    </div>
+    <div class="ob-foot"><div><span></span><a class="btn btn-primary btn-lg" href="#v=2">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="2 · Fecha de nacimiento (date)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=1" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:12%"></span></div><span class="small muted mono">2/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Cuál es tu fecha de nacimiento?</h1><p>Solo para confirmar que eres mayor de 18. No la mostramos a nadie.</p></div></div>
+      <div class="date-row"><div class="field"><label class="label" for="d-d">Día</label><select class="select" id="d-d"><option>14</option></select></div><div class="field"><label class="label" for="d-m">Mes</label><select class="select" id="d-m"><option>Marzo</option></select></div><div class="field"><label class="label" for="d-y">Año</label><select class="select" id="d-y"><option>1996</option></select></div></div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=1">Atrás</a><a class="btn btn-primary btn-lg" href="#v=3">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="3 · País (single)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=2" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:19%"></span></div><span class="small muted mono">3/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Desde qué país nos escribes?</h1><p>Lo usamos para tu zona horaria. Lo preseleccionamos por tu navegador.</p></div></div>
+      <div class="choice-grid is-3" role="radiogroup" aria-label="País">
+        <label class="choice"><input type="radio" name="c" checked><span class="choice-icon">🇨🇴</span>Colombia<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="c"><span class="choice-icon">🇲🇽</span>México<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="c"><span class="choice-icon">🇦🇷</span>Argentina<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="c"><span class="choice-icon">🇵🇪</span>Perú<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="c"><span class="choice-icon">🇨🇱</span>Chile<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="c"><span class="choice-icon">🇪🇸</span>España<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="c"><span class="choice-icon">🌎</span>Otro<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+      </div>
+      <p class="small muted">Lista completa de países hispanohablantes en la versión final; aquí se muestran algunos.</p>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=2">Atrás</a><a class="btn btn-primary btn-lg" href="#v=4">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="4 · Rol (single, 14 opciones)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=3" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:25%"></span></div><span class="small muted mono">4/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Cuál es tu rol?</h1><p>Tus ejercicios usarán escenarios de tu día a día.</p></div></div>
+      <div class="choice-grid" role="radiogroup" aria-label="Rol">
+        <label class="choice"><input type="radio" name="r" checked><span class="choice-icon">🎨</span>Frontend<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">⚙️</span>Backend<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">🧩</span>Fullstack<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">📱</span>Mobile<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">🔍</span>QA<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">📊</span>Data / BI<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">☁️</span>DevOps / Cloud<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">📝</span>Analista de requerimientos<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">🎧</span>Soporte<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">🛠️</span>Implementador<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">📋</span>PM / Scrum<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">✏️</span>UX / UI<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">🎓</span>Estudiante<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="r"><span class="choice-icon">💼</span>Otro<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+      </div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=3">Atrás</a><a class="btn btn-primary btn-lg" href="#v=5">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="5 · Experiencia (single)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=4" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:31%"></span></div><span class="small muted mono">5/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Cuánta experiencia tienes?</h1><p>El reto siempre será el inglés, nunca lo técnico.</p></div></div>
+      <div class="choice-grid is-2" role="radiogroup" aria-label="Experiencia">
+        <label class="choice"><input type="radio" name="s"><span class="choice-icon">🎓</span>Estudiante<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="s"><span class="choice-icon">🌱</span><span>Junior<span class="choice-desc">0–2 años</span></span><span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="s" checked><span class="choice-icon">🚀</span><span>Semi-senior<span class="choice-desc">2–5 años</span></span><span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="s"><span class="choice-icon">⭐</span><span>Senior<span class="choice-desc">5+ años</span></span><span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="s"><span class="choice-icon">🧭</span>Lead<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+      </div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=4">Atrás</a><a class="btn btn-primary btn-lg" href="#v=6">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="6 · Stack (multi, opcional, máx. 8)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=5" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:37%"></span></div><span class="small muted mono">6/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Con qué trabajas?</h1><p>Opcional. Solo para usar nombres reales en los ejercicios.</p></div></div>
+      <div class="row-between"><span class="badge badge-brand">Opciones para Frontend</span><span class="badge" data-max-counter></span></div>
+      <div class="cluster" data-max="8">
+        <label class="chip"><input type="checkbox" checked>React</label><label class="chip"><input type="checkbox" checked>TypeScript</label><label class="chip"><input type="checkbox">Angular</label><label class="chip"><input type="checkbox">Vue</label><label class="chip"><input type="checkbox" checked>CSS</label><label class="chip"><input type="checkbox">Next.js</label><label class="chip"><input type="checkbox">Tailwind</label><label class="chip"><input type="checkbox">Testing</label><label class="chip"><input type="checkbox">Figma</label><label class="chip"><input type="checkbox">Git</label>
+      </div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=7">Saltar</a><a class="btn btn-primary btn-lg" href="#v=7">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="7 · Metas (multi, máx. 3)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=6" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:44%"></span></div><span class="small muted mono">7/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Para qué quieres mejorar tu inglés?</h1><p>Elige hasta 3. Ordenamos tus mundos con esto.</p></div></div>
+      <div class="row-between"><span></span><span class="badge badge-brand" data-max-counter></span></div>
+      <div class="choice-grid is-2" data-max="3">
+        <label class="choice"><input type="checkbox" checked><span class="choice-icon">🌍</span>Conseguir trabajo remoto<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="checkbox" checked><span class="choice-icon">🎤</span>Pasar entrevistas<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="checkbox"><span class="choice-icon">💻</span>Desenvolverme en mi trabajo actual<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="checkbox"><span class="choice-icon">📈</span>Ascender<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="checkbox"><span class="choice-icon">📚</span>Leer documentación<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="checkbox"><span class="choice-icon">🤝</span>Hablar con clientes<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="checkbox"><span class="choice-icon">✨</span>Otro<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+      </div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=6">Atrás</a><a class="btn btn-primary btn-lg" href="#v=8">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="8 · Contextos (multi)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=7" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:50%"></span></div><span class="small muted mono">8/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Dónde usas o usarás el inglés?</h1><p>Elige todos los que apliquen.</p></div></div>
+      <div class="cluster">
+        <label class="chip"><input type="checkbox" checked>Dailies y reuniones de equipo</label><label class="chip"><input type="checkbox" checked>Chat (Slack / Teams)</label><label class="chip"><input type="checkbox">Correos</label><label class="chip"><input type="checkbox" checked>Code review / feedback</label><label class="chip"><input type="checkbox">Reuniones con clientes</label><label class="chip"><input type="checkbox">Presentaciones y demos</label><label class="chip"><input type="checkbox" checked>Entrevistas</label><label class="chip"><input type="checkbox">Documentación</label>
+      </div>
+      <div class="alert"><svg class="i"><use href="#i-info"/></svg><span>Mínimo 1. Puedes cambiarlo luego en Ajustes.</span></div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=7">Atrás</a><a class="btn btn-primary btn-lg" href="#v=9">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="9 · Qué te cuesta (multi, máx. 3) · error">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=8" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:56%"></span></div><span class="small muted mono">9/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Qué te cuesta más?</h1><p>Hasta 3. Es una pista; la prueba de nivel manda.</p></div></div>
+      <div class="cluster">
+        <label class="chip"><input type="checkbox">Entender cuando me hablan</label><label class="chip"><input type="checkbox">Hablar sin bloquearme</label><label class="chip"><input type="checkbox">Escribir correctamente</label><label class="chip"><input type="checkbox">Vocabulario</label><label class="chip"><input type="checkbox">Pronunciación</label><label class="chip"><input type="checkbox">Gramática</label>
+      </div>
+      <div class="alert alert-danger" role="alert"><svg class="i"><use href="#i-alert"/></svg><span>Elige al menos una opción para continuar.</span></div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=8">Atrás</a><button class="btn btn-primary btn-lg" disabled>Continuar</button></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="10 · Cómo te sientes al hablar (single)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=9" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:62%"></span></div><span class="small muted mono">10/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Cómo te sientes cuando hablas en inglés?</h1><p>Sin juicio. Ajustamos el tiempo para pensar y el tono del feedback.</p></div></div>
+      <div class="choice-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+        <label class="choice feel"><input type="radio" name="f"><span class="choice-icon">😎</span>Con confianza</label>
+        <label class="choice feel"><input type="radio" name="f"><span class="choice-icon">🙂</span>Bien, con algunos errores</label>
+        <label class="choice feel"><input type="radio" name="f" checked><span class="choice-icon">😰</span>Nervioso</label>
+        <label class="choice feel"><input type="radio" name="f"><span class="choice-icon">🥶</span>Me bloqueo</label>
+      </div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=9">Atrás</a><a class="btn btn-primary btn-lg" href="#v=11">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="11 · Autoevaluación (slider ×4)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=10" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:69%"></span></div><span class="small muted mono">11/16</span></div>
+    <div class="ob-body" style="max-width:880px">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Cómo crees que te va en cada habilidad?</h1><p>Es el punto de partida de tu prueba. No tiene que ser exacto.</p></div></div>
+      <div class="card">
+        <div class="self-row"><div class="row mb-2"><span class="skill" data-skill="L"><span class="skill-letter">L</span>Escuchar</span></div><div class="slider-scale" role="radiogroup" aria-label="Escuchar"><label><input type="radio" name="sl"><b>1</b>Palabras sueltas</label><label><input type="radio" name="sl"><b>2</b>Frases lentas</label><label><input type="radio" name="sl" checked><b>3</b>Conversación clara</label><label><input type="radio" name="sl"><b>4</b>Reuniones con acentos</label><label><input type="radio" name="sl"><b>5</b>Casi todo</label></div><div class="slider-caption">Sigo una conversación de trabajo si es clara.</div></div>
+        <div class="self-row"><div class="row mb-2"><span class="skill" data-skill="S"><span class="skill-letter">S</span>Hablar</span></div><div class="slider-scale" role="radiogroup" aria-label="Hablar"><label><input type="radio" name="ss"><b>1</b>Frases básicas</label><label><input type="radio" name="ss" checked><b>2</b>Me presento</label><label><input type="radio" name="ss"><b>3</b>Explico mi trabajo</label><label><input type="radio" name="ss"><b>4</b>Reuniones con fluidez</label><label><input type="radio" name="ss"><b>5</b>Con soltura</label></div><div class="slider-caption">Me presento y respondo preguntas simples.</div></div>
+        <div class="self-row"><div class="row mb-2"><span class="skill" data-skill="R"><span class="skill-letter">R</span>Leer</span></div><div class="slider-scale" role="radiogroup" aria-label="Leer"><label><input type="radio" name="sr"><b>1</b>Palabras sueltas</label><label><input type="radio" name="sr"><b>2</b>Textos cortos</label><label><input type="radio" name="sr"><b>3</b>Correos y tickets</label><label><input type="radio" name="sr" checked><b>4</b>Documentación</label><label><input type="radio" name="sr"><b>5</b>Cualquier cosa</label></div><div class="slider-caption">Leo documentación sin problema.</div></div>
+        <div class="self-row"><div class="row mb-2"><span class="skill" data-skill="W"><span class="skill-letter">W</span>Escribir</span></div><div class="slider-scale" role="radiogroup" aria-label="Escribir"><label><input type="radio" name="sw"><b>1</b>Palabras y frases</label><label><input type="radio" name="sw" checked><b>2</b>Mensajes con errores</label><label><input type="radio" name="sw"><b>3</b>Correos simples</label><label><input type="radio" name="sw"><b>4</b>Claro, pocos errores</label><label><input type="radio" name="sw"><b>5</b>Estilo profesional</label></div><div class="slider-caption">Escribo mensajes cortos con errores.</div></div>
+      </div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=10">Atrás</a><a class="btn btn-primary btn-lg" href="#v=12">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="12 · Fecha importante (opcional)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=11" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:75%"></span></div><span class="small muted mono">12/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Tienes una fecha importante?</h1><p>Opcional. Te ayudamos a llegar preparado: "faltan 12 días".</p></div></div>
+      <div class="choice-grid is-3">
+        <label class="choice"><input type="radio" name="t" checked><span class="choice-icon">🎤</span>Entrevista<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="t"><span class="choice-icon">📋</span>Evaluación<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+        <label class="choice"><input type="radio" name="t"><span class="choice-icon">✈️</span>Viaje<span class="choice-check"><svg class="i i-sm"><use href="#i-check"/></svg></span></label>
+      </div>
+      <div class="field" style="max-width:320px"><label class="label" for="td">¿Cuándo?</label><div class="input-group"><svg class="i"><use href="#i-calendar"/></svg><input class="input" id="td" type="date" value="2027-01-15"></div></div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=13">No tengo una fecha</a><a class="btn btn-primary btn-lg" href="#v=13">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="13 · Minutos y hora (single + time)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=12" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:81%"></span></div><span class="small muted mono">13/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Cuánto tiempo al día y a qué hora te recordamos?</h1><p>Mejor poco y diario. Puedes cambiarlo cuando quieras.</p></div></div>
+      <div class="choice-grid minutes" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <label class="choice"><input type="radio" name="m"><b>5</b><span class="choice-desc">min · 25 XP</span></label>
+        <label class="choice"><input type="radio" name="m" checked><b>10</b><span class="choice-desc">min · 50 XP</span></label>
+        <label class="choice"><input type="radio" name="m"><b>20</b><span class="choice-desc">min · 100 XP</span></label>
+        <label class="choice"><input type="radio" name="m"><b>30</b><span class="choice-desc">min · 150 XP</span></label>
+      </div>
+      <div class="field" style="max-width:320px"><label class="label" for="rt">Hora del recordatorio</label><div class="input-group"><svg class="i"><use href="#i-clock"/></svg><input class="input" id="rt" type="time" value="19:30"></div><span class="hint">Hora de Colombia (GMT-5)</span></div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=12">Atrás</a><a class="btn btn-primary btn-lg" href="#v=14">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="14 · Sobre ti (open, opcional)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=13" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:87%"></span></div><span class="small muted mono">14/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>Cuéntanos un poco de ti. Si puedes, en inglés 😉</h1><p>Tu trabajo, qué te gusta, qué quieres lograr. Nos ayuda a hablarte a tu manera.</p></div></div>
+      <div class="field"><label class="label sr-only" for="about">Sobre ti</label><textarea class="textarea en" id="about" data-chars="20-600" data-output="about-count" spellcheck="false">Hi! I'm Camila, a frontend developer from Medellín. I work with React in a fintech and I want to get a remote job this year.</textarea><div class="row-between"><span class="hint">Entre 20 y 600 caracteres. Nadie más lo ve.</span><span class="counter" id="about-count"></span></div></div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=15">Saltar</a><a class="btn btn-primary btn-lg" href="#v=15">Continuar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="15 · Crea tu personaje (avatar)">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=14" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:94%"></span></div><span class="small muted mono">15/16</span></div>
+    <div class="ob-body" style="max-width:960px">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>Crea tu personaje</h1><p>Te acompaña en el mapa. Lo puedes cambiar cuando quieras.</p></div></div>
+      <div class="avatar-grid">
+        <div class="card text-center" style="background:linear-gradient(170deg,var(--color-brand-tint),var(--color-card))"><img src="../assets/avatar/learner-transparent.svg" alt="Tu personaje" style="width:220px;margin:0 auto"></div>
+        <div class="card stack">
+          <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Cara</button><button class="tab" role="tab" aria-selected="false">Peinado</button><button class="tab" role="tab" aria-selected="false">Ropa</button><button class="tab" role="tab" aria-selected="false">Accesorios</button></div>
+          <span class="label">Tono de piel</span>
+          <div class="cluster"><img src="../assets/avatar/skin-1.svg" alt="Tono 1" width="44"><img src="../assets/avatar/skin-2.svg" alt="Tono 2" width="44"><img src="../assets/avatar/skin-3.svg" alt="Tono 3" width="44" style="outline:3px solid var(--color-brand);border-radius:50%;outline-offset:2px"><img src="../assets/avatar/skin-4.svg" alt="Tono 4" width="44"><img src="../assets/avatar/skin-5.svg" alt="Tono 5" width="44"></div>
+          <span class="label">Peinado</span>
+          <div class="grid-4" style="grid-template-columns:repeat(4,1fr);gap:8px"><img src="../assets/avatar/hair-1.svg" alt="" style="border-radius:12px;border:2px solid var(--color-border)"><img src="../assets/avatar/hair-3.svg" alt="" style="border-radius:12px;border:2px solid var(--color-border)"><img src="../assets/avatar/hair-7.svg" alt="" style="border-radius:12px;border:3px solid var(--color-brand)"><img src="../assets/avatar/hair-5.svg" alt="" style="border-radius:12px;border:2px solid var(--color-border)"></div>
+          <a class="small" href="11-avatar.html">Abrir el editor completo</a>
+        </div>
+      </div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=14">Atrás</a><a class="btn btn-primary btn-lg" href="#v=16">Listo</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="16 · Permiso de notificaciones">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=15" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:100%"></span></div><span class="small muted mono">16/16</span></div>
+    <div class="ob-body">
+      <div class="ob-q"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><div><h1>¿Te avisamos para no perder tu racha?</h1><p>Un solo recordatorio al día, a las 7:30 p. m. Nunca entre las 9:30 p. m. y las 7:30 a. m. sin que lo pidas.</p></div></div>
+      <div class="notif-art"><div class="push-mock"><img src="../assets/logo/mark.svg" alt=""><div><b class="small">Unblock</b><p class="small">Tu plan de hoy está listo: 10 minutos y seguimos 💪</p></div></div></div>
+      <ul class="stack-sm small"><li class="row"><svg class="i text-success"><use href="#i-check-circle"/></svg>Máximo 1 aviso al día (más uno si celebras algo).</li><li class="row"><svg class="i text-success"><use href="#i-check-circle"/></svg>Si ya practicaste, no te escribimos.</li><li class="row"><svg class="i text-success"><use href="#i-check-circle"/></svg>Si dices que no, usamos tu correo.</li></ul>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=17">Ahora no</a><a class="btn btn-primary btn-lg" href="#v=17"><svg class="i"><use href="#i-bell"/></svg>Sí, avísame</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Final · armando tu camino">
+  <div class="ob" style="background:var(--gradient-hero)"><div class="ob-body" style="justify-content:center;align-items:center;text-align:center;color:var(--color-night-text)">
+    <div class="grading-dots"><span></span><span></span><span></span></div>
+    <h1 class="h1" style="color:#fff">¡Listo, Camila!</h1>
+    <p class="lead" style="color:var(--color-night-text)">Preparamos tu mapa. Tienes <b style="color:#fff">200 💎</b> para empezar.</p>
+    <div class="card" style="max-width:420px;background:var(--color-night-raised);border-color:rgba(255,255,255,.1);text-align:left"><div class="guide"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><p class="bubble on-night small">Recorre todo con calma. Cuando quieras, haz tu prueba de nivel y armamos tu camino.</p></div></div>
+    <a class="btn btn-success btn-lg" href="12-map.html#v=1">Ir al mapa</a>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Error al guardar">
+  <div class="ob">
+    <div class="ob-top"><a class="icon-btn" href="#v=7" aria-label="Atrás"><svg class="i"><use href="#i-arrow-left"/></svg></a><div class="progress is-brand"><span style="--value:50%"></span></div><span class="small muted mono">8/16</span></div>
+    <div class="ob-body">
+      <div class="banner banner-danger"><svg class="i"><use href="#i-wifi-off"/></svg><div class="grow"><b>No pudimos guardar tu respuesta.</b><div class="small">Revisa tu conexión. Tu selección sigue aquí.</div></div><div class="banner-actions"><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-refresh"/></svg>Reintentar</button></div></div>
+      <div class="ob-q"><div><h1>¿Dónde usas o usarás el inglés?</h1></div></div>
+      <div class="cluster"><label class="chip"><input type="checkbox" checked>Dailies y reuniones de equipo</label><label class="chip"><input type="checkbox" checked>Chat (Slack / Teams)</label><label class="chip"><input type="checkbox">Correos</label></div>
+    </div>
+    <div class="ob-foot"><div><a class="btn btn-ghost" href="#v=7">Atrás</a><button class="btn btn-primary btn-lg is-loading">Guardando</button></div></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

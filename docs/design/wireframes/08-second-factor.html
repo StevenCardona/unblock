@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 08 Segundo factor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="08">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/sign-in/verify</code></dd>
+    <dt>Datos</dt><dd><code>/api/auth/*</code> — email OTP (6 dígitos, 10 min) o TOTP; código de recuperación de un solo uso</dd>
+    <dt>Acceso</dt><dd>Tras correo + contraseña correctos. Con Google: solo si activó TOTP</dd>
+    <dt>SEO</dt><dd><code>auth.secondFactor.metaTitle</code> · noindex</dd>
+    <dt>Spec</dt><dd>S10 · S11 — los enlaces TOTP y recuperación solo aparecen si la cuenta tiene TOTP</dd>
+  </dl>
+</template>
+
+<section class="wf-view" data-label="Código por correo">
+  <div class="full-state"><div class="card" style="max-width:480px">
+    <span class="icon-badge is-lg"><svg class="i i-xl"><use href="#i-shield"/></svg></span>
+    <h1 class="h2">Confirma que eres tú</h1>
+    <p class="muted">Enviamos un código a <b style="color:var(--color-ink)">c•••@correo.com</b>.</p>
+    <div class="otp mt-3"><input inputmode="numeric" maxlength="1" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" aria-label="Dígito 3"><span class="otp-gap"></span><input inputmode="numeric" maxlength="1" aria-label="Dígito 4"><input inputmode="numeric" maxlength="1" aria-label="Dígito 5"><input inputmode="numeric" maxlength="1" aria-label="Dígito 6"></div>
+    <label class="check" style="align-self:flex-start"><input type="checkbox"><span>Recordar este dispositivo por 30 días</span></label>
+    <a class="btn btn-primary btn-lg btn-block" href="12-map.html">Ingresar</a>
+    <div class="stack-sm small"><span class="muted">Reenviar en <b class="mono">0:51</b></span><a href="#v=1">Usar mi app autenticadora</a><a href="#v=2">Usar un código de recuperación</a></div>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="App autenticadora (TOTP)">
+  <div class="full-state"><div class="card" style="max-width:480px">
+    <span class="icon-badge is-lg"><svg class="i i-xl"><use href="#i-phone"/></svg></span>
+    <h1 class="h2">Código de tu app</h1>
+    <p class="muted">Abre tu app autenticadora y escribe el código de Unblock.</p>
+    <div class="otp mt-3"><input inputmode="numeric" maxlength="1" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" aria-label="Dígito 3"><span class="otp-gap"></span><input inputmode="numeric" maxlength="1" aria-label="Dígito 4"><input inputmode="numeric" maxlength="1" aria-label="Dígito 5"><input inputmode="numeric" maxlength="1" aria-label="Dígito 6"></div>
+    <a class="btn btn-primary btn-lg btn-block" href="12-map.html">Ingresar</a>
+    <div class="stack-sm small"><a href="#v=0">Recibir el código por correo</a><a href="#v=2">Usar un código de recuperación</a></div>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Código de recuperación">
+  <div class="full-state"><div class="card" style="max-width:480px">
+    <span class="icon-badge is-lg is-warning"><svg class="i i-xl"><use href="#i-key"/></svg></span>
+    <h1 class="h2">Código de recuperación</h1>
+    <p class="muted">Usa uno de los 10 códigos que guardaste al activar la app autenticadora. Cada código sirve una vez.</p>
+    <div class="field w-full" style="text-align:left"><label class="label" for="rc">Código</label><input class="input mono" id="rc" placeholder="xxxx-xxxx" style="letter-spacing:.15em;text-align:center;font-size:1.25rem"></div>
+    <a class="btn btn-primary btn-lg btn-block" href="12-map.html">Ingresar</a>
+    <div class="alert w-full" style="text-align:left"><svg class="i"><use href="#i-info"/></svg><span>¿Perdiste el celular y los códigos? Escríbenos: soporte verifica tu identidad por correo y restablece el acceso.</span></div>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Error">
+  <div class="full-state"><div class="card" style="max-width:480px">
+    <span class="icon-badge is-lg"><svg class="i i-xl"><use href="#i-shield"/></svg></span>
+    <h1 class="h2">Confirma que eres tú</h1>
+    <div class="otp has-error mt-3"><input value="1" aria-label="Dígito 1"><input value="2" aria-label="Dígito 2"><input value="3" aria-label="Dígito 3"><span class="otp-gap"></span><input value="4" aria-label="Dígito 4"><input value="5" aria-label="Dígito 5"><input value="6" aria-label="Dígito 6"></div>
+    <div class="alert alert-danger w-full"><svg class="i"><use href="#i-x-circle"/></svg><span>Código incorrecto. Te quedan <b>2 intentos</b>.</span></div>
+    <button class="btn btn-primary btn-lg btn-block">Ingresar</button>
+  </div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

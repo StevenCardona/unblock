@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 39 Correos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .mail-bg { min-height: 100vh; background: var(--color-sunken); padding: var(--space-6) var(--space-4) var(--space-8); }
+  .mail-meta { max-width: 600px; margin: 0 auto var(--space-3); font-size: var(--text-small); color: var(--color-ink-soft); }
+  .mail { max-width: 600px; margin: 0 auto; background: var(--color-card); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); }
+  .mail-head { padding: var(--space-5); background: var(--color-night); }
+  .mail-head img { height: 28px; }
+  .mail-body { padding: var(--space-6) var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); line-height: 1.6; }
+  .mail-code { font-family: var(--font-mono); font-size: 2.25rem; letter-spacing: .3em; font-weight: 700; text-align: center; padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-brand-tint); color: var(--color-brand-text); }
+  .mail-foot { padding: var(--space-4) var(--space-5); background: var(--color-page); font-size: var(--text-micro); color: var(--color-ink-soft); line-height: 1.6; }
+  .mail-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); text-align: center; }
+  .mail-stats div { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-sunken); }
+  .mail-stats b { display: block; font-family: var(--font-display); font-size: 1.5rem; }
+</style>
+</head>
+<body data-wf="39">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>— (correos con Resend; la página de baja la sirve la API)</dd>
+    <dt>Datos</dt><dd>Plantillas por idioma, editables en el panel (KB 10 §3)</dd>
+    <dt>Acceso</dt><dd>—</dd>
+    <dt>SEO</dt><dd>—</dd>
+    <dt>Spec</dt><dd>S10 (código, contraseña cambiada) · S33 (racha perdida, regreso, reporte semanal)</dd>
+  </dl>
+  <ul class="mt-3"><li>Transaccionales siempre se envían. No transaccionales: máx. 3 por semana y enlace de baja.</li><li>Diseño de correo: una columna de 600 px, estilos en línea al implementar.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Código de verificación">
+  <div class="mail-bg"><div class="mail-meta"><b>Asunto:</b> Tu código de Unblock: 481902</div>
+    <div class="mail"><div class="mail-head"><img src="../assets/logo/wordmark-light.svg" alt="Unblock"></div>
+      <div class="mail-body"><h1 class="h2">Tu código</h1><p>Hola, escribe este código para continuar:</p><div class="mail-code">481902</div><p class="small muted">Vence en 10 minutos. Si no fuiste tú, ignora este correo.</p></div>
+      <div class="mail-foot">Correo de seguridad de tu cuenta Unblock.</div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Contraseña cambiada">
+  <div class="mail-bg"><div class="mail-meta"><b>Asunto:</b> Tu contraseña cambió</div>
+    <div class="mail"><div class="mail-head"><img src="../assets/logo/wordmark-light.svg" alt="Unblock"></div>
+      <div class="mail-body"><h1 class="h2">Tu contraseña cambió</h1><p>Hola, Camila. Cambiaste la contraseña de tu cuenta el 23 dic 2026 a las 7:42 p. m. (hora de Colombia) y cerramos tus otras sesiones.</p><p><b>¿No fuiste tú?</b> Recupera tu cuenta ahora.</p><a class="btn btn-primary" href="09-forgot-password.html" style="align-self:flex-start">Recuperar mi cuenta</a></div>
+      <div class="mail-foot">Correo de seguridad de tu cuenta Unblock.</div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Racha perdida">
+  <div class="mail-bg"><div class="mail-meta"><b>Asunto:</b> Tu racha te espera 🔥</div>
+    <div class="mail"><div class="mail-head"><img src="../assets/logo/wordmark-light.svg" alt="Unblock"></div>
+      <div class="mail-body"><span class="icon-badge is-lg is-streak"><svg class="i i-lg"><use href="#i-flame"/></svg></span><h1 class="h2">Perdiste tu racha, pero puedes recuperarla</h1><p>Tenías 12 días seguidos. Tienes 48 horas para repararla con 200 💎 (tienes 320).</p><a class="btn btn-primary" href="34-store.html#v=2" style="align-self:flex-start">Recuperar mi racha</a></div>
+      <div class="mail-foot">Recibes este correo porque activaste los avisos de racha. <a href="#">Darme de baja</a> · <a href="35-settings.html#v=1">Preferencias</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Reporte semanal">
+  <div class="mail-bg"><div class="mail-meta"><b>Asunto:</b> Tu semana en Unblock: 5 días y un error vencido</div>
+    <div class="mail"><div class="mail-head"><img src="../assets/logo/wordmark-light.svg" alt="Unblock"></div>
+      <div class="mail-body"><h1 class="h2">¡Buena semana, Camila!</h1>
+        <div class="mail-stats"><div><b>310</b><span class="small">XP</span></div><div><b>5</b><span class="small">días</span></div><div><b>🔥 12</b><span class="small">racha</span></div></div>
+        <p><b>Tu victoria:</b> usaste bien <i class="en">"I'm blocked by…"</i> 12 veces.</p>
+        <p><b>Error que mejoró:</b> pronunciación de "-ed" ✓</p>
+        <p><b>Frase de la semana:</b> <i class="en">"It might be worth moving the logic to a hook."</i></p>
+        <a class="btn btn-primary" href="12-map.html" style="align-self:flex-start">Seguir practicando</a></div>
+      <div class="mail-foot">Reporte de los lunes. <a href="#">Darme de baja</a> · <a href="35-settings.html#v=1">Preferencias</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Te extrañamos (día 7)">
+  <div class="mail-bg"><div class="mail-meta"><b>Asunto:</b> ¿5 minutos hoy?</div>
+    <div class="mail"><div class="mail-head"><img src="../assets/logo/wordmark-light.svg" alt="Unblock"></div>
+      <div class="mail-body"><img src="../assets/guides/05-kenji.svg" alt="" width="72" style="border-radius:50%"><h1 class="h2">Ese trabajo remoto no se consigue solo.</h1><p>Kenji te espera en el paso 3 de Feedback &amp; Code Review. Con 5 minutos retomas.</p><a class="btn btn-primary" href="16-stage-intro.html#v=2" style="align-self:flex-start">Retomar</a></div>
+      <div class="mail-foot"><a href="#">Darme de baja</a> · <a href="35-settings.html#v=1">Preferencias</a></div></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

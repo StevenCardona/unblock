@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock admin — a08 Audit log</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="a08" data-shell="admin" data-nav="audit">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>admin <code>/audit-log</code></dd>
+    <dt>Datos</dt><dd><code>GET /api/admin/audit-log</code> (solo lectura; nunca se edita ni se borra)</dd>
+    <dt>Acceso</dt><dd><code>super_admin</code></dd>
+    <dt>SEO</dt><dd>noindex</dd>
+    <dt>Spec</dt><dd>S38 · KB 11 (quién, qué, cuándo, valor anterior y nuevo)</dd>
+  </dl>
+</template>
+
+<section class="wf-view" data-label="Registro">
+  <div class="page-head"><div><h1 class="h1">Audit log</h1><p class="muted mt-1">Cada acción que cambia algo queda aquí.</p></div></div>
+  <div class="filters"><select class="select" aria-label="Quién"><option>Todas las personas</option></select><select class="select" aria-label="Acción"><option>Todas las acciones</option><option>settings.update</option><option>user.block</option><option>user.audio_listen</option><option>content.publish</option><option>ai.prompt_activate</option></select><input class="input" type="date" aria-label="Desde"><input class="input" type="date" aria-label="Hasta"></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Cuándo</th><th>Quién</th><th>Acción</th><th>Objetivo</th><th>Motivo</th><th></th></tr></thead><tbody>
+    <tr><td>hoy 10:41</td><td>Ana Admin</td><td><code>settings.update</code></td><td class="mono small">progression.final_challenge_min</td><td>Ajuste tras revisar abandono</td><td><a class="btn btn-ghost btn-sm" href="#v=1">Ver cambio</a></td></tr>
+    <tr><td>hoy 09:15</td><td>Soporte 1</td><td><code>user.audio_listen</code></td><td>Usuario 8f3a · intento 51c…</td><td>Ticket #123: calificación injusta</td><td><a class="btn btn-ghost btn-sm" href="#v=1">Ver</a></td></tr>
+    <tr><td>ayer 18:02</td><td>Editor 1</td><td><code>content.publish</code></td><td>Concepto · Suavizadores v1</td><td>—</td><td><a class="btn btn-ghost btn-sm" href="#v=1">Ver</a></td></tr>
+    <tr><td>ayer 11:30</td><td>Ana Admin</td><td><code>ai.prompt_activate</code></td><td><code>exercise.grade</code> v7</td><td>Golden set 91%</td><td><a class="btn btn-ghost btn-sm" href="#v=1">Ver</a></td></tr>
+  </tbody></table><div class="pagination"><span class="muted">1–50 de 2.318</span><div class="cluster"><button class="btn btn-secondary btn-sm" disabled>Anterior</button><button class="btn btn-secondary btn-sm">Siguiente</button></div></div></div>
+</section>
+
+<section class="wf-view" data-label="Detalle del cambio">
+  <nav class="breadcrumb"><a href="#v=0">Audit log</a><svg class="i i-sm"><use href="#i-chevron-right"/></svg><span>settings.update</span></nav>
+  <div class="card stack mt-3" style="max-width:760px">
+    <dl class="grid-2 small"><div><dt class="muted">Quién</dt><dd><b>Ana Admin</b> · super_admin</dd></div><div><dt class="muted">Cuándo</dt><dd>23 dic 2026, 10:41 UTC</dd></div><div><dt class="muted">Acción</dt><dd><code>settings.update</code></dd></div><div><dt class="muted">Motivo</dt><dd>Ajuste tras revisar abandono</dd></div></dl>
+    <pre class="code-block">{
+<span class="diff-del">-  "progression.final_challenge_min": 75</span>
+<span class="diff-add">+  "progression.final_challenge_min": 70</span>
+}</pre>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Sin resultados">
+  <div class="page-head"><div><h1 class="h1">Audit log</h1></div></div>
+  <div class="card empty"><img class="empty-art" src="../assets/states/search.svg" alt=""><h2 class="h3">Nada con estos filtros</h2><p>Amplía el rango de fechas.</p></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 24 Estudio · Para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="24" data-shell="app" data-nav="study">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/study</code> (sub-rutas: <code>/study/concepts</code>, <code>/notes</code>, <code>/glossary</code>, <code>/saved</code>, <code>/mistakes</code>, <code>/review</code>)</dd>
+    <dt>Datos</dt><dd><code>/api/study/*</code> (portada: recomendados, repaso pendiente, últimos apuntes)</dd>
+    <dt>Acceso</dt><dd>Sesión. En exploración: conceptos y glosario abiertos; lo personal vacío con CTA a la prueba</dd>
+    <dt>SEO</dt><dd>Fila <code>/study</code> · noindex</dd>
+    <dt>Spec</dt><dd>S32 (portada, guardados, errores, repaso) · S30 (conceptos) · S31 (apuntes, glosario)</dd>
+  </dl>
+  <ul class="mt-3"><li><b>Propuesta S07:</b> Estudio con sub-rutas (URLs compartibles), como dice S32.</li><li>Leer teoría no da XP; los quizzes y repasos sí.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Para ti">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Para ti</h1></div></div>
+  <nav data-study-subnav="for-you"></nav>
+  <div class="grid-2">
+    <a class="card card-brand card-link stack-sm" href="22-review-session.html"><div class="row-between"><span class="icon-badge"><svg class="i"><use href="#i-refresh"/></svg></span><span class="badge badge-night">~3 min</span></div><h2 class="h2" style="color:#fff">8 tarjetas para hoy</h2><p class="small">Frases y errores que tocan repasar. Cuenta para tu racha.</p><span class="btn btn-on-night btn-sm" style="align-self:flex-start">Repasar ahora</span></a>
+    <div class="card stack-sm"><div class="card-head"><h2 class="h3">Tu error más frecuente</h2><a class="small" href="30-study-mistakes.html">Mis errores</a></div><div class="row"><span class="icon-badge is-danger"><svg class="i"><use href="#i-alert"/></svg></span><div class="grow"><b>Pasado simple</b><div class="small muted">9 veces · ↑ en 14 días</div></div><span class="badge badge-warning">active</span></div><p class="small muted en">"Yesterday I <s>finish</s> → finished the ticket."</p><div class="cluster"><a class="btn btn-secondary btn-sm" href="26-concept.html"><svg class="i i-sm"><use href="#i-book-open"/></svg>Ver concepto</a><a class="btn btn-primary btn-sm" href="17-player-listening.html"><svg class="i i-sm"><use href="#i-target"/></svg>Practicar esto</a></div></div>
+  </div>
+  <h2 class="h3 mt-5">Conceptos recomendados</h2>
+  <div class="grid-3 mt-3">
+    <a class="card card-link stack-sm" href="26-concept.html"><span class="badge badge-warning" style="align-self:flex-start">Te cuesta</span><b>Past simple vs present perfect</b><span class="small muted">A2 · Daily Standup · 2 min</span></a>
+    <a class="card card-link stack-sm" href="26-concept.html"><span class="badge badge-brand" style="align-self:flex-start">Tu mundo actual</span><b>Suavizadores: could, might, maybe</b><span class="small muted">A2 · Feedback &amp; Code Review · 3 min</span></a>
+    <a class="card card-link stack-sm" href="26-concept.html"><span class="badge" style="align-self:flex-start">Para tu entrevista</span><b>Hablar de tu experiencia con STAR</b><span class="small muted">B1 · Job Interview · 4 min</span></a>
+  </div>
+  <div class="card mt-5"><div class="card-head"><h2 class="h3">Últimos apuntes</h2><a class="small" href="27-study-notes.html">Ver todos</a></div>
+    <a class="list-item" href="27-study-notes.html#v=1"><span class="icon-badge"><svg class="i"><use href="#i-note"/></svg></span><span class="grow"><span class="title">Paso 2 · Preguntar cuando algo no queda claro</span><span class="small muted d-block">Feedback &amp; Code Review · ayer</span></span><svg class="i"><use href="#i-chevron-right"/></svg></a>
+    <a class="list-item" href="27-study-notes.html#v=1"><span class="icon-badge"><svg class="i"><use href="#i-note"/></svg></span><span class="grow"><span class="title">Reto final · El daily con todo el equipo</span><span class="small muted d-block">Daily Standup · 19 dic</span></span><svg class="i"><use href="#i-chevron-right"/></svg></a>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Modo exploración" data-explore data-streak="0" data-xp="0" data-review="0">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Para ti</h1></div></div>
+  <nav data-study-subnav="for-you" data-explore></nav>
+  <div class="banner banner-night"><img src="../assets/guides/01-maya.svg" alt="" width="44" style="border-radius:50%"><div class="grow"><b>Tus recomendaciones llegan con la prueba de nivel.</b><div class="small">Mientras tanto, el glosario y los conceptos están abiertos.</div></div><div class="banner-actions"><a class="btn btn-success" href="15-placement.html">Hacer la prueba</a></div></div>
+  <div class="grid-2 mt-4">
+    <a class="card card-link row" href="28-study-glossary.html"><span class="icon-badge is-lg"><svg class="i i-lg"><use href="#i-book"/></svg></span><div><b>Glosario tech</b><div class="small muted">Términos de trabajo con audio</div></div></a>
+    <a class="card card-link row" href="25-study-concepts.html"><span class="icon-badge is-lg"><svg class="i i-lg"><use href="#i-lightbulb"/></svg></span><div><b>Conceptos</b><div class="small muted">Gramática y frases para el trabajo</div></div></a>
+  </div>
+  <div class="grid-3 mt-4">
+    <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-note"/></svg></span><b>Mis apuntes</b><p class="small">Se crean al terminar cada paso.</p></div>
+    <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-alert"/></svg></span><b>Mis errores</b><p class="small">Aparecen con tus primeros ejercicios.</p></div>
+    <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-refresh"/></svg></span><b>Repaso</b><p class="small">Tus tarjetas llegan después de la prueba.</p></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <div class="page-head"><div class="sk-line is-lg w-40"></div></div>
+  <div class="cluster mb-4"><span class="sk-block" style="width:90px;height:40px;border-radius:999px"></span><span class="sk-block" style="width:110px;height:40px;border-radius:999px"></span><span class="sk-block" style="width:100px;height:40px;border-radius:999px"></span></div>
+  <div class="grid-2"><div class="sk-block" style="height:180px"></div><div class="sk-block" style="height:180px"></div></div>
+  <div class="grid-3 mt-4"><div class="sk-block" style="height:110px"></div><div class="sk-block" style="height:110px"></div><div class="sk-block" style="height:110px"></div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

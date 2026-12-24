@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 25 Conceptos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .concept-card { display: flex; flex-direction: column; gap: var(--space-2); }
+  .concept-card.is-weak { border-color: var(--color-warning); box-shadow: 0 0 0 3px var(--color-warning-tint); }
+  .concept-card .cluster { margin-top: auto; }
+</style>
+</head>
+<body data-wf="25" data-shell="app" data-nav="study">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/study/concepts</code> · filtros en la URL (<code>?level=A2&amp;world=daily-standup&amp;q=</code>)</dd>
+    <dt>Datos</dt><dd><code>/api/study/*</code> (lista paginada de conceptos publicados, orden personalizado)</dd>
+    <dt>Acceso</dt><dd>Sesión. Abierto en exploración (sin personalización)</dd>
+    <dt>SEO</dt><dd>Fila nueva · noindex</dd>
+    <dt>Spec</dt><dd>S30 (<code>ConceptsScreen</code>, <code>ConceptCard</code>, filtros con nuqs)</dd>
+  </dl>
+  <ul class="mt-3"><li>Orden y resaltado: categorías de error activas, habilidades más débiles, mundos de sus metas (KB 08 §2).</li></ul>
+</template>
+
+<section class="wf-view" data-label="Biblioteca">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Conceptos</h1></div></div>
+  <nav data-study-subnav="concepts"></nav>
+  <div class="filters"><div class="input-group"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Busca un tema: present perfect, correos…" aria-label="Buscar conceptos"></div><select class="select" aria-label="Nivel"><option>Todos los niveles</option><option>A1</option><option selected>A2</option><option>B1</option></select><select class="select" aria-label="Mundo"><option>Todos los mundos</option><option>Daily Standup</option><option>Feedback &amp; Code Review</option></select></div>
+  <div class="grid-3 mt-4">
+    <a class="card card-link concept-card is-weak" href="26-concept.html"><span class="badge badge-warning" style="align-self:flex-start"><svg class="i i-sm"><use href="#i-target"/></svg>Te cuesta · 9 errores</span><b class="h3">Past simple vs present perfect</b><p class="small muted">Cuándo decir "I finished" y cuándo "I've finished" en tu update.</p><div class="cluster"><span class="level-pill is-light">A2</span><span class="skill" data-skill="W"><span class="skill-letter">W</span></span><span class="skill" data-skill="S"><span class="skill-letter">S</span></span><span class="small muted">2 min</span></div></a>
+    <a class="card card-link concept-card is-weak" href="26-concept.html"><span class="badge badge-warning" style="align-self:flex-start"><svg class="i i-sm"><use href="#i-target"/></svg>Te cuesta · 4 errores</span><b class="h3">Preguntas con do / does</b><p class="small muted">"What do you think?" y no "What you think?".</p><div class="cluster"><span class="level-pill is-light">A2</span><span class="skill" data-skill="W"><span class="skill-letter">W</span></span><span class="small muted">2 min</span></div></a>
+    <a class="card card-link concept-card" href="26-concept.html"><span class="badge badge-brand" style="align-self:flex-start">Tu mundo actual</span><b class="h3">Suavizadores: could, might, maybe</b><p class="small muted">Pedir cambios y sugerir sin sonar duro.</p><div class="cluster"><span class="level-pill is-light">A2</span><span class="skill" data-skill="W"><span class="skill-letter">W</span></span><span class="small muted">3 min</span></div></a>
+    <a class="card card-link concept-card" href="26-concept.html"><span class="badge badge-success" style="align-self:flex-start"><svg class="i i-sm"><use href="#i-check"/></svg>Quiz aprobado</span><b class="h3">Preposiciones de tiempo: in / on / at</b><p class="small muted">"On Monday", "at 3 p.m.", "in the sprint".</p><div class="cluster"><span class="level-pill is-light">A2</span><span class="skill" data-skill="W"><span class="skill-letter">W</span></span><span class="small muted">2 min</span></div></a>
+    <a class="card card-link concept-card" href="26-concept.html"><b class="h3">"Going to" para tu plan de hoy</b><p class="small muted">"Today I'm going to finish the login page."</p><div class="cluster"><span class="level-pill is-light">A2</span><span class="skill" data-skill="S"><span class="skill-letter">S</span></span><span class="small muted">2 min</span></div></a>
+    <a class="card card-link concept-card" href="26-concept.html"><b class="h3">Cómo sonar cortés en un correo</b><p class="small muted">Saludos, peticiones y cierres para el trabajo.</p><div class="cluster"><span class="level-pill is-light">A2</span><span class="skill" data-skill="W"><span class="skill-letter">W</span></span><span class="small muted">3 min</span></div></a>
+  </div>
+  <div class="pagination mt-5"><button class="btn btn-secondary">Ver más conceptos</button></div>
+</section>
+
+<section class="wf-view" data-label="Sin resultados">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Conceptos</h1></div></div>
+  <nav data-study-subnav="concepts"></nav>
+  <div class="filters"><div class="input-group"><svg class="i"><use href="#i-search"/></svg><input class="input" value="subjunctive" aria-label="Buscar conceptos"></div><select class="select" aria-label="Nivel"><option>A2</option></select></div>
+  <div class="card empty mt-4"><img class="empty-art" src="../assets/states/search.svg" alt=""><h2 class="h3">No encontramos "subjunctive" en A2</h2><p>Prueba con otra palabra o quita el filtro de nivel.</p><button class="btn btn-secondary">Quitar filtros</button></div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <div class="page-head"><div class="sk-line is-lg w-40"></div></div>
+  <div class="sk-block" style="height:48px"></div>
+  <div class="grid-3 mt-4"><div class="sk-block" style="height:170px"></div><div class="sk-block" style="height:170px"></div><div class="sk-block" style="height:170px"></div><div class="sk-block" style="height:170px"></div><div class="sk-block" style="height:170px"></div><div class="sk-block" style="height:170px"></div></div>
+</section>
+
+<section class="wf-view" data-label="Error">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Conceptos</h1></div></div>
+  <nav data-study-subnav="concepts"></nav>
+  <div class="card error-state"><img class="empty-art" src="../assets/states/error.svg" alt=""><h2 class="h3">No pudimos cargar los conceptos</h2><p>Revisa tu conexión e inténtalo de nuevo.</p><button class="btn btn-primary"><svg class="i"><use href="#i-refresh"/></svg>Reintentar</button></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

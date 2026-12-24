@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 34 Tienda</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .store-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3); }
+  .streak-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .streak-card { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-4); align-items: center; }
+  .streak-card img { width: 96px; }
+  @media (max-width: 800px) { .streak-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-wf="34" data-shell="app" data-nav="profile">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/store</code></dd>
+    <dt>Datos</dt><dd><code>/api/store/*</code> (ítems, saldo, comprar, reparar racha)</dd>
+    <dt>Acceso</dt><dd>Sesión (también en exploración). Protectores: límite <code>streak_freezes_max</code> (2)</dd>
+    <dt>SEO</dt><dd>Fila <code>/store</code> · noindex</dd>
+    <dt>Spec</dt><dd>S29 (<code>StoreScreen</code>, <code>StoreItemCard</code>, <code>PurchaseSheet</code>)</dd>
+  </dl>
+  <ul class="mt-3"><li>Protector 100 💎 (máx. 2 guardados) · Reparar racha 200 💎 dentro de 48 h, una vez cada 30 días · ítems del avatar 50–500 💎 (precios de ejemplo).</li><li>Las gemas no se compran con dinero en el MVP.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Tienda">
+  <div class="page-head"><div><h1 class="h1">Tienda</h1><p class="muted mt-1">Las gemas se ganan practicando.</p></div><span class="stat stat-gems" style="font-size:1.25rem"><svg class="i"><use href="#i-gem"/></svg>250</span></div>
+  <h2 class="h3">Tu racha</h2>
+  <div class="streak-row mt-3">
+    <div class="card streak-card"><img src="../assets/items/freeze.svg" alt=""><div class="stack-sm"><b>Protector de racha</b><span class="small muted">Se usa solo si un día no practicas.</span><span class="small">Tienes <b>1 de 2</b></span><div class="row-between"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>100</span><a class="btn btn-primary btn-sm" href="#v=1">Comprar</a></div></div></div>
+    <div class="card streak-card"><img src="../assets/items/repair.svg" alt="" style="filter:grayscale(.7);opacity:.6"><div class="stack-sm"><b>Reparar racha</b><span class="small muted">Recupera una racha perdida en las últimas 48 h. Una vez cada 30 días.</span><span class="badge" style="align-self:flex-start">Tu racha está a salvo</span><div class="row-between"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>200</span><button class="btn btn-secondary btn-sm" disabled>No disponible</button></div></div></div>
+  </div>
+  <div class="row-between mt-5"><h2 class="h3">Para tu personaje</h2><div class="segmented"><button class="is-active">Todo</button><button>Ropa</button><button>Accesorios</button><button>Fondos</button></div></div>
+  <div class="store-grid mt-3">
+    <div class="store-item"><div class="store-art"><span class="badge badge-success"><svg class="i i-sm"><use href="#i-check"/></svg>Tuyo</span><img src="../assets/items/cap.svg" alt=""></div><b>Gorra</b><a class="btn btn-secondary btn-sm" href="11-avatar.html">Equipar</a></div>
+    <div class="store-item"><div class="store-art"><img src="../assets/items/hoodie.svg" alt=""></div><b>Hoodie</b><div class="row-between"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>150</span><a class="btn btn-primary btn-sm" href="#v=1">Comprar</a></div></div>
+    <div class="store-item"><div class="store-art"><img src="../assets/items/sunglasses.svg" alt=""></div><b>Gafas de sol</b><div class="row-between"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>120</span><a class="btn btn-primary btn-sm" href="#v=1">Comprar</a></div></div>
+    <div class="store-item"><div class="store-art"><img src="../assets/items/headphones.svg" alt=""></div><b>Audífonos</b><div class="row-between"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>200</span><a class="btn btn-primary btn-sm" href="#v=1">Comprar</a></div></div>
+    <div class="store-item"><div class="store-art"><img src="../assets/items/background-space.svg" alt=""></div><b>Fondo espacio</b><div class="row-between"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>300</span><button class="btn btn-secondary btn-sm" disabled title="Te faltan 50 gemas">Te faltan 50</button></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Confirmar compra (sheet)">
+  <div class="page-head"><div><h1 class="h1">Tienda</h1></div></div>
+  <div class="modal-inline" style="max-width:440px">
+    <div class="modal-hero" style="background:var(--color-streak-tint);padding:var(--space-5)"><img src="../assets/items/freeze.svg" alt="" width="110"></div>
+    <div class="modal-body stack-sm" style="padding:var(--space-5)"><h2 class="h3">¿Comprar un protector de racha?</h2><div class="row-between small"><span class="muted">Precio</span><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>100</span></div><div class="row-between small"><span class="muted">Te quedan</span><b>150 💎</b></div><div class="row-between small"><span class="muted">Protectores</span><b>1 → 2 (máximo)</b></div></div>
+    <div class="modal-foot"><button class="btn btn-ghost">Cancelar</button><button class="btn btn-primary" data-toast="success" data-toast-title="¡Protector comprado!" data-toast-text="Tienes 2 de 2.">Comprar · 100 💎</button></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Racha perdida · reparar" data-streak="0" data-gems="320">
+  <div class="banner banner-warning"><svg class="i"><use href="#i-flame"/></svg><div class="grow"><b>Perdiste tu racha de 12 días.</b><div class="small">Puedes recuperarla durante <b>31 h</b> más.</div></div></div>
+  <div class="card streak-card mt-4" style="max-width:560px"><img src="../assets/items/repair.svg" alt=""><div class="stack-sm"><b>Reparar racha</b><span class="small muted">Vuelves a tener 12 días. Solo una vez cada 30 días.</span><div class="row-between"><span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>200</span><button class="btn btn-primary btn-sm">Reparar · 200 💎</button></div></div></div>
+</section>
+
+<section class="wf-view" data-label="Máximo de protectores / sin gemas" data-gems="80">
+  <div class="page-head"><div><h1 class="h1">Tienda</h1></div><span class="stat stat-gems" style="font-size:1.25rem"><svg class="i"><use href="#i-gem"/></svg>80</span></div>
+  <div class="streak-row">
+    <div class="card streak-card"><img src="../assets/items/freeze.svg" alt=""><div class="stack-sm"><b>Protector de racha</b><span class="small">Tienes <b>2 de 2</b></span><div class="alert"><svg class="i"><use href="#i-info"/></svg><span>Ya tienes el máximo. Usa uno para comprar otro.</span></div></div></div>
+    <div class="card streak-card"><img src="../assets/items/hoodie.svg" alt=""><div class="stack-sm"><b>Hoodie</b><div class="alert alert-warning"><svg class="i"><use href="#i-gem"/></svg><span>Te faltan 70 💎. Completa misiones (+10 cada una) o un mundo (+50).</span></div><a class="btn btn-secondary btn-sm" href="12-map.html">Ir a practicar</a></div></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

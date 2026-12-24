@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 23 Celebraciones</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .cel-wrap { min-height: 100vh; display: grid; place-items: center; padding: var(--space-5); background: var(--color-page); }
+  .cel-wrap .celebration { width: min(720px, 100%); min-height: 520px; background: var(--gradient-hero); }
+  .cel-wrap .replay { margin-top: var(--space-3); }
+  .big-medal { width: 120px; height: 120px; }
+  .flame-big { font-size: 5rem; line-height: 1; }
+</style>
+</head>
+<body data-wf="23">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>— overlay sobre la pantalla donde ocurre</dd>
+    <dt>Datos</dt><dd>Eventos que devuelve la API en la respuesta (paso, nivel, racha, logro, meta)</dd>
+    <dt>Acceso</dt><dd>—</dd>
+    <dt>SEO</dt><dd>—</dd>
+    <dt>Spec</dt><dd>S27/S28 (celebraciones con Rive; aquí CSS) · S23 (calibración, subnivel, ".3 Próximamente")</dd>
+  </dl>
+  <ul class="mt-3"><li>Ninguna bloquea más de 3 s; se pueden saltar. "Animaciones reducidas" (perfil) o <code>prefers-reduced-motion</code>: sin confeti ni rebote.</li><li>Valores de KB 09: subnivel +30 💎 · mundo +50 💎 · racha 7 días +50 💎 · meta diaria +5 💎 · Error vencido +50 💎.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Paso aprobado · 3 estrellas">
+  <div class="cel-wrap"><div>
+    <div class="celebration is-inline" id="c1"><div class="confetti"></div><div class="celebration-glow"></div><a class="btn btn-on-night btn-sm celebration-skip" href="21-stage-results.html">Saltar</a>
+      <div class="celebration-card"><span class="stars is-lg"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span><b class="h1">¡3 estrellas!</b><p>Pedir cambios con tacto · 96</p><div class="cluster" style="justify-content:center"><span class="badge badge-night"><svg class="i"><use href="#i-bolt"/></svg>+10 XP extra</span><span class="badge badge-night"><svg class="i"><use href="#i-gem"/></svg>+5</span></div></div>
+      <div class="celebration-progress"></div></div>
+    <button class="btn btn-secondary btn-sm replay" data-replay="#c1"><svg class="i i-sm"><use href="#i-refresh"/></svg>Repetir</button>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Mundo completado">
+  <div class="cel-wrap"><div>
+    <div class="celebration is-inline" id="c2"><div class="confetti"></div><div class="celebration-glow"></div><button class="btn btn-on-night btn-sm celebration-skip">Saltar</button>
+      <div class="celebration-card"><img src="../assets/worlds/05-feedback-review.svg" alt="" width="120"><b class="h1">¡Mundo completado!</b><p>Feedback &amp; Code Review</p><div class="cluster" style="justify-content:center"><span class="badge badge-night"><svg class="i"><use href="#i-bolt"/></svg>+100 XP</span><span class="badge badge-night"><svg class="i"><use href="#i-gem"/></svg>+50</span></div></div>
+      <div class="celebration-progress"></div></div>
+    <button class="btn btn-secondary btn-sm replay" data-replay="#c2"><svg class="i i-sm"><use href="#i-refresh"/></svg>Repetir</button>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Subiste de subnivel">
+  <div class="cel-wrap"><div>
+    <div class="celebration is-inline" id="c3"><div class="confetti"></div><div class="celebration-glow"></div><button class="btn btn-on-night btn-sm celebration-skip">Saltar</button>
+      <div class="celebration-card"><span class="skill" data-skill="W" style="background:#fff;height:36px;padding:0 14px"><span class="skill-letter">W</span>Escribir</span><b class="display" style="color:#fff">A2.1 → A2.2</b><p>Tu dominio llegó a 80%. ¡Sigue así!</p><span class="badge badge-night"><svg class="i"><use href="#i-gem"/></svg>+30</span></div>
+      <div class="celebration-progress"></div></div>
+    <button class="btn btn-secondary btn-sm replay" data-replay="#c3"><svg class="i i-sm"><use href="#i-refresh"/></svg>Repetir</button>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Hito de racha · 7 días">
+  <div class="cel-wrap"><div>
+    <div class="celebration is-inline" id="c4" style="background:linear-gradient(160deg,var(--color-night),var(--color-streak-text))"><div class="confetti"></div><div class="celebration-glow"></div><button class="btn btn-on-night btn-sm celebration-skip">Saltar</button>
+      <div class="celebration-card"><span class="medal is-streak big-medal"><svg class="i i-xl"><use href="#i-flame"/></svg></span><b class="h1">¡Una semana!</b><p>7 días seguidos practicando. Ganaste la insignia 🔥 Una semana.</p><span class="badge badge-night"><svg class="i"><use href="#i-gem"/></svg>+50</span></div>
+      <div class="celebration-progress"></div></div>
+    <button class="btn btn-secondary btn-sm replay" data-replay="#c4"><svg class="i i-sm"><use href="#i-refresh"/></svg>Repetir</button>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Logro desbloqueado">
+  <div class="cel-wrap"><div>
+    <div class="celebration is-inline" id="c5"><div class="confetti"></div><div class="celebration-glow"></div><button class="btn btn-on-night btn-sm celebration-skip">Saltar</button>
+      <div class="celebration-card"><span class="medal is-brand big-medal"><svg class="i i-xl"><use href="#i-headphones"/></svg></span><span class="eyebrow" style="color:var(--color-xp-bright)">Logro nuevo</span><b class="h1">Oído fino</b><p>10 dictados con 95 o más.</p><span class="badge badge-night"><svg class="i"><use href="#i-gem"/></svg>+50</span></div>
+      <div class="celebration-progress"></div></div>
+    <button class="btn btn-secondary btn-sm replay" data-replay="#c5"><svg class="i i-sm"><use href="#i-refresh"/></svg>Repetir</button>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Meta diaria cumplida">
+  <div class="cel-wrap"><div>
+    <div class="celebration is-inline" id="c6"><div class="confetti"></div><div class="celebration-glow"></div><button class="btn btn-on-night btn-sm celebration-skip">Saltar</button>
+      <div class="celebration-card"><span class="ring is-done" style="--p:100;--size:120px;--stroke:12px;--ring-bg:rgba(255,255,255,.15)"><svg class="i i-xl"><use href="#i-check"/></svg></span><b class="h1">¡Meta de hoy!</b><p>50 / 50 XP · racha de 13 días</p><span class="badge badge-night"><svg class="i"><use href="#i-gem"/></svg>+5</span></div>
+      <div class="celebration-progress"></div></div>
+    <button class="btn btn-secondary btn-sm replay" data-replay="#c6"><svg class="i i-sm"><use href="#i-refresh"/></svg>Repetir</button>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Error vencido (mastered)">
+  <div class="cel-wrap"><div>
+    <div class="celebration is-inline" id="c7"><div class="confetti"></div><div class="celebration-glow"></div><button class="btn btn-on-night btn-sm celebration-skip">Saltar</button>
+      <div class="celebration-card"><span class="medal big-medal"><svg class="i i-xl"><use href="#i-shield"/></svg></span><span class="eyebrow" style="color:var(--color-xp-bright)">Error vencido</span><b class="h1">Preguntas con "do"</b><p>Ya no se te escapa. Lo pasamos a dominado.</p><span class="badge badge-night"><svg class="i"><use href="#i-gem"/></svg>+50</span></div>
+      <div class="celebration-progress"></div></div>
+    <button class="btn btn-secondary btn-sm replay" data-replay="#c7"><svg class="i i-sm"><use href="#i-refresh"/></svg>Repetir</button>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Versión estática (movimiento reducido)">
+  <div class="cel-wrap"><div class="reduce-motion">
+    <div class="celebration is-inline"><button class="btn btn-on-night btn-sm celebration-skip">Cerrar</button>
+      <div class="celebration-card"><span class="stars is-lg"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span><b class="h1">¡Paso aprobado!</b><p>Sin confeti ni rebote. Se cierra solo o con "Cerrar".</p></div></div>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Mensajes de nivel (toasts)">
+  <div class="cel-wrap" style="place-items:start center"><div class="stack" style="width:min(520px,100%)">
+    <h1 class="h2">Mensajes de nivel</h1>
+    <div class="toast toast-level is-static"><svg class="i"><use href="#i-sliders"/></svg><div><b>Ajustamos tu nivel</b><div class="small">Ajustamos tu nivel de Writing a A2.2 para que vayas a tu ritmo.</div></div><button class="toast-close" aria-label="Cerrar"><svg class="i i-sm"><use href="#i-x"/></svg></button></div>
+    <div class="toast toast-success is-static"><svg class="i"><use href="#i-trophy"/></svg><div><b>¡Subiste a Listening B1.1!</b><div class="small">+30 💎</div></div></div>
+    <div class="card stack-sm"><div class="row-between"><span class="skill" data-skill="R"><span class="skill-letter">R</span>Leer</span><span class="level-pill">B1.3</span></div><div class="progress"><span style="--value:84%"></span></div><div class="row-between small"><span class="muted">Dominio 84%</span><span class="badge"><svg class="i i-sm"><use href="#i-lock"/></svg>Examen B2 · Próximamente</span></div><p class="small muted">Llegaste al último subnivel de B1. El examen para pasar a B2 llega en una próxima versión.</p></div>
+  </div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

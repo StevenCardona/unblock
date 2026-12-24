@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 04 Términos y privacidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .legal { max-width: 1080px; margin: 0 auto; padding: var(--space-7) var(--space-6) var(--space-8); display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-7); }
+  .legal-toc { position: sticky; top: 90px; align-self: start; }
+  .legal-head { background: var(--gradient-hero); color: var(--color-night-text); padding: var(--space-7) var(--space-6); }
+  .legal-head > div { max-width: 1080px; margin: 0 auto; }
+  .legal-head h1 { color: #fff; }
+  @media (max-width: 900px) { .legal { grid-template-columns: 1fr; padding: var(--space-5) var(--space-4); } .legal-toc { position: static; } .legal-head { padding: var(--space-6) var(--space-4); } }
+</style>
+</head>
+<body data-wf="04">
+<template id="wf-sheet">
+  <dl>
+    <dt>Rutas</dt><dd><code>/terms</code> · <code>/privacy</code> · <code>/en/terms</code> · <code>/en/privacy</code> (rutas exactas [por confirmar en S11])</dd>
+    <dt>Datos</dt><dd><code>GET /api/legal-documents/:kind/current</code> (pública), cacheada por días</dd>
+    <dt>Acceso</dt><dd>Pública</dd>
+    <dt>SEO</dt><dd>Indexable · <code>marketing.legal.termsTitle</code> / <code>privacyTitle</code> · JSON-LD <code>WebPage</code></dd>
+    <dt>Spec</dt><dd>S11 · textos revisados por abogado antes del lanzamiento (S46)</dd>
+  </dl>
+</template>
+
+<section class="wf-view" data-label="Términos">
+  <header class="public-header"><a class="brand" href="03-welcome.html"><img src="../assets/logo/wordmark-light.svg" alt="Unblock" style="width:150px;height:auto"></a><a class="btn btn-on-night btn-sm" href="03-welcome.html"><svg class="i i-sm"><use href="#i-arrow-left"/></svg>Volver</a></header>
+  <div class="legal-head"><div><span class="badge badge-night">Versión 1 · vigente desde 2027-01-15 [por confirmar]</span><h1 class="h1 mt-3">Términos y condiciones</h1><p class="mt-2">Lo que aceptas al usar Unblock, en palabras claras.</p></div></div>
+  <div class="legal">
+    <nav class="legal-toc settings-nav" aria-label="Índice"><a class="is-active" href="#">1. Qué es Unblock</a><a href="#">2. Tu cuenta</a><a href="#">3. Uso permitido</a><a href="#">4. Gemas y XP</a><a href="#">5. Contenido generado por IA</a><a href="#">6. Cambios</a><a href="#">7. Contacto</a></nav>
+    <article class="prose">
+      <div class="alert alert-warning mb-4"><svg class="i"><use href="#i-alert"/></svg><span>Texto de ejemplo para el wireframe. El documento real lo redacta y revisa un abogado.</span></div>
+      <h2>1. Qué es Unblock</h2>
+      <p>Una app para practicar inglés de trabajo en tecnología. No es un curso con profesores ni certifica oficialmente tu nivel.</p>
+      <h2>2. Tu cuenta</h2>
+      <p>Es personal. Debes ser mayor de 18 años. Puedes borrarla cuando quieras desde tu perfil.</p>
+      <h2>3. Uso permitido</h2>
+      <ul><li>No uses la app para molestar a otros.</li><li>No intentes vulnerar la seguridad.</li><li>No compartas tu cuenta.</li></ul>
+      <h2>4. Gemas y XP</h2>
+      <p>Son parte del juego. No tienen valor real y no se cambian por dinero.</p>
+      <h2>5. Contenido generado por IA</h2>
+      <p>Los ejercicios y las correcciones los genera una IA. Pueden tener errores; puedes reportarlos con 👎.</p>
+    </article>
+  </div>
+  <footer class="footer"><div class="row-between" style="max-width:1080px;margin:0 auto"><span class="small">© 2026 Unblock</span><nav class="cluster small"><a href="#v=0">Términos</a><a href="#v=1">Privacidad</a></nav></div></footer>
+</section>
+
+<section class="wf-view" data-label="Privacidad">
+  <header class="public-header"><a class="brand" href="03-welcome.html"><img src="../assets/logo/wordmark-light.svg" alt="Unblock" style="width:150px;height:auto"></a><a class="btn btn-on-night btn-sm" href="03-welcome.html"><svg class="i i-sm"><use href="#i-arrow-left"/></svg>Volver</a></header>
+  <div class="legal-head"><div><span class="badge badge-night">Versión 1 · Ley 1581 de 2012</span><h1 class="h1 mt-3">Política de tratamiento de datos</h1><p class="mt-2">Qué datos guardamos, para qué y cómo ejercer tus derechos.</p></div></div>
+  <div class="legal">
+    <nav class="legal-toc settings-nav" aria-label="Índice"><a class="is-active" href="#">1. Datos que guardamos</a><a href="#">2. Tu voz</a><a href="#">3. Cuánto tiempo</a><a href="#">4. Proveedores de IA</a><a href="#">5. Tus derechos</a></nav>
+    <article class="prose">
+      <h2>1. Datos que guardamos</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Dato</th><th>Para qué</th><th>Sensible</th></tr></thead><tbody><tr><td>Correo y nombre</td><td>Tu cuenta</td><td>No</td></tr><tr><td>Grabaciones de voz</td><td>Calificar tu speaking</td><td><span class="badge badge-warning">Sí</span></td></tr><tr><td>Textos de ejercicios</td><td>Calificar y tu historial</td><td>No</td></tr></tbody></table></div>
+      <h2>2. Tu voz</h2>
+      <p>Se guarda cifrada y solo se usa para calificar. Los audios de práctica se borran a los 90 días; queda la transcripción.</p>
+      <h2>5. Tus derechos</h2>
+      <p>Ver, corregir, exportar y borrar tus datos desde Perfil → Ajustes → Privacidad.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <header class="public-header"><a class="brand" href="03-welcome.html"><img src="../assets/logo/wordmark-light.svg" alt="Unblock" style="width:150px;height:auto"></a></header>
+  <div class="legal-head"><div class="stack-sm"><span class="skeleton sk-line w-40" style="opacity:.3"></span><span class="skeleton sk-line is-lg w-60" style="opacity:.3"></span></div></div>
+  <div class="legal"><div class="stack-sm"><span class="skeleton sk-line"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line w-80"></span></div><div class="stack-sm"><span class="skeleton sk-line is-lg w-40"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line w-60"></span><span class="skeleton sk-line is-lg w-40 mt-4"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line w-80"></span></div></div>
+</section>
+
+<section class="wf-view" data-label="Error al cargar">
+  <header class="public-header"><a class="brand" href="03-welcome.html"><img src="../assets/logo/wordmark-light.svg" alt="Unblock" style="width:150px;height:auto"></a></header>
+  <div class="error-state" style="min-height:70vh;justify-content:center"><img class="empty-art" src="../assets/states/error.svg" alt=""><h1 class="h2">No pudimos cargar el documento</h1><p>Intenta de nuevo en un momento.</p><button class="btn btn-primary"><svg class="i"><use href="#i-refresh"/></svg>Reintentar</button></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

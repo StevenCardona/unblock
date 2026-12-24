@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 14 Mundo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .world-hero { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-5); align-items: center; padding: var(--space-5) var(--space-6); border-radius: var(--radius-xl); background: var(--gradient-night); color: var(--color-night-text); }
+  .world-hero h1 { color: #fff; }
+  .world-hero .world-badge { width: 96px; height: 96px; border-radius: 28px; background: rgba(255,255,255,.08); display: grid; place-items: center; }
+  .world-hero .world-badge img { width: 80px; }
+  .stage-path { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-7) var(--space-4); gap: var(--space-6); }
+  .stage-path .stage-node:nth-child(4n+2) { transform: translateX(70px); }
+  .stage-path .stage-node:nth-child(4n+4) { transform: translateX(-70px); }
+  .stage-path .stage-node .stars { margin-top: 2px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--color-ink-soft); text-decoration: none; margin-bottom: var(--space-3); }
+  @media (max-width: 700px) {
+    .world-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: var(--space-5); }
+    .stage-path .stage-node:nth-child(4n+2) { transform: translateX(40px); }
+    .stage-path .stage-node:nth-child(4n+4) { transform: translateX(-40px); }
+  }
+</style>
+</head>
+<body data-wf="14" data-shell="app" data-nav="map">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/map/worlds/[worldKey]</code> · ej. <code>/map/worlds/feedback-review</code></dd>
+    <dt>Datos</dt><dd><code>GET /api/worlds/:worldKey</code> (guía, pasos con estrellas y estado, reto final, motivo de bloqueo)</dd>
+    <dt>Acceso</dt><dd>Sesión. Exploración: se ve todo con candado (<code>explore_mode</code>). Mundo no desbloqueado: motivo <code>progression</code></dd>
+    <dt>SEO</dt><dd><code>world.metaTitle</code> con el nombre del mundo · noindex</dd>
+    <dt>Spec</dt><dd>S15 (pantalla) · S23 (progreso real, rejugar)</dd>
+  </dl>
+  <ul class="mt-3"><li>5 pasos + reto final (KB 06 §1). Estrellas: ⭐ ≥ 70 · ⭐⭐ ≥ 85 · ⭐⭐⭐ ≥ 95.</li><li>Mundo completado: todos los pasos + reto final ≥ 75%.</li><li>Nombres de pasos: ejemplos a partir de los objetivos can-do de KB 06 §2. Guía provisional (P-2).</li></ul>
+</template>
+
+<section class="wf-view" data-label="En progreso">
+  <a class="back" href="12-map.html"><svg class="i"><use href="#i-arrow-left"/></svg>Mapa</a>
+  <div class="world-hero"><span class="world-badge"><img src="../assets/worlds/05-feedback-review.svg" alt=""></span><div><span class="eyebrow" style="color:var(--color-xp-bright)">Mundo 3 de 10 · A2</span><h1 class="h1">Feedback &amp; Code Review</h1><p class="small mt-1">Sugerir un cambio sin sonar agresivo y aceptar feedback.</p></div><div class="stack-sm" style="min-width:180px"><span class="small">2 de 5 pasos</span><div class="progress on-night"><span style="--value:40%"></span></div></div></div>
+  <div class="with-rail mt-4">
+    <div class="stage-path">
+      <a class="stage-node is-done" href="21-stage-results.html"><span class="stage-btn"><svg class="i"><use href="#i-check"/></svg></span><span class="stage-label">1 · Agradecer y aceptar feedback</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+      <a class="stage-node is-done" href="21-stage-results.html"><span class="stage-btn"><svg class="i"><use href="#i-check"/></svg></span><span class="stage-label">2 · Preguntar cuando algo no queda claro</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span></a>
+      <a class="stage-node is-current" href="16-stage-intro.html"><span class="stage-start">Empezar</span><span class="stage-btn"><svg class="i"><use href="#i-play"/></svg></span><span class="stage-label">3 · Pedir cambios con tacto</span></a>
+      <div class="stage-node"><span class="stage-btn"><svg class="i"><use href="#i-lock"/></svg></span><span class="stage-label">4 · Sugerir alternativas</span></div>
+      <div class="stage-node"><span class="stage-btn"><svg class="i"><use href="#i-lock"/></svg></span><span class="stage-label">5 · Responder un comentario de PR</span></div>
+      <div class="stage-node is-final is-locked"><span class="stage-btn"><svg class="i"><use href="#i-swords"/></svg></span><span class="stage-label">Reto final · Tu primer code review en vivo</span><span class="small muted">Se abre al aprobar los 5 pasos</span></div>
+    </div>
+    <aside class="rail">
+      <div class="card"><div class="guide"><span class="guide-portrait"><img src="../assets/guides/05-kenji.svg" alt=""></span><p class="bubble"><span class="bubble-name">Kenji · Senior Developer</span>Hoy practicamos cómo pedir cambios sin sonar duro. Ayer el "should" te salió muy directo.</p></div></div>
+      <div class="card"><div class="card-head"><h2 class="h3">Conceptos del mundo</h2><a class="small" href="25-study-concepts.html">Ver todos</a></div>
+        <a class="list-item" href="26-concept.html"><span class="icon-badge"><svg class="i"><use href="#i-lightbulb"/></svg></span><span class="grow"><span class="title">Suavizadores: <span class="en">could, might, maybe</span></span><span class="small muted d-block">A2 · 3 min</span></span><span class="badge badge-warning">Te cuesta</span></a>
+        <a class="list-item" href="26-concept.html"><span class="icon-badge"><svg class="i"><use href="#i-lightbulb"/></svg></span><span class="grow"><span class="title"><span class="en">Should</span> vs <span class="en">could</span></span><span class="small muted d-block">A2 · 2 min</span></span></a>
+        <a class="list-item" href="26-concept.html"><span class="icon-badge"><svg class="i"><use href="#i-lightbulb"/></svg></span><span class="grow"><span class="title"><span class="en">What about…?</span></span><span class="small muted d-block">A2 · 2 min</span></span></a>
+      </div>
+      <div class="card card-sunken"><div class="row"><span class="icon-badge is-gems"><svg class="i"><use href="#i-gem"/></svg></span><div class="small"><b>Al completar el mundo</b><div class="muted">+50 💎 y +100 XP por el reto final</div></div></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Primera entrada (la guía se presenta)">
+  <div class="full-state" style="min-height:70vh"><div class="card" style="max-width:560px">
+    <span class="guide-portrait is-xl"><img src="../assets/guides/05-kenji.svg" alt="Kenji"></span>
+    <span class="eyebrow">Nuevo mundo</span>
+    <h1 class="h1">Feedback &amp; Code Review</h1>
+    <p class="bubble" style="text-align:left"><span class="bubble-name">Kenji · Senior Developer</span>Hola, soy Kenji, senior del equipo. Aquí vas a aprender a pedir cambios en un code review sin sonar agresivo.</p>
+    <div class="cluster" style="justify-content:center"><span class="badge">5 pasos</span><span class="badge">Reto final</span><span class="badge">5–10 min por paso</span></div>
+    <a class="btn btn-primary btn-lg" href="#v=0">¡Vamos!</a>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Paso bloqueado · tocar">
+  <a class="back" href="12-map.html"><svg class="i"><use href="#i-arrow-left"/></svg>Mapa</a>
+  <div class="modal-inline" style="max-width:440px;margin:var(--space-6) auto">
+    <div class="modal-body stack-sm" style="padding:var(--space-5)"><span class="icon-badge is-lg"><svg class="i i-lg"><use href="#i-lock"/></svg></span><h2 class="h3">Paso 4 · Sugerir alternativas</h2><p class="muted">Se abre cuando apruebes el paso 3 con 70 o más.</p></div>
+    <div class="modal-foot"><button class="btn btn-ghost">Cerrar</button><a class="btn btn-primary" href="16-stage-intro.html">Ir al paso 3</a></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Mundo completado · rejugar">
+  <a class="back" href="12-map.html"><svg class="i"><use href="#i-arrow-left"/></svg>Mapa</a>
+  <div class="world-hero"><span class="world-badge"><img src="../assets/worlds/02-daily-standup.svg" alt=""></span><div><span class="eyebrow" style="color:var(--color-xp-bright)">Completado · 13 de 15 estrellas</span><h1 class="h1">Daily Standup</h1><p class="small mt-1">Rejuega un paso para subir estrellas. Los ejercicios son nuevos.</p></div><span class="badge badge-success"><svg class="i i-sm"><use href="#i-check"/></svg>Completado</span></div>
+  <div class="with-rail mt-4">
+    <div class="stage-path">
+      <a class="stage-node is-done" href="16-stage-intro.html"><span class="stage-btn"><svg class="i"><use href="#i-refresh"/></svg></span><span class="stage-label">1 · Decir qué hiciste ayer</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+      <a class="stage-node is-done" href="16-stage-intro.html"><span class="stage-btn"><svg class="i"><use href="#i-refresh"/></svg></span><span class="stage-label">2 · Contar tu plan de hoy</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span></a>
+      <a class="stage-node is-done" href="16-stage-intro.html"><span class="stage-btn"><svg class="i"><use href="#i-refresh"/></svg></span><span class="stage-label">3 · Decir que estás bloqueado</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+      <a class="stage-node is-done" href="16-stage-intro.html"><span class="stage-btn"><svg class="i"><use href="#i-refresh"/></svg></span><span class="stage-label">4 · Pedir ayuda</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span></a>
+      <a class="stage-node is-done" href="16-stage-intro.html"><span class="stage-btn"><svg class="i"><use href="#i-refresh"/></svg></span><span class="stage-label">5 · Update en menos de un minuto</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+      <a class="stage-node is-final" href="16-stage-intro.html"><span class="stage-btn"><svg class="i"><use href="#i-trophy"/></svg></span><span class="stage-label">Reto final · El daily con todo el equipo</span><span class="badge badge-success">88</span></a>
+    </div>
+    <aside class="rail"><div class="card"><div class="guide"><span class="guide-portrait is-lg"><img src="../assets/guides/02-tom.svg" alt=""></span><p class="bubble"><span class="bubble-name">Tom · Scrum Master</span>¡Tu update ya dura menos de un minuto! Kenji te espera en Feedback &amp; Code Review.</p></div></div></aside>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Bloqueado (exploración / progresión)" data-explore data-streak="0" data-xp="0" data-review="0">
+  <a class="back" href="12-map.html#v=1"><svg class="i"><use href="#i-arrow-left"/></svg>Mapa</a>
+  <div class="world-hero" style="filter:saturate(.6)"><span class="world-badge"><img src="../assets/worlds/10-job-interview.svg" alt=""></span><div><span class="eyebrow" style="color:var(--color-night-muted)">Mundo · bloqueado</span><h1 class="h1">Job Interview</h1><p class="small mt-1">Contar una experiencia con el método STAR; hablar de tu experiencia.</p></div><span class="lock-chip"><svg class="i i-sm"><use href="#i-lock"/></svg>Bloqueado</span></div>
+  <div class="grid-2 mt-4">
+    <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-target"/></svg></span><b>Modo exploración</b><p class="small">Haz la prueba de nivel para abrir tu primer mundo. Ves todo, pero aún no puedes jugar.</p><a class="btn btn-primary btn-sm" href="15-placement.html">Hacer la prueba</a><span class="micro muted">Motivo: <code>explore_mode</code></span></div>
+    <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-flag"/></svg></span><b>Aún no llegas aquí</b><p class="small">Se abre al aprobar el reto final de <b>Slack &amp; Email</b>.</p><a class="btn btn-secondary btn-sm" href="14-world.html">Ir a mi mundo actual</a><span class="micro muted">Motivo: <code>progression</code></span></div>
+  </div>
+  <div class="card mt-4"><div class="guide"><span class="guide-portrait"><img src="../assets/guides/10-omar.svg" alt=""></span><p class="bubble small"><span class="bubble-name">Omar · Recruiter</span>Cuando llegues, practicaremos tu entrevista con preguntas reales.</p></div></div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <div class="sk-line w-40"></div>
+  <div class="sk-block mt-3" style="height:150px;border-radius:var(--radius-xl)"></div>
+  <div class="with-rail mt-4"><div class="card stack" style="align-items:center"><div class="sk-circle" style="width:78px;height:78px"></div><div class="sk-circle" style="width:78px;height:78px"></div><div class="sk-circle" style="width:78px;height:78px"></div></div><aside class="rail"><div class="card"><div class="sk-block" style="height:120px"></div></div></aside></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

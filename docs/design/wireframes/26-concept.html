@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 26 Concepto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .example { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) 0; }
+  .example + .example { border-top: 1px solid var(--color-border); }
+  .your-case { border-left: 4px solid var(--color-brand); background: var(--color-brand-tint); }
+</style>
+</head>
+<body data-wf="26" data-shell="app" data-nav="study">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/study/concepts/[slug]</code> · ej. <code>/study/concepts/past-simple-vs-present-perfect</code></dd>
+    <dt>Datos</dt><dd><code>/api/study/*</code> (concepto publicado + bloque "Tu caso" del usuario + quiz) · guardar con <code>/api/saved-items/*</code></dd>
+    <dt>Acceso</dt><dd>Sesión. Exploración: se ve la ficha; "Tu caso" no aparece</dd>
+    <dt>SEO</dt><dd>Fila <code>/study/concepts/[slug]</code> (título del concepto) · noindex</dd>
+    <dt>Spec</dt><dd>S30 (<code>ConceptScreen</code>, <code>ConceptQuiz</code>, <code>YourCaseBlock</code>)</dd>
+  </dl>
+  <ul class="mt-3"><li>Explicación ≤ ~200 palabras · 3–5 ejemplos de trabajo tech · errores típicos de hispanohablantes · quiz de 3 preguntas (10 XP, primera vez del día).</li><li>"Tu caso" solo si tiene errores de esa categoría.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Ficha">
+  <nav class="breadcrumb"><a href="24-study-for-you.html">Estudio</a><svg class="i i-sm"><use href="#i-chevron-right"/></svg><a href="25-study-concepts.html">Conceptos</a><svg class="i i-sm"><use href="#i-chevron-right"/></svg><span>Past simple vs present perfect</span></nav>
+  <div class="page-head mt-3"><div><div class="cluster"><span class="level-pill is-light">A2</span><span class="skill" data-skill="W"><span class="skill-letter">W</span>Escribir</span><span class="skill" data-skill="S"><span class="skill-letter">S</span>Hablar</span></div><h1 class="h1 mt-2">Past simple vs present perfect</h1><p class="lead mt-1">Para tu update del daily.</p></div><button class="btn btn-secondary" data-toast="success" data-toast-title="Concepto guardado" data-toast-text="En Estudio → Guardados."><svg class="i"><use href="#i-star"/></svg>Guardar</button></div>
+  <div class="with-rail">
+    <div class="stack">
+      <div class="card prose"><h2 class="h3">La idea</h2><p>Usa el <b>past simple</b> cuando dices <b>cuándo</b> pasó: <i class="en">yesterday, last sprint, on Monday</i>. Usa el <b>present perfect</b> cuando importa el <b>resultado ahora</b> y no dices cuándo: <i class="en">I've finished the login page</i> (ya está lista).</p><p>En el daily, lo de ayer va en past simple; lo que ya está hecho y quieres destacar, en present perfect.</p></div>
+      <div class="card"><h2 class="h3">Ejemplos en tu trabajo</h2>
+        <div class="example"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div><p class="en"><b>Yesterday I fixed</b> the bug in the checkout.</p><p class="small muted">Ayer arreglé el bug del checkout.</p></div></div>
+        <div class="example"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div><p class="en"><b>I've already merged</b> the PR.</p><p class="small muted">Ya hice merge del PR.</p></div></div>
+        <div class="example"><button class="speak-btn" aria-label="Escuchar"><svg class="i"><use href="#i-volume"/></svg></button><div><p class="en"><b>Have you deployed</b> the hotfix?</p><p class="small muted">¿Ya desplegaste el hotfix?</p></div></div>
+      </div>
+      <div class="card"><h2 class="h3">Errores típicos</h2>
+        <div class="correction mt-3"><span class="from en">I have finished it yesterday.</span><span class="to en">I finished it yesterday.</span><span class="why">Con "yesterday" va past simple.</span></div>
+        <div class="correction mt-2"><span class="from en">I have 5 years working here.</span><span class="to en">I've been working here for 5 years.</span><span class="why">Así se dice tiempo trabajando en un lugar.</span></div>
+      </div>
+      <div class="card your-case"><div class="row"><span class="icon-badge"><svg class="i"><use href="#i-user"/></svg></span><h2 class="h3">Tu caso</h2></div><p class="mt-2">En el paso 2 de Daily Standup escribiste <span class="en"><s>Yesterday I have finish the tests</s></span>. Lo correcto: <b class="en">Yesterday I finished the tests.</b></p><a class="small" href="27-study-notes.html#v=1">Ver el apunte de ese paso</a></div>
+    </div>
+    <aside class="rail">
+      <div class="card stack-sm"><h2 class="h3">Mini quiz</h2><p class="small muted">3 preguntas · +10 XP</p><a class="btn btn-primary btn-block" href="#v=1">Hacer el quiz</a></div>
+      <div class="card stack-sm"><h2 class="h3">Practicar esto</h2><p class="small muted">4 ejercicios enfocados en este tema.</p><a class="btn btn-secondary btn-block" href="17-player-listening.html"><svg class="i"><use href="#i-target"/></svg>Practicar</a></div>
+      <div class="card card-tight"><b class="small">Aparece en</b><div class="cluster mt-2"><span class="chip">Daily Standup</span><span class="chip">1:1 &amp; Career</span></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Quiz">
+  <nav class="breadcrumb"><a href="25-study-concepts.html">Conceptos</a><svg class="i i-sm"><use href="#i-chevron-right"/></svg><span>Quiz</span></nav>
+  <div class="card stack mt-3" style="max-width:640px">
+    <div class="row-between"><b>Pregunta 2 de 3</b><div class="steps-dots"><span class="is-done"></span><span class="is-current"></span><span></span></div></div>
+    <p class="exercise-prompt" style="font-size:1.375rem">Elige la correcta para tu daily:</p>
+    <div class="option-list en" data-options><button class="option"><span class="option-key">1</span>Last week I have talked with the client.</button><button class="option"><span class="option-key">2</span>Last week I talked with the client.</button></div>
+    <button class="btn btn-primary" style="align-self:flex-end">Comprobar</button>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Quiz aprobado">
+  <div class="card stack" style="max-width:640px;text-align:center;align-items:center">
+    <span class="icon-badge is-lg is-xp"><svg class="i i-xl"><use href="#i-check"/></svg></span><h1 class="h2">3 de 3 · ¡Quiz aprobado!</h1><span class="badge badge-success">+10 XP</span><p class="small muted">Hoy ya no da más XP por este concepto. Puedes repetirlo cuando quieras.</p>
+    <div class="cluster" style="justify-content:center"><a class="btn btn-ghost" href="#v=0">Volver a la ficha</a><a class="btn btn-primary" href="17-player-listening.html">Practicar esto</a></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="No encontrado">
+  <div class="card empty"><img class="empty-art" src="../assets/states/search.svg" alt=""><h1 class="h2">Este concepto no existe o ya no está publicado</h1><p>Busca en la biblioteca.</p><a class="btn btn-primary" href="25-study-concepts.html">Ir a Conceptos</a></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

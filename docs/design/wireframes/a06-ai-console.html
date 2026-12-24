@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock admin — a06 Consola IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="a06" data-shell="admin" data-nav="ai">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>admin <code>/ai/*</code> (rutas, prompts, golden set, cola de revisión, uso)</dd>
+    <dt>Datos</dt><dd><code>/api/admin/ai/*</code> · tablas <code>ai_routes</code>, <code>prompts</code>, <code>ai_calls</code></dd>
+    <dt>Acceso</dt><dd><code>super_admin</code> (cola de revisión: también <code>content_editor</code>)</dd>
+    <dt>SEO</dt><dd>noindex</dd>
+    <dt>Spec</dt><dd>S42 · KB 11 §2.4 · KB 14</dd>
+  </dl>
+  <ul class="mt-3"><li>Proveedores y modelos de la tabla son de ejemplo; nunca van fijos en código.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Rutas por capacidad">
+  <div class="page-head"><div><h1 class="h1">Consola IA</h1></div></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Rutas</button><a class="tab" role="tab" aria-selected="false" href="#v=1">Prompts</a><a class="tab" role="tab" aria-selected="false" href="#v=2">Golden set</a><a class="tab" role="tab" aria-selected="false" href="#v=3">Cola de revisión</a></div>
+  <div class="table-wrap mt-4"><table class="table"><thead><tr><th>Capacidad</th><th>Principal</th><th>Fallback</th><th class="num">Latencia p50</th><th class="num">Error</th><th>Activa</th></tr></thead><tbody>
+    <tr><td><code>exercise.generate</code></td><td>proveedor A · modelo x</td><td>proveedor B · modelo y</td><td class="num">2,1 s</td><td class="num">0,3%</td><td><label class="switch"><input type="checkbox" checked aria-label="Activa"></label></td></tr>
+    <tr><td><code>exercise.grade</code></td><td>proveedor A · modelo x</td><td>proveedor B · modelo y</td><td class="num">1,4 s</td><td class="num">0,5%</td><td><label class="switch"><input type="checkbox" checked aria-label="Activa"></label></td></tr>
+    <tr><td><code>speech.transcribe</code></td><td>proveedor C</td><td>—</td><td class="num">0,9 s</td><td class="num">0,2%</td><td><label class="switch"><input type="checkbox" checked aria-label="Activa"></label></td></tr>
+    <tr><td><code>speech.pronounce</code></td><td>proveedor D</td><td>—</td><td class="num">1,1 s</td><td class="num">1,2%</td><td><label class="switch"><input type="checkbox" checked aria-label="Activa"></label></td></tr>
+    <tr><td><code>tone.chat</code></td><td>proveedor B · modelo z</td><td>plantilla base</td><td class="num">0,7 s</td><td class="num">0,1%</td><td><label class="switch"><input type="checkbox" checked aria-label="Activa"></label></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="wf-view" data-label="Prompts · comparar versiones">
+  <div class="page-head"><div><h1 class="h1">Consola IA · Prompts</h1></div></div>
+  <div class="row-between"><div class="row"><code>exercise.grade</code><select class="select" style="width:auto" aria-label="Versión A"><option>v6 (activa)</option></select><span class="muted">vs</span><select class="select" style="width:auto" aria-label="Versión B"><option>v7 (borrador)</option></select></div><div class="cluster"><button class="btn btn-secondary btn-sm">Correr golden set con v7</button><button class="btn btn-primary btn-sm">Activar v7</button></div></div>
+  <pre class="code-block mt-3">You grade a learner's answer for the exercise below.
+<span class="diff-del">- Return at most 3 corrections.</span>
+<span class="diff-add">+ Return at most {max_corrections} corrections, the most important for {sublevel}.</span>
+  Explain each correction in {interface_language}, in one short sentence.</pre>
+</section>
+
+<section class="wf-view" data-label="Golden set">
+  <div class="page-head"><div><h1 class="h1">Consola IA · Golden set</h1></div><button class="btn btn-primary btn-sm"><svg class="i i-sm"><use href="#i-play"/></svg>Correr evaluación</button></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Corrida</th><th>Capacidad</th><th>Prompt</th><th>Proveedor</th><th class="num">Casos</th><th class="num">Acuerdo con humano</th><th class="num">Costo</th></tr></thead><tbody>
+    <tr><td>hoy 10:12</td><td><code>exercise.grade</code></td><td>v7</td><td>proveedor A</td><td class="num">60</td><td class="num"><b class="text-success">91%</b></td><td class="num">US$0,42</td></tr>
+    <tr><td>20 dic</td><td><code>exercise.grade</code></td><td>v6</td><td>proveedor A</td><td class="num">60</td><td class="num">87%</td><td class="num">US$0,40</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="wf-view" data-label="Cola de revisión">
+  <div class="page-head"><div><h1 class="h1">Consola IA · Cola de revisión</h1><p class="muted mt-1">Ejercicios y feedback con 👎 o validación fallida</p></div></div>
+  <div class="grid-2" style="align-items:start">
+    <div class="table-wrap"><table class="table"><thead><tr><th>Motivo</th><th>Tipo</th><th>Nivel</th><th class="num">👎</th></tr></thead><tbody>
+      <tr><td><b>La calificación no es justa</b></td><td>WRITE_TASK</td><td>A2.2</td><td class="num">3</td></tr>
+      <tr><td><b>Validación de esquema fallida</b></td><td>LISTEN_CHOICE</td><td>B1.1</td><td class="num">—</td></tr>
+    </tbody></table></div>
+    <div class="card stack-sm"><h2 class="h3">WRITE_TASK · A2.2</h2><p class="small muted">Respuesta (sin datos personales) y feedback generado:</p><div class="card card-sunken card-tight small en">"Hi Laura, could you add a test…" → 58</div><div class="cluster"><button class="btn btn-ghost btn-sm">Descartar</button><button class="btn btn-secondary btn-sm">Agregar al golden set</button><button class="btn btn-danger btn-sm">Retirar del pool</button></div></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

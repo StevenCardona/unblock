@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 12 Mapa</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .map-world .map-canvas { height: 1120px; }
+  .map-path path { fill: none; stroke: var(--color-brand-tint-strong); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 2 26; vector-effect: non-scaling-stroke; }
+  .map-path path.is-walked { stroke: var(--color-xp); stroke-dasharray: none; stroke-width: 10; }
+  .map-canvas .world-node { margin-top: 24px; }
+  .map-world .map-canvas + p { margin-top: var(--space-8); }
+  .btn-link { padding: 0; border: 0; background: none; text-align: left; color: var(--color-brand-text); font-weight: var(--weight-semibold); text-decoration: underline; cursor: pointer; }
+  @media (max-width: 700px) {
+    .map-world .map-canvas { height: 1500px; }
+    .world-node { width: 120px; }
+    .world-node .world-art { width: 84px; height: 84px; border-radius: 24px; }
+    .world-node .world-art img { width: 66px; height: 66px; }
+    .map-avatar { width: 76px; }
+  }
+</style>
+</head>
+<body data-wf="12" data-shell="app" data-nav="map" data-content="full">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/map</code> — inicio de la app</dd>
+    <dt>Datos</dt><dd><code>GET /api/map</code> (temporada, mundos, estado, paso actual; en exploración devuelve candados) · <code>GET /api/me/plan/today</code> · <code>GET /api/me/gamification</code> (racha, gemas, XP, misiones)</dd>
+    <dt>Acceso</dt><dd>Sesión. Sin prueba de nivel → <b>modo exploración</b> (<code>explore_mode</code>): todo visible, mundos con candado y CTA a la prueba; nunca redirige</dd>
+    <dt>SEO</dt><dd><code>map.metaTitle</code> · noindex</dd>
+    <dt>Spec</dt><dd>S15 (mapa y exploración) · S23 (mundos y pasos) · S24 (plan de hoy) · S27/S28 (XP, racha, misiones)</dd>
+  </dl>
+  <ul class="mt-3"><li>Temporada 1 = 10 mundos en orden personalizado por metas (KB 06).</li><li>Un mundo se desbloquea al aprobar el reto final del anterior.</li><li>El avatar se para en el paso actual.</li></ul>
+</template>
+
+<!-- Map nodes are positioned in % so the same markup works at every width. -->
+
+<section class="wf-view" data-label="Día normal">
+  <div class="map-stage">
+    <div class="map-world">
+      <div class="map-head"><div><span class="eyebrow">Temporada 1 · Inglés de trabajo</span><h1 class="h1">Tu mapa</h1></div><span class="level-pill">Mapa A2.2</span></div>
+      <div class="map-canvas" aria-label="Mapa de la temporada">
+        <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 7 C 60 10, 75 14, 70 21 S 30 30, 30 36 C 30 42, 70 44, 70 50 S 30 58, 30 64 S 70 72, 70 78 S 30 86, 40 93"/><path class="is-walked" d="M28 7 C 60 10, 75 14, 70 21 S 30 30, 30 36"/></svg>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:28%;top:7%"><span class="world-art"><img src="../assets/worlds/01-first-day.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">First Day</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:70%;top:21%"><span class="world-art"><img src="../assets/worlds/02-daily-standup.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">Daily Standup</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i "><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-current" href="14-world.html" style="left:30%;top:36%"><span class="world-art"><img src="../assets/worlds/05-feedback-review.svg" alt=""></span><span class="world-name">Feedback &amp; Code Review</span><span class="badge badge-brand">Paso 3 de 5</span></a>
+        <img class="map-avatar" src="../assets/avatar/learner-transparent.svg" alt="Tú estás aquí" style="left:42%;top:34%">
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:70%;top:50%"><span class="world-art"><img src="../assets/worlds/10-job-interview.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Job Interview</span></a>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:30%;top:64%"><span class="world-art"><img src="../assets/worlds/04-slack-email.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Slack &amp; Email</span></a>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:70%;top:78%"><span class="world-art"><img src="../assets/worlds/03-tickets-bugs.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Tickets &amp; Bugs</span></a>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:40%;top:93%"><span class="world-art"><img src="../assets/worlds/06-client-meeting.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Client Meeting</span></a>
+      </div>
+      <p class="small muted text-center">+ 3 mundos más en la temporada (Demo, 1:1, Incidents). El orden depende de tus metas.</p>
+    </div>
+    <aside class="map-overlay" aria-label="Tu día">
+      <div class="card is-glass">
+        <details class="collapse">
+          <summary><span class="ring" style="--p:33;--size:40px"><span class="micro number">1/3</span></span><span class="grow"><span class="h3 d-block">Plan de hoy</span><span class="small muted">Siguiente: Paso 3 · 5 min</span></span><svg class="i collapse-chevron"><use href="#i-chevron-down"/></svg></summary>
+        <a class="plan-item is-done" href="22-review-session.html"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="grow"><span class="title">Repaso de frases</span><span class="small muted d-block">8 tarjetas · 3 min</span></span></a>
+        <a class="plan-item is-next" href="16-stage-intro.html"><span class="plan-check"></span><span class="grow"><span class="title">Paso 3 · Pedir cambios con tacto</span><span class="small muted d-block">Feedback &amp; Code Review · 5 min</span></span><svg class="i "><use href="#i-chevron-right"/></svg></a>
+        <a class="plan-item " href="26-concept.html"><span class="plan-check"></span><span class="grow"><span class="title">Refuerzo: Present perfect</span><span class="small muted d-block">Tu error más frecuente · 2 min</span></span></a>
+        </details>
+        <a class="btn btn-primary btn-block mt-3" href="16-stage-intro.html"><svg class="i "><use href="#i-play"/></svg>Seguir</a>
+      </div>
+      <div class="card is-glass">
+        <details class="collapse">
+          <summary><span class="icon-badge is-streak"><svg class="i "><use href="#i-target"/></svg></span><span class="grow"><span class="h3 d-block">Misiones de hoy</span><span class="small muted">1 de 3 · se renuevan en 6 h</span></span><svg class="i collapse-chevron"><use href="#i-chevron-down"/></svg></summary>
+        <div class="quest is-done"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check"/></svg></span><div class="quest-body"><span class="title small">Repasa 10 tarjetas</span><div class="progress is-thin "><span style="--value:100%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        <div class="quest "><span class="icon-badge "><svg class="i "><use href="#i-mic"/></svg></span><div class="quest-body"><span class="title small">Haz un ejercicio hablado con ≥ 80</span><div class="progress is-thin is-brand"><span style="--value:33%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        <div class="quest "><span class="icon-badge is-streak"><svg class="i "><use href="#i-bolt"/></svg></span><div class="quest-body"><span class="title small">Gana 50 XP</span><div class="progress is-thin is-streak"><span style="--value:70%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        </details>
+      </div>
+      <div class="card is-glass card-tight row"><span class="icon-badge is-warning"><svg class="i "><use href="#i-calendar"/></svg></span><div class="small"><b>Entrevista en 24 días</b><div class="muted">Te sumamos práctica de Job Interview.</div></div></div>
+    </aside>
+    <div class="map-dock card is-glass"><span class="icon-badge"><svg class="i "><use href="#i-map"/></svg></span><span class="grow"><span class="title small d-block">Paso 3 · Pedir cambios con tacto</span><button class="btn-link small" data-open="dlg-plan">Plan y misiones · 1 de 3 hechas</button></span><a class="btn btn-primary btn-sm" href="16-stage-intro.html"><svg class="i i-sm"><use href="#i-play"/></svg>Seguir</a></div>
+  </div>
+  <dialog class="modal is-sheet" id="dlg-plan" aria-label="Plan y misiones de hoy"><div class="sheet" style="box-shadow:none;max-width:none">
+      <div class="card card-flat">
+        <details class="collapse" open>
+          <summary><span class="ring" style="--p:33;--size:40px"><span class="micro number">1/3</span></span><span class="grow"><span class="h3 d-block">Plan de hoy</span><span class="small muted">Siguiente: Paso 3 · 5 min</span></span><svg class="i collapse-chevron"><use href="#i-chevron-down"/></svg></summary>
+        <a class="plan-item is-done" href="22-review-session.html"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="grow"><span class="title">Repaso de frases</span><span class="small muted d-block">8 tarjetas · 3 min</span></span></a>
+        <a class="plan-item is-next" href="16-stage-intro.html"><span class="plan-check"></span><span class="grow"><span class="title">Paso 3 · Pedir cambios con tacto</span><span class="small muted d-block">Feedback &amp; Code Review · 5 min</span></span><svg class="i "><use href="#i-chevron-right"/></svg></a>
+        <a class="plan-item " href="26-concept.html"><span class="plan-check"></span><span class="grow"><span class="title">Refuerzo: Present perfect</span><span class="small muted d-block">Tu error más frecuente · 2 min</span></span></a>
+        </details>
+        <a class="btn btn-primary btn-block mt-3" href="16-stage-intro.html"><svg class="i "><use href="#i-play"/></svg>Seguir</a>
+      </div>
+      <div class="card card-flat">
+        <details class="collapse" open>
+          <summary><span class="icon-badge is-streak"><svg class="i "><use href="#i-target"/></svg></span><span class="grow"><span class="h3 d-block">Misiones de hoy</span><span class="small muted">1 de 3 · se renuevan en 6 h</span></span><svg class="i collapse-chevron"><use href="#i-chevron-down"/></svg></summary>
+        <div class="quest is-done"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check"/></svg></span><div class="quest-body"><span class="title small">Repasa 10 tarjetas</span><div class="progress is-thin "><span style="--value:100%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        <div class="quest "><span class="icon-badge "><svg class="i "><use href="#i-mic"/></svg></span><div class="quest-body"><span class="title small">Haz un ejercicio hablado con ≥ 80</span><div class="progress is-thin is-brand"><span style="--value:33%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        <div class="quest "><span class="icon-badge is-streak"><svg class="i "><use href="#i-bolt"/></svg></span><div class="quest-body"><span class="title small">Gana 50 XP</span><div class="progress is-thin is-streak"><span style="--value:70%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        </details>
+      </div>
+    <button class="btn btn-ghost btn-block" data-close>Cerrar</button>
+  </div></dialog>
+</section>
+
+<section class="wf-view" data-label="Modo exploración (sin prueba)" data-explore data-streak="0" data-gems="200" data-xp="0" data-review="0">
+  <div class="map-stage">
+    <div class="map-world">
+      <div class="map-head"><div><span class="eyebrow">Temporada 1 · Inglés de trabajo</span><h1 class="h1">Tu mapa</h1></div><span class="level-pill is-light">Nivel: sin prueba</span></div>
+      <div class="map-canvas" aria-label="Mapa de la temporada">
+        <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 7 C 60 10, 75 14, 70 21 S 30 30, 30 36 C 30 42, 70 44, 70 50 S 30 58, 30 64 S 70 72, 70 78 S 30 86, 40 93"/></svg>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:28%;top:7%"><span class="world-art"><img src="../assets/worlds/01-first-day.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">First Day</span></a>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:70%;top:21%"><span class="world-art"><img src="../assets/worlds/02-daily-standup.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Daily Standup</span></a>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:30%;top:36%"><span class="world-art"><img src="../assets/worlds/05-feedback-review.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Feedback &amp; Code Review</span></a>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:70%;top:50%"><span class="world-art"><img src="../assets/worlds/10-job-interview.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Job Interview</span></a>
+      </div>
+    </div>
+    <aside class="map-overlay" aria-label="Tu día">
+      <div class="card card-night stack-sm"><div class="row"><img src="../assets/guides/01-maya.svg" alt="" width="44" style="border-radius:50%"><b style="color:#fff">Estás explorando</b></div><p class="small" style="color:var(--color-night-text)">Haz la prueba de nivel (~12 min) y armamos tu camino según tu nivel en cada habilidad.</p><a class="btn btn-success btn-block" href="15-placement.html">Hacer la prueba</a></div>
+      <div class="card is-glass"><div class="card-head"><h2 class="h3">Plan de hoy</h2></div><div class="locked" style="padding:var(--space-5)"><span class="icon-badge"><svg class="i "><use href="#i-lock"/></svg></span><b>Tu plan aparece después de la prueba</b><p class="small">Lo armamos con tus niveles, metas y minutos al día.</p></div></div>
+      <div class="card is-glass"><div class="card-head"><h2 class="h3">Mientras tanto</h2></div><a class="plan-item" href="28-study-glossary.html"><span class="icon-badge"><svg class="i "><use href="#i-book"/></svg></span><span class="grow"><span class="title">Glosario tech</span><span class="small muted d-block">Abierto</span></span></a><a class="plan-item" href="25-study-concepts.html"><span class="icon-badge"><svg class="i "><use href="#i-lightbulb"/></svg></span><span class="grow"><span class="title">Conceptos</span><span class="small muted d-block">Abierto</span></span></a><a class="plan-item" href="11-avatar.html"><span class="icon-badge"><svg class="i "><use href="#i-palette"/></svg></span><span class="grow"><span class="title">Tu personaje</span><span class="small muted d-block">Abierto</span></span></a></div>
+    </aside>
+    <div class="map-dock card is-glass"><span class="icon-badge"><svg class="i "><use href="#i-target"/></svg></span><span class="grow small"><b class="d-block">Tus mundos se abren con la prueba</b><span class="muted">~12 min</span></span><a class="btn btn-success btn-sm" href="15-placement.html">Empezar</a></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Plan de hoy completo" data-xp="55" data-streak="13">
+  <div class="map-stage">
+    <div class="map-world">
+      <div class="map-head"><div><span class="eyebrow">Temporada 1 · Inglés de trabajo</span><h1 class="h1">Tu mapa</h1></div><span class="level-pill">Mapa A2.2</span></div>
+      <div class="map-canvas" aria-label="Mapa de la temporada">
+        <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 7 C 60 10, 75 14, 70 21 S 30 30, 30 36 C 30 42, 70 44, 70 50 S 30 58, 30 64 S 70 72, 70 78 S 30 86, 40 93"/><path class="is-walked" d="M28 7 C 60 10, 75 14, 70 21 S 30 30, 30 36"/></svg>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:28%;top:7%"><span class="world-art"><img src="../assets/worlds/01-first-day.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">First Day</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:70%;top:21%"><span class="world-art"><img src="../assets/worlds/02-daily-standup.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">Daily Standup</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i "><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-current" href="14-world.html" style="left:30%;top:36%"><span class="world-art"><img src="../assets/worlds/05-feedback-review.svg" alt=""></span><span class="world-name">Feedback &amp; Code Review</span><span class="badge badge-brand">Paso 3 de 5</span></a>
+        <img class="map-avatar" src="../assets/avatar/learner-transparent.svg" alt="Tú estás aquí" style="left:42%;top:34%">
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:70%;top:50%"><span class="world-art"><img src="../assets/worlds/10-job-interview.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Job Interview</span></a>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:30%;top:64%"><span class="world-art"><img src="../assets/worlds/04-slack-email.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Slack &amp; Email</span></a>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:70%;top:78%"><span class="world-art"><img src="../assets/worlds/03-tickets-bugs.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Tickets &amp; Bugs</span></a>
+        <a class="world-node is-locked" href="14-world.html#v=4" style="left:40%;top:93%"><span class="world-art"><img src="../assets/worlds/06-client-meeting.svg" alt=""><span class="world-lock"><svg class="i i-sm"><use href="#i-lock"/></svg></span></span><span class="world-name">Client Meeting</span></a>
+      </div>
+      <p class="small muted text-center">+ 3 mundos más en la temporada (Demo, 1:1, Incidents). El orden depende de tus metas.</p>
+    </div>
+    <aside class="map-overlay" aria-label="Tu día">
+      <div class="card is-glass row" style="border-color:var(--color-success)"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check-circle"/></svg></span><div class="small"><b>¡Meta de hoy cumplida! 🔥 Racha de 13 días.</b><div class="muted">Si quieres, sigue con otro paso o repasa libre.</div></div></div>
+      <div class="card is-glass">
+        <details class="collapse">
+          <summary><span class="ring is-done" style="--p:100;--size:40px"><svg class="i "><use href="#i-check"/></svg></span><span class="grow"><span class="h3 d-block">Plan de hoy</span><span class="small muted">3 de 3 · ¡completo!</span></span><svg class="i collapse-chevron"><use href="#i-chevron-down"/></svg></summary>
+        <a class="plan-item is-done" href="22-review-session.html"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="grow"><span class="title">Repaso de frases</span><span class="small muted d-block">8 tarjetas · 3 min</span></span></a>
+        <a class="plan-item is-done" href="16-stage-intro.html"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="grow"><span class="title">Paso 3 · Pedir cambios con tacto</span><span class="small muted d-block">Feedback &amp; Code Review · 5 min</span></span></a>
+        <a class="plan-item is-done" href="26-concept.html"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="grow"><span class="title">Refuerzo: Present perfect</span><span class="small muted d-block">Tu error más frecuente · 2 min</span></span></a>
+        </details>
+        <div class="cluster mt-3"><a class="btn btn-secondary" href="16-stage-intro.html">Otro paso</a><a class="btn btn-ghost" href="31-study-review.html">Repaso libre</a></div>
+      </div>
+      <div class="card is-glass">
+        <details class="collapse">
+          <summary><span class="icon-badge is-streak"><svg class="i "><use href="#i-target"/></svg></span><span class="grow"><span class="h3 d-block">Misiones de hoy</span><span class="small muted">3 de 3 · se renuevan en 6 h</span></span><svg class="i collapse-chevron"><use href="#i-chevron-down"/></svg></summary>
+        <div class="quest is-done"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check"/></svg></span><div class="quest-body"><span class="title small">Repasa 10 tarjetas</span><div class="progress is-thin "><span style="--value:100%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        <div class="quest is-done"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check"/></svg></span><div class="quest-body"><span class="title small">Haz un ejercicio hablado con ≥ 80</span><div class="progress is-thin "><span style="--value:100%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        <div class="quest is-done"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check"/></svg></span><div class="quest-body"><span class="title small">Gana 50 XP</span><div class="progress is-thin "><span style="--value:100%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        </details>
+      </div>
+    </aside>
+    <div class="map-dock card is-glass"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check"/></svg></span><span class="grow small"><b class="d-block">Meta de hoy cumplida</b><button class="btn-link small" data-open="dlg-plan-done">Ver plan y misiones</button></span><a class="btn btn-secondary btn-sm" href="16-stage-intro.html">Otro paso</a></div>
+  </div>
+  <dialog class="modal is-sheet" id="dlg-plan-done" aria-label="Plan y misiones de hoy"><div class="sheet" style="box-shadow:none;max-width:none">
+      <div class="card card-flat">
+        <details class="collapse" open>
+          <summary><span class="ring is-done" style="--p:100;--size:40px"><svg class="i "><use href="#i-check"/></svg></span><span class="grow"><span class="h3 d-block">Plan de hoy</span><span class="small muted">3 de 3 · ¡completo!</span></span><svg class="i collapse-chevron"><use href="#i-chevron-down"/></svg></summary>
+        <a class="plan-item is-done" href="22-review-session.html"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="grow"><span class="title">Repaso de frases</span><span class="small muted d-block">8 tarjetas · 3 min</span></span></a>
+        <a class="plan-item is-done" href="16-stage-intro.html"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="grow"><span class="title">Paso 3 · Pedir cambios con tacto</span><span class="small muted d-block">Feedback &amp; Code Review · 5 min</span></span></a>
+        <a class="plan-item is-done" href="26-concept.html"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="grow"><span class="title">Refuerzo: Present perfect</span><span class="small muted d-block">Tu error más frecuente · 2 min</span></span></a>
+        </details>
+        <div class="cluster mt-3"><a class="btn btn-secondary" href="16-stage-intro.html">Otro paso</a><a class="btn btn-ghost" href="31-study-review.html">Repaso libre</a></div>
+      </div>
+      <div class="card card-flat">
+        <details class="collapse" open>
+          <summary><span class="icon-badge is-streak"><svg class="i "><use href="#i-target"/></svg></span><span class="grow"><span class="h3 d-block">Misiones de hoy</span><span class="small muted">3 de 3 · se renuevan en 6 h</span></span><svg class="i collapse-chevron"><use href="#i-chevron-down"/></svg></summary>
+        <div class="quest is-done"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check"/></svg></span><div class="quest-body"><span class="title small">Repasa 10 tarjetas</span><div class="progress is-thin "><span style="--value:100%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        <div class="quest is-done"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check"/></svg></span><div class="quest-body"><span class="title small">Haz un ejercicio hablado con ≥ 80</span><div class="progress is-thin "><span style="--value:100%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        <div class="quest is-done"><span class="icon-badge is-xp"><svg class="i "><use href="#i-check"/></svg></span><div class="quest-body"><span class="title small">Gana 50 XP</span><div class="progress is-thin "><span style="--value:100%"></span></div></div><span class="quest-reward"><svg class="i i-sm"><use href="#i-gem"/></svg>10</span></div>
+        </details>
+      </div>
+    <button class="btn btn-ghost btn-block" data-close>Cerrar</button>
+  </div></dialog>
+</section>
+
+<section class="wf-view" data-label="Temporada terminada">
+  <div class="map-stage">
+    <div class="map-world">
+      <div class="map-head"><div><span class="eyebrow">Temporada 1 · Inglés de trabajo</span><h1 class="h1">Tu mapa</h1></div><span class="level-pill">Temporada 1 completa</span></div>
+      <div class="map-canvas" aria-label="Mapa de la temporada">
+        <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 7 C 60 10, 75 14, 70 21 S 30 30, 30 36 C 30 42, 70 44, 70 50 S 30 58, 30 64 S 70 72, 70 78 S 30 86, 40 93"/><path class="is-walked" d="M28 7 C 60 10, 75 14, 70 21 S 30 30, 30 36 C 30 42, 70 44, 70 50 S 30 58, 30 64 S 70 72, 70 78 S 30 86, 40 93"/></svg>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:28%;top:7%"><span class="world-art"><img src="../assets/worlds/01-first-day.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">First Day</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:70%;top:21%"><span class="world-art"><img src="../assets/worlds/02-daily-standup.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">Daily Standup</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i "><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:30%;top:36%"><span class="world-art"><img src="../assets/worlds/05-feedback-review.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">Feedback &amp; Code Review</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:70%;top:50%"><span class="world-art"><img src="../assets/worlds/10-job-interview.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">Job Interview</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:30%;top:64%"><span class="world-art"><img src="../assets/worlds/04-slack-email.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">Slack &amp; Email</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i "><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:70%;top:78%"><span class="world-art"><img src="../assets/worlds/03-tickets-bugs.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">Tickets &amp; Bugs</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+        <a class="world-node is-done" href="14-world.html#v=3" style="left:40%;top:93%"><span class="world-art"><img src="../assets/worlds/06-client-meeting.svg" alt=""><span class="world-done"><svg class="i i-sm"><use href="#i-check"/></svg></span></span><span class="world-name">Client Meeting</span><span class="stars"><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg><svg class="i is-on"><use href="#i-star"/></svg></span></a>
+      </div>
+      <p class="small muted text-center">+ 3 mundos más en la temporada (Demo, 1:1, Incidents). El orden depende de tus metas.</p>
+    </div>
+    <aside class="map-overlay" aria-label="Tu día">
+      <div class="card card-night stack" style="text-align:center;align-items:center">
+        <span class="medal is-brand" style="width:80px;height:80px"><svg class="i i-xl"><use href="#i-trophy"/></svg></span>
+        <h2 class="h2" style="color:#fff">¡Terminaste la Temporada 1!</h2>
+        <p class="small" style="color:var(--color-night-text)">Completaste los 10 mundos. La Temporada 2 llega pronto [por confirmar]. Mientras tanto, rejuega mundos para subir estrellas y repasa lo que más te cuesta.</p>
+        <a class="btn btn-success btn-block" href="14-world.html#v=3">Rejugar un mundo</a><a class="btn btn-on-night btn-block" href="31-study-review.html">Repaso libre</a>
+      </div>
+    </aside>
+    <div class="map-dock card is-glass"><span class="icon-badge is-warning"><svg class="i "><use href="#i-trophy"/></svg></span><span class="grow small"><b class="d-block">Temporada 1 completa</b><span class="muted">Rejuega para subir estrellas</span></span><a class="btn btn-success btn-sm" href="14-world.html#v=3">Rejugar</a></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <div class="map-stage">
+    <div class="map-world">
+      <div class="map-head"><div class="stack-sm" style="width:260px"><div class="sk-line w-40"></div><div class="sk-line is-lg"></div></div></div>
+      <div class="map-canvas" aria-label="Mapa de la temporada">
+        <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 7 C 60 10, 75 14, 70 21 S 30 30, 30 36 C 30 42, 70 44, 70 50 S 30 58, 30 64 S 70 72, 70 78 S 30 86, 40 93"/></svg>
+        <span class="sk-block" style="position:absolute;left:28%;top:7%;width:104px;height:104px;border-radius:30px;transform:translate(-50%,-50%)"></span>
+        <span class="sk-block" style="position:absolute;left:70%;top:21%;width:104px;height:104px;border-radius:30px;transform:translate(-50%,-50%)"></span>
+        <span class="sk-block" style="position:absolute;left:30%;top:36%;width:104px;height:104px;border-radius:30px;transform:translate(-50%,-50%)"></span>
+        <span class="sk-block" style="position:absolute;left:70%;top:50%;width:104px;height:104px;border-radius:30px;transform:translate(-50%,-50%)"></span>
+        <span class="sk-block" style="position:absolute;left:30%;top:64%;width:104px;height:104px;border-radius:30px;transform:translate(-50%,-50%)"></span>
+        <span class="sk-block" style="position:absolute;left:70%;top:78%;width:104px;height:104px;border-radius:30px;transform:translate(-50%,-50%)"></span>
+        <span class="sk-block" style="position:absolute;left:40%;top:93%;width:104px;height:104px;border-radius:30px;transform:translate(-50%,-50%)"></span>
+      </div>
+    </div>
+    <aside class="map-overlay" aria-label="Tu día">
+      <div class="card is-glass stack"><div class="sk-line w-60"></div><div class="sk-block" style="height:56px"></div><div class="sk-block" style="height:56px"></div><div class="sk-block" style="height:56px"></div></div>
+      <div class="card is-glass stack"><div class="sk-line w-40"></div><div class="sk-block" style="height:44px"></div><div class="sk-block" style="height:44px"></div></div>
+    </aside>
+    <div class="map-dock card is-glass"><span class="sk-block" style="width:36px;height:36px;border-radius:50%"></span><span class="grow stack-sm"><span class="sk-line w-60"></span><span class="sk-line w-40"></span></span></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Error al cargar">
+  <div class="map-stage" style="grid-template-columns:minmax(0,1fr);place-items:center;padding:var(--space-6)">
+    <div class="card is-glass error-state" style="max-width:460px"><img class="empty-art" src="../assets/states/error.svg" alt=""><h2 class="h2">No pudimos cargar tu mapa</h2><p>Puede ser tu conexión. Tu progreso está guardado.</p><button class="btn btn-primary"><svg class="i "><use href="#i-refresh"/></svg>Reintentar</button></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

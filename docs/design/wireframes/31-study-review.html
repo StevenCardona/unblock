@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 31 Repaso</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="31" data-shell="app" data-nav="study">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/study/review</code> → sesión en <code>/review/[sessionId]</code></dd>
+    <dt>Datos</dt><dd><code>/api/review-sessions/*</code> (resumen: vencidas hoy; crear sesión de hoy o libre)</dd>
+    <dt>Acceso</dt><dd><code>placement_completed</code></dd>
+    <dt>SEO</dt><dd>Fila nueva · noindex</dd>
+    <dt>Spec</dt><dd>S32 (<code>ReviewHomeScreen</code>) · S25 (sesión)</dd>
+  </dl>
+  <ul class="mt-3"><li>Repaso libre: un mundo, una categoría de error o "solo mis guardados".</li><li>Cuenta para la racha con ≥ 5 tarjetas.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Repaso de hoy + libre">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Repaso</h1></div></div>
+  <nav data-study-subnav="review"></nav>
+  <div class="card card-brand row" style="padding:var(--space-6)"><div class="grow stack-sm"><span class="eyebrow" style="color:var(--color-xp-bright)">Repaso de hoy</span><h2 class="h1" style="color:#fff">8 tarjetas</h2><p class="small">3 frases · 4 errores · 1 guardado · ~3 min · cuenta para tu racha</p></div><a class="btn btn-success btn-lg" href="22-review-session.html">Empezar</a></div>
+  <h2 class="h3 mt-5">Repaso libre</h2>
+  <div class="grid-3 mt-3">
+    <div class="card stack-sm"><span class="icon-badge"><svg class="i"><use href="#i-map"/></svg></span><b>Por mundo</b><select class="select" aria-label="Mundo"><option>Daily Standup</option><option>Feedback &amp; Code Review</option></select><a class="btn btn-secondary btn-sm" href="22-review-session.html">Repasar</a></div>
+    <div class="card stack-sm"><span class="icon-badge is-danger"><svg class="i"><use href="#i-alert"/></svg></span><b>Por error</b><select class="select" aria-label="Categoría de error"><option>Pasado simple</option><option>Preguntas con do / does</option></select><a class="btn btn-secondary btn-sm" href="22-review-session.html">Repasar</a></div>
+    <div class="card stack-sm"><span class="icon-badge is-warning"><svg class="i"><use href="#i-star"/></svg></span><b>Solo mis guardados</b><p class="small muted">24 guardados</p><a class="btn btn-secondary btn-sm" href="22-review-session.html">Repasar</a></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Hoy ya repasaste" data-review="0">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Repaso</h1></div></div>
+  <nav data-study-subnav="review" data-explore></nav>
+  <div class="card row" style="background:var(--color-success-tint)"><span class="icon-badge is-lg is-xp"><svg class="i i-lg"><use href="#i-check"/></svg></span><div><b>Repaso de hoy listo</b><div class="small">Mañana te esperan 5 tarjetas.</div></div></div>
+  <p class="muted mt-4">¿Quieres más? Elige un repaso libre.</p>
+</section>
+
+<section class="wf-view" data-label="Exploración" data-explore data-streak="0" data-xp="0" data-review="0">
+  <div class="page-head"><div><span class="eyebrow">Estudio</span><h1 class="h1">Repaso</h1></div></div>
+  <nav data-study-subnav="review" data-explore></nav>
+  <div class="locked"><span class="icon-badge"><svg class="i"><use href="#i-lock"/></svg></span><b>Tu repaso empieza después de la prueba</b><p>Aquí vuelven tus frases clave y errores justo cuando se te van a olvidar.</p><a class="btn btn-primary btn-sm" href="15-placement.html">Hacer la prueba</a><span class="micro muted">Motivo: <code>explore_mode</code></span></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

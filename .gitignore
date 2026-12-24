@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+.turbo/
+coverage/
+
+# Credentials (one env file per project: apps/api/.env, packages/db/.env, apps/*/.env.local)
+.env
+.env.*
+!.env.example
+
+# Local agent settings
+.claude/settings.local.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log

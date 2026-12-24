@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 15 Prueba de nivel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .sections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .section-card { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-card); border: 1px solid var(--color-border); border-top: 4px solid var(--skill); display: flex; flex-direction: column; gap: 6px; }
+  .section-card.is-done { background: var(--color-success-tint); }
+  .sec-steps { display: flex; gap: 6px; align-items: center; }
+  .sec-steps span { height: 8px; width: 48px; border-radius: 4px; background: var(--color-border); }
+  .sec-steps span.is-done { background: var(--color-xp); }
+  .sec-steps span.is-current { background: var(--color-brand); }
+  .check-row { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-card); border: 2px solid var(--color-border); }
+  .check-row.is-ok { border-color: var(--color-success); background: var(--color-success-tint); }
+  .check-row.is-fail { border-color: var(--color-danger); background: var(--color-danger-tint); }
+  .result-grid { display: grid; grid-template-columns: 380px 1fr; gap: var(--space-5); align-items: start; }
+  @media (max-width: 800px) { .sections { grid-template-columns: repeat(2, minmax(0, 1fr)); } .result-grid { grid-template-columns: 1fr; } .sec-steps span { width: 28px; } }
+</style>
+</head>
+<body data-wf="15">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/placement</code> (intro) · <code>/placement/sections/[section]</code> (foco) · <code>/placement/result</code></dd>
+    <dt>Datos</dt><dd><code>/api/placement/*</code> — test actual (dónde retomar), ítems adaptativos, resultado, confirmar</dd>
+    <dt>Acceso</dt><dd>Sesión + onboarding completo. Repetir: beneficio <code>placement_retake</code> (espera inicial 0 días)</dd>
+    <dt>SEO</dt><dd>Filas <code>/placement</code>, <code>/placement/sections/[section]</code>, <code>/placement/result</code> · noindex</dd>
+    <dt>Spec</dt><dd>S18 (API) · S21 (UI) · S20 (<code>MicCheck</code>)</dd>
+  </dl>
+  <ul class="mt-3"><li>~10–12 min. Orden fijo: Listening → Reading → Writing → Speaking.</li><li>Audio máx. 2 veces · sin pegar ni corrector · Speaking grabado.</li><li>Fuera de la pestaña &gt; 5 s: ítem en 0. 3 salidas: sección invalidada.</li><li><b>Pantalla completa: decisión pendiente (S07)</b>. Vista 2 muestra la propuesta.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Intro">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="12-map.html#v=1" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></a><b>Prueba de nivel</b><span></span></div>
+    <div class="focus-body is-wide">
+      <div class="guide"><span class="guide-portrait is-lg"><img src="../assets/guides/01-maya.svg" alt=""></span><p class="bubble"><span class="bubble-name">Maya</span>No es un examen: es para saber por dónde empezar. Si algo no sabes, está bien. Así medimos mejor.</p></div>
+      <div><h1 class="h1">Vamos a medir tus 4 habilidades</h1><p class="lead mt-2">~10–12 minutos. Empieza fácil y se adapta a ti.</p></div>
+      <div class="sections">
+        <div class="section-card skill-card" data-skill="L"><span class="skill" data-skill="L"><span class="skill-letter">L</span>Escuchar</span><b>4 ítems · ~2:30</b><span class="small muted">Cada audio, máximo 2 veces</span></div>
+        <div class="section-card skill-card" data-skill="R"><span class="skill" data-skill="R"><span class="skill-letter">R</span>Leer</span><b>1 texto · ~2:30</b><span class="small muted">Un correo o ticket de trabajo</span></div>
+        <div class="section-card skill-card" data-skill="W"><span class="skill" data-skill="W"><span class="skill-letter">W</span>Escribir</span><b>3 ítems · ~3:00</b><span class="small muted">Dictado y un mensaje corto</span></div>
+        <div class="section-card skill-card" data-skill="S"><span class="skill" data-skill="S"><span class="skill-letter">S</span>Hablar</span><b>4 ítems · ~3:00</b><span class="small muted">Grabas tu voz</span></div>
+      </div>
+      <div class="grid-3">
+        <div class="row"><span class="icon-badge"><svg class="i"><use href="#i-headphones"/></svg></span><span class="small">Usa audífonos y busca un lugar tranquilo.</span></div>
+        <div class="row"><span class="icon-badge"><svg class="i"><use href="#i-pause"/></svg></span><span class="small">Puedes salir entre secciones y seguir después.</span></div>
+        <div class="row"><span class="icon-badge"><svg class="i"><use href="#i-shield"/></svg></span><span class="small">No salgas de la pestaña durante un ítem.</span></div>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span class="small muted">Al terminar: <b>+50 XP · +100 💎</b></span><a class="btn btn-primary btn-lg" href="#v=1">Empezar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Pantalla completa (propuesta)" data-note="Decisión pendiente S07 / KB 05 §4: ¿pedir pantalla completa al iniciar? Propuesta: pedirla, pero si el navegador no la permite (iPhone) seguir sin ella.">
+  <div class="focus"><div class="focus-body" style="justify-content:center;min-height:100vh">
+    <div class="modal-inline">
+      <div class="modal-hero"><span class="icon-badge is-lg"><svg class="i i-xl"><use href="#i-maximize"/></svg></span></div>
+      <div class="modal-body stack-sm" style="text-align:center;padding:var(--space-5)"><h2 class="h2">Pasemos a pantalla completa</h2><p class="muted">Te ayuda a concentrarte. Si sales de la pestaña más de 5 segundos durante un ítem, ese ítem queda en 0.</p></div>
+      <div class="modal-foot"><a class="btn btn-ghost" href="#v=2">Seguir sin pantalla completa</a><a class="btn btn-primary" href="#v=2"><svg class="i"><use href="#i-maximize"/></svg>Activar</a></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Preparación · audio y micrófono">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="#v=7" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><b>Preparación</b><span class="badge">No cuenta</span></div>
+    <div class="focus-body">
+      <h1 class="h2">Revisemos tu audio y micrófono</h1>
+      <div class="check-row is-ok"><span class="icon-badge is-xp"><svg class="i"><use href="#i-volume"/></svg></span><div class="grow"><b>1. ¿Escuchas este sonido?</b><div class="small muted">Sube el volumen si no lo oyes.</div></div><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-play"/></svg>Otra vez</button><span class="badge badge-success"><svg class="i i-sm"><use href="#i-check"/></svg>Sí</span></div>
+      <div class="check-row"><span class="icon-badge"><svg class="i"><use href="#i-mic"/></svg></span><div class="grow"><b>2. Di en voz alta:</b> <span class="en">"Hello, my name is Camila."</span><div class="live-wave" style="justify-content:flex-start;height:40px;margin-top:6px"></div></div><span class="timer is-prep">0:04</span></div>
+      <p class="small muted">Solo verificamos que se oiga. Esta grabación no se califica.</p>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="#v=3">El micrófono no funciona</a><a class="btn btn-primary btn-lg" href="#v=4">Todo bien, seguir</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Micrófono no funciona">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="#v=7" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><b>Preparación</b><span class="badge">No cuenta</span></div>
+    <div class="focus-body">
+      <div class="check-row is-fail"><span class="icon-badge is-danger"><svg class="i"><use href="#i-mic-off"/></svg></span><div class="grow"><b>No escuchamos tu micrófono</b><div class="small">El navegador bloqueó el permiso o no hay micrófono conectado.</div></div></div>
+      <div class="card stack-sm"><h2 class="h3">Cómo activarlo en Chrome</h2><ol class="stack-sm small" style="padding-left:1.2em;list-style:decimal"><li>Toca el candado <svg class="i i-sm"><use href="#i-lock"/></svg> junto a la dirección.</li><li>En <b>Micrófono</b>, elige <b>Permitir</b>.</li><li>Vuelve aquí y toca "Probar de nuevo".</li></ol><span class="micro muted">La guía cambia según el navegador (Chrome, Safari, Firefox, Edge).</span></div>
+      <div class="alert"><svg class="i"><use href="#i-info"/></svg><span>Si no puedes ahora, haz las otras 3 secciones y deja <b>Hablar</b> para después. [por confirmar en S18]</span></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><a class="btn btn-ghost" href="#v=4">Hacer Hablar después</a><a class="btn btn-primary btn-lg" href="#v=2"><svg class="i"><use href="#i-refresh"/></svg>Probar de nuevo</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Intro de sección">
+  <div class="focus" style="background:var(--gradient-hero)"><div class="focus-body" style="justify-content:center;align-items:center;text-align:center;min-height:100vh;color:var(--color-night-text)">
+    <div class="sec-steps"><span class="is-current"></span><span></span><span></span><span></span></div>
+    <span class="skill" data-skill="L" style="background:#fff"><span class="skill-letter">L</span>Sección 1 de 4</span>
+    <h1 class="display" style="color:#fff">Escuchar</h1>
+    <p class="lead" style="color:var(--color-night-text);max-width:44ch">4 audios cortos de trabajo. Cada uno lo puedes escuchar máximo 2 veces.</p>
+    <a class="btn btn-success btn-lg" href="#v=5">Empezar sección</a>
+  </div></div>
+</section>
+
+<section class="wf-view" data-label="Ítem en curso">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="#v=7" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="stack-sm grow"><div class="row-between small"><b>Escuchar · ítem 2 de 4</b><span class="muted">Sección 1 de 4</span></div><div class="progress is-brand"><span style="--value:37%"></span></div></div><span class="timer" data-countdown="30"><svg class="i i-sm"><use href="#i-clock"/></svg><span data-time>0:30</span></span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-headphones"/></svg>Escucha y elige</span>
+      <h1 class="exercise-prompt">¿Por qué se retrasa el despliegue?</h1>
+      <div class="audio-player"><button class="audio-play" data-audio aria-label="Reproducir audio"><svg class="i"><use href="#i-play"/></svg></button><div class="audio-track"><div class="audio-wave" data-played="0"></div><div class="row-between"><span class="plays-left"><svg class="i i-sm"><use href="#i-refresh"/></svg>Te quedan <b>2</b> reproducciones</span><span class="micro muted mono">0:24</span></div></div></div>
+      <div class="option-list en" data-options>
+        <button class="option"><span class="option-key">1</span>The tests are failing on staging.</button>
+        <button class="option is-selected"><span class="option-key">2</span>They are waiting for the client's approval.</button>
+        <button class="option"><span class="option-key">3</span>The server is down.</button>
+        <button class="option"><span class="option-key">4</span>Nobody reviewed the pull request.</button>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span class="small muted hide-mobile">Teclas 1–4 para elegir · Enter para enviar</span><button class="btn btn-primary btn-lg">Enviar</button></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Aviso de integridad">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="#v=7" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:37%"></span></div><span class="timer"><svg class="i i-sm"><use href="#i-clock"/></svg>0:18</span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="modal-inline">
+        <div class="modal-body stack-sm" style="padding:var(--space-5)"><span class="icon-badge is-lg is-warning"><svg class="i i-lg"><use href="#i-alert"/></svg></span><h2 class="h3">Saliste de la prueba</h2><p class="muted">Estuviste fuera más de 5 segundos, así que este ítem quedó en 0. Si sales <b>1 vez más</b>, esta sección se reinicia con ítems nuevos.</p><div class="steps-dots"><span class="is-done"></span><span class="is-done"></span><span></span></div><span class="micro muted">Salidas: 2 de 3</span></div>
+        <div class="modal-foot"><a class="btn btn-primary" href="#v=5">Entendido, seguir</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Salir a mitad de sección">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:37%"></span></div><span class="timer"><svg class="i i-sm"><use href="#i-clock"/></svg>0:18</span></div>
+    <div class="focus-body" style="justify-content:center">
+      <div class="modal-inline">
+        <div class="modal-body stack-sm" style="padding:var(--space-5)"><h2 class="h3">¿Salir de la prueba?</h2><p class="muted">Guardamos las secciones que terminaste. Esta sección (<b>Escuchar</b>) se reinicia con ítems nuevos cuando vuelvas.</p></div>
+        <div class="modal-foot"><a class="btn btn-ghost is-danger" href="12-map.html#v=1">Salir</a><a class="btn btn-primary" href="#v=5">Seguir con la prueba</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Retomar">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="12-map.html#v=1" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></a><b>Prueba de nivel</b><span></span></div>
+    <div class="focus-body">
+      <h1 class="h1">¡Sigamos!</h1><p class="lead">Ya tienes 2 de 4 secciones. Faltan unos 6 minutos.</p>
+      <div class="sections">
+        <div class="section-card skill-card is-done" data-skill="L"><span class="skill" data-skill="L"><span class="skill-letter">L</span>Escuchar</span><b class="text-success">Lista</b></div>
+        <div class="section-card skill-card is-done" data-skill="R"><span class="skill" data-skill="R"><span class="skill-letter">R</span>Leer</span><b class="text-success">Lista</b></div>
+        <div class="section-card skill-card" data-skill="W" style="box-shadow:0 0 0 3px var(--color-brand-glow)"><span class="skill" data-skill="W"><span class="skill-letter">W</span>Escribir</span><b>Sigue aquí</b></div>
+        <div class="section-card skill-card" data-skill="S"><span class="skill" data-skill="S"><span class="skill-letter">S</span>Hablar</span><b class="muted">Pendiente</b></div>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span></span><a class="btn btn-primary btn-lg" href="#v=4">Seguir con Escribir</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Calculando resultado">
+  <div class="focus"><div class="focus-body" style="justify-content:center;min-height:100vh"><div class="grading"><div class="grading-dots"><span></span><span></span><span></span></div><h1 class="h2">Calculando tu nivel…</h1><p class="muted">Estamos revisando tus respuestas habladas y escritas. Puede tardar unos segundos.</p></div></div></div>
+</section>
+
+<section class="wf-view" data-label="Resultados">
+  <div class="focus">
+    <div class="focus-bar"><span></span><b>Tus resultados</b><span></span></div>
+    <div class="focus-body is-wide">
+      <div class="guide"><span class="guide-portrait is-lg"><img src="../assets/guides/01-maya.svg" alt=""></span><p class="bubble"><span class="bubble-name">Maya</span>¡Listo, Camila! Lees muy bien. Vamos a trabajar sobre todo tu escritura y tu speaking.</p></div>
+      <div class="result-grid">
+        <div class="card">
+          <svg class="radar" viewBox="0 0 340 320" role="img" aria-label="Listening A2.3, Speaking A2.1, Reading B1.2, Writing A2.1">
+            <g transform="translate(170 160)">
+              <polygon class="grid-line" points="0,-110 110,0 0,110 -110,0"/><polygon class="grid-line" points="0,-73 73,0 0,73 -73,0"/><polygon class="grid-line" points="0,-37 37,0 0,37 -37,0"/>
+              <line class="axis" x1="0" y1="-110" x2="0" y2="110"/><line class="axis" x1="-110" y1="0" x2="110" y2="0"/>
+              <polygon class="area" points="0,-44 29,0 0,59 -29,0"/>
+              <circle class="dot" cx="0" cy="-44" r="5"/><circle class="dot" cx="29" cy="0" r="5"/><circle class="dot" cx="0" cy="59" r="5"/><circle class="dot" cx="-29" cy="0" r="5"/>
+              <text x="0" y="-128" text-anchor="middle">L · Escuchar</text><text class="sub" x="0" y="-114" text-anchor="middle">A2.3</text>
+              <text x="122" y="-4">S</text><text class="sub" x="122" y="12">A2.1</text>
+              <text x="0" y="132" text-anchor="middle">R · Leer</text><text class="sub" x="0" y="148" text-anchor="middle">B1.2</text>
+              <text x="-122" y="-4" text-anchor="end">W</text><text class="sub" x="-122" y="12" text-anchor="end">A2.1</text>
+            </g>
+          </svg>
+          <div class="row-between mt-3"><span class="small muted">Tu mapa empieza en</span><span class="level-pill">A2</span></div>
+        </div>
+        <div class="stack">
+          <div class="grid-2">
+            <div class="card card-tight skill-card" data-skill="R"><div class="row-between"><span class="skill" data-skill="R"><span class="skill-letter">R</span>Leer</span><span class="level-pill is-light">B1.2</span></div><p class="small mt-2">Puedes entender correos claros y tickets con detalle.</p></div>
+            <div class="card card-tight skill-card" data-skill="L"><div class="row-between"><span class="skill" data-skill="L"><span class="skill-letter">L</span>Escuchar</span><span class="level-pill is-light">A2.3</span></div><p class="small mt-2">Puedes entender preguntas directas en una reunión.</p></div>
+            <div class="card card-tight skill-card" data-skill="S"><div class="row-between"><span class="skill" data-skill="S"><span class="skill-letter">S</span>Hablar</span><span class="level-pill is-light">A2.1</span></div><p class="small mt-2">Puedes dar un update simple con frases cortas.</p></div>
+            <div class="card card-tight skill-card" data-skill="W"><div class="row-between"><span class="skill" data-skill="W"><span class="skill-letter">W</span>Escribir</span><span class="level-pill is-light">A2.1</span></div><p class="small mt-2">Puedes escribir mensajes cortos de trabajo.</p></div>
+          </div>
+          <div class="grid-2">
+            <div class="card card-tight row"><span class="icon-badge is-xp"><svg class="i"><use href="#i-trophy"/></svg></span><div class="small"><b>Tu fortaleza</b><div class="muted">Leer documentación y tickets</div></div></div>
+            <div class="card card-tight row"><span class="icon-badge"><svg class="i"><use href="#i-target"/></svg></span><div class="small"><b>Lo que más trabajaremos</b><div class="muted">Escribir y hablar</div></div></div>
+          </div>
+          <div class="card card-tight"><b class="small">Primeros errores detectados</b><div class="cluster mt-2"><span class="chip">Pasado simple</span><span class="chip">Artículos (a / the)</span><span class="chip">Pronunciación de "-ed"</span></div></div>
+          <p class="micro muted">La prueba es una estimación: en tus primeros 20 ejercicios de cada habilidad ajustamos el nivel si hace falta.</p>
+        </div>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span class="cluster"><span class="badge badge-success">+50 XP</span><span class="badge" style="background:var(--color-gems-tint);color:var(--color-gems-text)">+100 💎</span></span><a class="btn btn-success btn-lg" href="12-map.html">Ver mi camino <svg class="i"><use href="#i-arrow-right"/></svg></a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Error al calificar">
+  <div class="focus"><div class="focus-body" style="justify-content:center;min-height:100vh"><div class="card error-state"><img class="empty-art" src="../assets/states/error.svg" alt=""><h1 class="h2">No pudimos calcular tu resultado</h1><p>Tus respuestas están guardadas. Inténtalo de nuevo en un momento.</p><button class="btn btn-primary"><svg class="i"><use href="#i-refresh"/></svg>Reintentar</button></div></div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 13 Tutorial de gemas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .tour { position: relative; min-height: calc(100vh - var(--topbar-height)); }
+  .tour-backdrop { position: absolute; inset: 0; background: var(--color-overlay); display: grid; place-items: center; padding: var(--space-5); z-index: 2; }
+  .tour-map { position: absolute; inset: 0; min-height: 0; filter: blur(2px); }
+  .tour-card { width: min(460px, 100%); background: var(--color-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-modal); overflow: hidden; animation: pop-in var(--duration-base) var(--ease-spring); }
+  .tour-hero { display: grid; place-items: center; gap: var(--space-2); padding: var(--space-6) var(--space-5) var(--space-4); background: var(--color-gems-tint); text-align: center; }
+  .tour-hero.is-streak { background: var(--color-streak-tint); }
+  .tour-hero.is-brand { background: var(--color-brand-tint); }
+  .tour-hero .big { font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: var(--color-gems-text); display: inline-flex; align-items: center; gap: 8px; }
+  .tour-body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+  .tour-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 0 var(--space-5) var(--space-5); }
+  .earn-list { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--space-4); font-size: var(--text-small); }
+  .earn-list b { color: var(--color-gems-text); text-align: right; }
+</style>
+</head>
+<body data-wf="13" data-shell="app" data-nav="map" data-content="full" data-explore data-streak="0" data-xp="0" data-review="0">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/map</code> (overlay la primera vez tras el onboarding)</dd>
+    <dt>Datos</dt><dd><code>GET /api/me/gamification</code> · compras con <code>/api/store/*</code> · estado <code>gems_tutorial</code> en el perfil (<code>pending</code> · <code>done</code> · <code>skipped</code>)</dd>
+    <dt>Acceso</dt><dd>Sesión. Funciona en modo exploración (antes de la prueba)</dd>
+    <dt>SEO</dt><dd>— (overlay de <code>/map</code>)</dd>
+    <dt>Spec</dt><dd>S29 (tienda y tutorial) · KB 09 §8</dd>
+  </dl>
+  <ul class="mt-3"><li>200 💎 iniciales → gorra o camiseta 50 💎 → protector 100 💎 → quedan 50 💎 + llamado a la prueba (+100 💎).</li><li>Se puede saltar en cualquier paso.</li></ul>
+</template>
+
+<section class="wf-view" data-label="1 · Tienes 200 gemas" data-gems="200">
+  <div class="tour"><div class="map-stage tour-map"></div>
+    <div class="tour-backdrop"><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="t1">
+      <div class="tour-hero"><span class="big"><svg class="i i-xl"><use href="#i-gem"/></svg>200</span><span class="small muted">Tu saldo inicial</span></div>
+      <div class="tour-body"><div class="steps-dots"><span class="is-current"></span><span></span><span></span><span></span></div><h2 class="h2" id="t1">¡Tienes 200 gemas!</h2><p class="muted">Las gemas no se compran: se ganan practicando. Así se consiguen:</p>
+        <div class="earn-list"><span>Completar la prueba de nivel</span><b>+100</b><span>Cada paso aprobado</span><b>+5</b><span>Cada misión diaria</span><b>+10</b><span>Mundo completado</span><b>+50</b><span>Hitos de racha (7 días)</span><b>+50</b></div>
+      </div>
+      <div class="tour-foot"><a class="btn btn-ghost" href="12-map.html#v=1">Saltar tutorial</a><a class="btn btn-primary" href="#v=1">Siguiente</a></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="2 · Compra para tu avatar" data-gems="200">
+  <div class="tour"><div class="map-stage tour-map"></div>
+    <div class="tour-backdrop"><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="t2">
+      <div class="tour-hero is-brand"><div class="row" style="gap:var(--space-4)"><img src="../assets/items/cap.svg" alt="Gorra" width="96"><img src="../assets/items/tshirt.svg" alt="Camiseta" width="96"></div></div>
+      <div class="tour-body"><div class="steps-dots"><span class="is-done"></span><span class="is-current"></span><span></span><span></span></div><h2 class="h2" id="t2">Dale estilo a tu personaje</h2><p class="muted">Elige uno. Lo compras con gemas y se equipa al instante.</p>
+        <div class="grid-2"><label class="choice"><input type="radio" name="item" checked><img src="../assets/items/cap.svg" alt="" width="40">Gorra<span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>50</span></label><label class="choice"><input type="radio" name="item"><img src="../assets/items/tshirt.svg" alt="" width="40">Camiseta<span class="gem-price"><svg class="i i-sm"><use href="#i-gem"/></svg>50</span></label></div>
+      </div>
+      <div class="tour-foot"><a class="btn btn-ghost" href="12-map.html#v=1">Saltar</a><a class="btn btn-primary" href="#v=2">Comprar y equipar · 50 💎</a></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="3 · Protector de racha" data-gems="150">
+  <div class="tour"><div class="map-stage tour-map"></div>
+    <div class="tour-backdrop"><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="t3">
+      <div class="tour-hero is-streak"><img src="../assets/items/freeze.svg" alt="" width="104"></div>
+      <div class="tour-body"><div class="steps-dots"><span class="is-done"></span><span class="is-done"></span><span class="is-current"></span><span></span></div>
+        <div class="toast toast-success is-static"><svg class="i"><use href="#i-check-circle"/></svg><div><b>¡Gorra equipada!</b><div class="small">Mírala en tu personaje del mapa.</div></div></div>
+        <h2 class="h2" id="t3">Protege tu racha</h2><p class="muted">Esto salva tu racha si un día no puedes practicar. Se usa solo. Puedes guardar hasta 2.</p>
+      </div>
+      <div class="tour-foot"><a class="btn btn-ghost" href="#v=3">Ahora no</a><a class="btn btn-primary" href="#v=3">Comprar protector · 100 💎</a></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="4 · Te quedan 50 · haz la prueba" data-gems="50">
+  <div class="tour"><div class="map-stage tour-map"></div>
+    <div class="tour-backdrop"><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="t4">
+      <div class="tour-hero"><span class="big"><svg class="i i-xl"><use href="#i-gem"/></svg>50</span><span class="small muted">Te quedan 50 gemas</span></div>
+      <div class="tour-body"><div class="steps-dots"><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-current"></span></div>
+        <div class="guide"><span class="guide-portrait"><img src="../assets/guides/01-maya.svg" alt=""></span><p class="bubble small"><span class="bubble-name">Maya</span>¿Recargamos? Completa tu prueba de nivel y te damos <b>+100 💎</b> y tu camino personal.</p></div>
+      </div>
+      <div class="tour-foot"><a class="btn btn-ghost" href="12-map.html#v=1">Seguir explorando</a><a class="btn btn-success" href="15-placement.html">Hacer la prueba · ~12 min</a></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Gemas insuficientes / error de compra" data-gems="50">
+  <div class="tour"><div class="map-stage tour-map"></div>
+    <div class="tour-backdrop"><div class="tour-card">
+      <div class="tour-hero is-streak"><img src="../assets/items/freeze.svg" alt="" width="104"></div>
+      <div class="tour-body"><h2 class="h2">Protege tu racha</h2><div class="alert alert-danger"><svg class="i"><use href="#i-x-circle"/></svg><span>No pudimos completar la compra. No se descontó ninguna gema.</span></div></div>
+      <div class="tour-foot"><a class="btn btn-ghost" href="#v=3">Ahora no</a><button class="btn btn-primary"><svg class="i"><use href="#i-refresh"/></svg>Reintentar</button></div>
+    </div></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

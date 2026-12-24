@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="Unblock">
+  <g>
+
+  <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5dfc"/><stop offset="1" stop-color="#3b2db0"/></linearGradient></defs>
+  <rect width="64" height="64" rx="18" fill="url(#gl)"/>
+  <path d="M20 22v13a12 12 0 0 0 24 0V30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M44 22v-2a7 7 0 0 0-11-5.7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+  <rect x="40" y="44" width="12" height="6" rx="3" fill="#a3e635"/>
+</g>
+  <text x="76" y="43" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="34" font-weight="700" letter-spacing="-1.2" fill="#ffffff">unblock<tspan fill="#a3e635">_</tspan></text>
+</svg>

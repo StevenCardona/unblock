@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock admin — a02 Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
+  .kpi b { font-family: var(--font-display); font-size: 1.75rem; }
+  .up { color: var(--color-success-text); }
+  .down { color: var(--color-danger-text); }
+</style>
+</head>
+<body data-wf="a02" data-shell="admin" data-nav="dashboard">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>admin <code>/</code> (dashboard)</dd>
+    <dt>Datos</dt><dd><code>/api/admin/dashboard/*</code> (agregados de nuestra base)</dd>
+    <dt>Acceso</dt><dd><code>super_admin</code>, <code>analyst</code> (sin datos personales)</dd>
+    <dt>SEO</dt><dd>noindex</dd>
+    <dt>Spec</dt><dd>S44 · KB 11 §2.1 y §3 (definición de métricas)</dd>
+  </dl>
+  <ul class="mt-3"><li>Activo = completó ≥ 1 ejercicio o tarjeta en el periodo.</li><li>Bloques restantes (ejercicios, errores, estudio, notificaciones, gamificación) siguen el mismo patrón de tarjeta + gráfico.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Resumen (15 días)">
+  <div class="page-head"><div><h1 class="h1">Dashboard</h1><p class="muted mt-1">Datos de ejemplo</p></div><div class="segmented"><button>1 d</button><button>7 d</button><button class="is-active">15 d</button><button>30 d</button><button>90 d</button><button>Rango</button></div></div>
+  <div class="kpis">
+    <div class="card kpi"><span class="small muted">Registrados</span><b>1.284</b><span class="delta up">+212 nuevos</span></div>
+    <div class="card kpi"><span class="small muted">DAU</span><b>318</b><span class="delta up">+8%</span></div>
+    <div class="card kpi"><span class="small muted">Activos 15 días</span><b>702</b><span class="delta up">+5%</span></div>
+    <div class="card kpi"><span class="small muted">DAU / MAU</span><b>34%</b><span class="delta down">−1 pt</span></div>
+    <div class="card kpi"><span class="small muted">Costo IA / activo</span><b>US$0,04</b><span class="delta muted">15 d</span></div>
+  </div>
+  <div class="grid-2 mt-4" style="align-items:start">
+    <div class="card"><div class="card-head"><h2 class="h3">Embudo de activación</h2></div>
+      <div class="funnel">
+        <div class="funnel-step"><span>Registro</span><div class="progress"><span style="--value:100%"></span></div><b class="num">212</b></div>
+        <div class="funnel-step"><span>Onboarding completo</span><div class="progress"><span style="--value:86%"></span></div><b class="num">182</b></div>
+        <div class="funnel-step"><span>Prueba de nivel</span><div class="progress"><span style="--value:61%"></span></div><b class="num">129</b></div>
+        <div class="funnel-step"><span>Primer paso</span><div class="progress"><span style="--value:54%"></span></div><b class="num">114</b></div>
+        <div class="funnel-step"><span>Volvió día 2</span><div class="progress"><span style="--value:38%"></span></div><b class="num">81</b></div>
+        <div class="funnel-step"><span>Volvió día 7</span><div class="progress"><span style="--value:24%"></span></div><b class="num">51</b></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-head"><h2 class="h3">Activos por día</h2><div class="legend"><span><i></i>DAU</span><span><i style="background:var(--color-gems)"></i>Nuevos</span></div></div>
+      <svg class="line-chart" viewBox="0 0 400 180" preserveAspectRatio="none" role="img" aria-label="Activos diarios en 15 días"><line class="gl" x1="0" y1="45" x2="400" y2="45"/><line class="gl" x1="0" y1="90" x2="400" y2="90"/><line class="gl" x1="0" y1="135" x2="400" y2="135"/><path class="area" d="M0 120 L40 110 L80 116 L120 96 L160 100 L200 84 L240 90 L280 72 L320 78 L360 60 L400 64 L400 180 L0 180Z"/><path class="ln" d="M0 120 L40 110 L80 116 L120 96 L160 100 L200 84 L240 90 L280 72 L320 78 L360 60 L400 64"/><path class="ln is-alt" d="M0 150 L40 146 L80 152 L120 140 L160 144 L200 136 L240 140 L280 128 L320 132 L360 126 L400 130"/></svg>
+    </div>
+  </div>
+  <div class="grid-2 mt-4" style="align-items:start">
+    <div class="card"><div class="card-head"><h2 class="h3">Retención por cohorte</h2></div>
+      <table class="cohort"><thead><tr><th>Semana</th><th>D1</th><th>D7</th><th>D14</th><th>D30</th></tr></thead><tbody>
+        <tr><th>25 nov</th><td style="--a:.7" class="is-strong">52%</td><td style="--a:.45">31%</td><td style="--a:.35">24%</td><td style="--a:.25">17%</td></tr>
+        <tr><th>2 dic</th><td style="--a:.75" class="is-strong">55%</td><td style="--a:.5">34%</td><td style="--a:.38">26%</td><td>—</td></tr>
+        <tr><th>9 dic</th><td style="--a:.68" class="is-strong">49%</td><td style="--a:.42">29%</td><td>—</td><td>—</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><div class="card-head"><h2 class="h3">Dónde se quedan (abandono de pasos)</h2></div>
+      <div class="hbar"><span>Daily Standup · P3</span><div class="progress is-streak"><span style="--value:34%"></span></div><b>34%</b></div>
+      <div class="hbar"><span>First Day · P5</span><div class="progress is-streak"><span style="--value:27%"></span></div><b>27%</b></div>
+      <div class="hbar"><span>Tickets &amp; Bugs · P2</span><div class="progress is-streak"><span style="--value:22%"></span></div><b>22%</b></div>
+      <div class="hbar"><span>Slack &amp; Email · P1</span><div class="progress is-streak"><span style="--value:15%"></span></div><b>15%</b></div>
+    </div>
+  </div>
+  <div class="grid-2 mt-4" style="align-items:start">
+    <div class="card"><div class="card-head"><h2 class="h3">Niveles por habilidad</h2><span class="small muted">Más débil común: Hablar</span></div>
+      <div class="bars"><div class="bar"><span style="--h:30%"></span>A1</div><div class="bar"><span style="--h:85%"></span>A2</div><div class="bar"><span style="--h:60%"></span>B1</div><div class="bar"><span style="--h:22%"></span>B2</div><div class="bar"><span style="--h:6%"></span>C1</div></div>
+    </div>
+    <div class="card"><div class="card-head"><h2 class="h3">IA · costo por capacidad</h2><span class="small muted">Fallback 1,8% · error 0,4%</span></div>
+      <div class="hbar"><span>exercise.grade</span><div class="progress is-brand"><span style="--value:72%"></span></div><b>US$14</b></div>
+      <div class="hbar"><span>exercise.generate</span><div class="progress is-brand"><span style="--value:48%"></span></div><b>US$9</b></div>
+      <div class="hbar"><span>speech.transcribe</span><div class="progress is-brand"><span style="--value:30%"></span></div><b>US$6</b></div>
+      <div class="hbar"><span>tone.chat</span><div class="progress is-brand"><span style="--value:8%"></span></div><b>US$1</b></div>
+      <p class="micro muted">Capacidades de <code>docs/context/ai/</code>; montos de ejemplo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Cargando">
+  <div class="page-head"><div class="sk-line is-lg w-40"></div></div>
+  <div class="kpis"><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:96px"></div></div>
+  <div class="grid-2 mt-4"><div class="sk-block" style="height:260px"></div><div class="sk-block" style="height:260px"></div></div>
+</section>
+
+<section class="wf-view" data-label="Sin datos en el periodo">
+  <div class="page-head"><div><h1 class="h1">Dashboard</h1></div><div class="segmented"><button class="is-active">1 d</button><button>7 d</button></div></div>
+  <div class="card empty"><img class="empty-art" src="../assets/states/empty.svg" alt=""><h2 class="h3">Aún no hay actividad en este periodo</h2><p>Prueba con un periodo más largo.</p></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock admin — a04 Currículo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .cms { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .cms > .card:first-child { position: sticky; top: calc(var(--topbar-height) + var(--space-4)); }
+</style>
+</head>
+<body data-wf="a04" data-shell="admin" data-nav="curriculum">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd>admin <code>/curriculum</code> (temporadas → mundos → pasos; guías)</dd>
+    <dt>Datos</dt><dd><code>/api/admin/curriculum/*</code></dd>
+    <dt>Acceso</dt><dd><code>super_admin</code>, <code>content_editor</code></dd>
+    <dt>SEO</dt><dd>noindex</dd>
+    <dt>Spec</dt><dd>S40 · KB 11 §2.3</dd>
+  </dl>
+  <ul class="mt-3"><li>Todo contenido: <code>draft</code> → <code>published</code>, con versión. Lo publicado se archiva, no se borra.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Paso (editar)">
+  <div class="page-head"><div><h1 class="h1">Currículo</h1></div><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-plus"/></svg>Nueva temporada</button></div>
+  <div class="cms">
+    <div class="card card-tight"><div class="tree">
+      <a href="#v=0"><svg class="i i-sm"><use href="#i-layers"/></svg>Temporada A1</a>
+      <a href="#v=0"><svg class="i i-sm"><use href="#i-layers"/></svg>Temporada A2</a>
+      <div class="tree-children">
+        <a href="#v=1"><svg class="i i-sm"><use href="#i-map"/></svg>First Day</a>
+        <a href="#v=1"><svg class="i i-sm"><use href="#i-map"/></svg>Daily Standup</a>
+        <a href="#v=1"><svg class="i i-sm"><use href="#i-map"/></svg>Feedback &amp; Code Review</a>
+        <div class="tree-children"><a href="#v=0">Paso 1</a><a href="#v=0">Paso 2</a><a class="is-active" href="#v=0">Paso 3</a><a href="#v=0">Paso 4</a><a href="#v=0">Paso 5</a><a href="#v=0">Reto final</a></div>
+      </div>
+      <a href="#v=0"><svg class="i i-sm"><use href="#i-layers"/></svg>Temporada B1</a>
+      <a href="#v=2" class="mt-2"><svg class="i i-sm"><use href="#i-users"/></svg>Guías</a>
+    </div></div>
+    <div class="stack">
+      <div class="row-between"><div><span class="eyebrow">A2 · Feedback &amp; Code Review</span><h2 class="h2">Paso 3</h2></div><div class="cluster"><span class="badge badge-warning">draft · v4</span><span class="small muted">Publicado: v3</span></div></div>
+      <div class="card stack">
+        <div class="field"><label class="label" for="st-title">Título (es / en)</label><div class="grid-2"><input class="input" id="st-title" value="Pedir cambios con tacto"><input class="input" value="Asking for changes tactfully" aria-label="Título en inglés"></div></div>
+        <div class="field"><label class="label">Objetivos can-do</label><div class="cluster"><span class="chip is-selected">A2 · W · Pedir un cambio con cortesía ×</span><span class="chip is-selected">A2 · S · Sugerir una alternativa ×</span><button class="chip"><svg class="i i-sm"><use href="#i-plus"/></svg>Agregar</button></div></div>
+        <div class="field"><label class="label">Tipos de ejercicio permitidos</label><div class="cluster"><label class="chip"><input type="checkbox" checked>LISTEN_CHOICE</label><label class="chip"><input type="checkbox" checked>DICTATION</label><label class="chip"><input type="checkbox" checked>SENTENCE_BUILD</label><label class="chip"><input type="checkbox" checked>WRITE_TASK</label><label class="chip"><input type="checkbox" checked>LISTEN_ANSWER</label><label class="chip"><input type="checkbox">READ_ALOUD</label></div></div>
+        <div class="field"><label class="label" for="st-order">Orden</label><input class="input" id="st-order" value="3" style="width:100px"></div>
+      </div>
+      <div class="cluster" style="justify-content:flex-end"><button class="btn btn-ghost">Descartar borrador</button><button class="btn btn-secondary">Guardar borrador</button><button class="btn btn-primary">Publicar v4</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Mundo">
+  <div class="page-head"><div><h1 class="h1">Currículo</h1></div></div>
+  <div class="card stack" style="max-width:820px">
+    <div class="row-between"><h2 class="h2">Feedback &amp; Code Review · A2</h2><span class="badge badge-success">published · v2</span></div>
+    <div class="grid-2"><div class="field"><label class="label">Clave</label><input class="input mono" value="feedback-review" disabled></div><div class="field"><label class="label">Pasos por mundo</label><input class="input" value="5"></div></div>
+    <div class="field"><label class="label">Descripción</label><textarea class="textarea" rows="2">Sugerir un cambio sin sonar agresivo; aceptar feedback.</textarea></div>
+    <div class="field"><label class="label">Ilustración</label><div class="row"><img src="../assets/worlds/05-feedback-review.svg" alt="" width="72"><button class="btn btn-secondary btn-sm"><svg class="i i-sm"><use href="#i-upload"/></svg>Cambiar</button></div></div>
+    <div class="field"><label class="label">Guía</label><select class="select"><option>Kenji · Senior Developer</option></select></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Guía y frases base">
+  <div class="page-head"><div><h1 class="h1">Guías</h1></div></div>
+  <div class="card stack" style="max-width:820px">
+    <div class="row"><img src="../assets/guides/05-kenji.svg" alt="" width="80" style="border-radius:50%"><div><h2 class="h2">Kenji</h2><span class="small muted">Senior Developer · Feedback &amp; Code Review</span></div><span class="badge badge-warning" style="margin-left:auto">Provisional (P-2)</span></div>
+    <div class="field"><label class="label">Personalidad</label><textarea class="textarea" rows="2">Calmado, directo y generoso con su tiempo. Explica el porqué.</textarea></div>
+    <h3 class="h3">Frases base por momento</h3>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Momento</th><th>Frase base (es)</th></tr></thead><tbody>
+      <tr><td>Primera entrada</td><td>Hola, soy {name}, {role} del equipo. Aquí vas a aprender a {goal}.</td></tr>
+      <tr><td>Antes del paso</td><td>Hoy reforzamos {focus}, que {reason}.</td></tr>
+      <tr><td>Después del paso</td><td>{reaction} 💡 {tip}</td></tr>
+      <tr><td>Mundo completado</td><td>Ya {summary}. Te presento a {next_guide}.</td></tr>
+      <tr><td>Regreso tras días</td><td>¡Volviste! Retomemos donde quedamos.</td></tr>
+    </tbody></table></div>
+    <p class="micro muted">Máximo 2 frases. La IA las adapta al perfil de comunicación (KB 06 §3).</p>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

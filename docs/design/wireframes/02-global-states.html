@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 02 Estados globales</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="02">
+<template id="wf-sheet">
+  <dl>
+    <dt>Rutas</dt><dd><code>/offline</code> (fallback del service worker) · <code>error.tsx</code> por grupo · <code>global-error.tsx</code> · <code>global-not-found.tsx</code> · estado "bloqueada" desde el layout · re-aceptación (S36)</dd>
+    <dt>Datos</dt><dd><code>GET /api/me</code> → estado de la cuenta (<code>blocked</code>, borrado pendiente, versión de textos legales). Mantenimiento: respuesta 503 de la API</dd>
+    <dt>Acceso</dt><dd>Sin conexión, 404 y error: cualquiera. Bloqueada y re-aceptar: con sesión</dd>
+    <dt>SEO</dt><dd><code>common.offline.metaTitle</code>; 404 con <code>noindex</code></dd>
+    <dt>Spec</dt><dd>S08, S09 (offline), S13 (menor de 18), S36 (re-aceptar)</dd>
+  </dl>
+</template>
+
+<section class="wf-view" data-label="Sin conexión">
+  <div class="full-state"><div class="card"><img class="empty-art" src="../assets/states/offline.svg" alt=""><h1 class="h2">Sin conexión</h1><p class="muted">Para practicar necesitas internet. Tu progreso está guardado hasta el último ejercicio.</p><button class="btn btn-primary mt-3"><svg class="i"><use href="#i-refresh"/></svg>Reintentar</button><p class="micro muted mt-2">Volvemos solos cuando regrese la conexión.</p></div></div>
+</section>
+
+<section class="wf-view" data-label="Error inesperado">
+  <div class="full-state"><div class="card"><img class="empty-art" src="../assets/states/error.svg" alt=""><h1 class="h2">Algo se desconectó</h1><p class="muted">No es tu culpa. Ya nos llegó el aviso. Intenta de nuevo en un momento.</p><div class="cluster mt-3" style="justify-content:center"><button class="btn btn-primary"><svg class="i"><use href="#i-refresh"/></svg>Reintentar</button><a class="btn btn-secondary" href="12-map.html">Ir al mapa</a></div><p class="micro muted mt-2 mono">Código de soporte: 7F3A-21C</p></div></div>
+</section>
+
+<section class="wf-view" data-label="Mantenimiento">
+  <div class="full-state" style="background:var(--gradient-hero)"><div class="card"><span class="icon-badge is-lg is-warning"><svg class="i i-xl"><use href="#i-wrench"/></svg></span><h1 class="h2">Estamos mejorando Unblock</h1><p class="muted">Volvemos en unos minutos. Tu racha no se pierde por esto.</p><span class="badge badge-warning mt-2"><svg class="i"><use href="#i-clock"/></svg>Hora estimada: 10:30 p. m. [por confirmar]</span></div></div>
+</section>
+
+<section class="wf-view" data-label="Página no encontrada">
+  <div class="full-state"><div class="card"><span class="state-code">404</span><h1 class="h2">Esta página no existe</h1><p class="muted">Quizá el enlace cambió. Tu camino sigue en el mapa.</p><div class="cluster mt-3" style="justify-content:center"><a class="btn btn-primary" href="12-map.html"><svg class="i"><use href="#i-map"/></svg>Ir al mapa</a><a class="btn btn-ghost" href="03-welcome.html">Ir al inicio</a></div></div></div>
+</section>
+
+<section class="wf-view" data-label="Cuenta bloqueada">
+  <div class="full-state"><div class="card"><img class="empty-art" src="../assets/states/lock.svg" alt=""><h1 class="h2">Tu cuenta está bloqueada</h1><p class="muted">Si crees que es un error, escríbenos y lo revisamos.</p><div class="cluster mt-3" style="justify-content:center"><a class="btn btn-primary" href="#">Escribir a soporte</a><a class="btn btn-ghost" href="07-sign-in.html"><svg class="i"><use href="#i-logout"/></svg>Cerrar sesión</a></div><p class="micro muted mt-2">Correo de soporte: [por confirmar]</p></div></div>
+</section>
+
+<section class="wf-view" data-label="Menor de 18 años">
+  <div class="full-state"><div class="card"><span class="icon-badge is-lg"><svg class="i i-xl"><use href="#i-smile"/></svg></span><h1 class="h2">Por ahora la app es solo para mayores de 18</h1><p class="muted">Gracias por tu interés. Borraremos tus datos en 7 días. Esperamos verte más adelante.</p><a class="btn btn-secondary mt-3" href="03-welcome.html"><svg class="i"><use href="#i-logout"/></svg>Salir</a></div></div>
+</section>
+
+<section class="wf-view" data-label="Re-aceptar textos legales">
+  <div class="full-state"><div class="card" style="text-align:left;align-items:stretch">
+    <span class="icon-badge"><svg class="i"><use href="#i-file"/></svg></span>
+    <h1 class="h2">Actualizamos nuestra política de datos</h1>
+    <p class="muted">Para seguir usando la app, revisa y acepta los cambios. Lo demás sigue igual.</p>
+    <div class="card card-sunken card-tight small"><b>Qué cambió (versión 2 · 2027-02-01)</b><ul style="list-style:disc;padding-left:18px;margin-top:6px"><li>Nuevo proveedor para calificar la voz.</li><li>Plazo de respuesta a solicitudes. [por confirmar con abogado]</li></ul><a href="04-legal.html" class="small">Leer el documento completo</a></div>
+    <label class="check"><input type="checkbox"><span>Leí y acepto la <a href="04-legal.html">Política de tratamiento de datos</a> (versión 2)</span></label>
+    <button class="btn btn-primary btn-block" disabled>Aceptar y continuar</button>
+    <a class="btn btn-ghost" href="07-sign-in.html">Cerrar sesión</a>
+  </div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

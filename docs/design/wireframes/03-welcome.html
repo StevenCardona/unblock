@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 03 Bienvenida</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .hero { position: relative; overflow: hidden; background: var(--gradient-hero); color: var(--color-night-text); padding: var(--space-8) var(--space-6) var(--space-8); }
+  .hero-inner { max-width: var(--content-max); margin: 0 auto; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-7); align-items: center; }
+  .hero h1 { color: #fff; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--color-xp-bright), #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-cta { display: flex; flex-direction: column; gap: var(--space-3); max-width: 400px; margin-top: var(--space-6); }
+  .hero-art { position: relative; height: 460px; }
+  .hero-card { position: absolute; border-radius: var(--radius-xl); background: var(--color-card); color: var(--color-ink); box-shadow: var(--shadow-modal); }
+  .float { animation: bob 4s ease-in-out infinite; }
+  .section { max-width: var(--content-max); margin: 0 auto; padding: var(--space-8) var(--space-6); }
+  .feature { display: flex; flex-direction: column; gap: var(--space-3); }
+  .how-step { display: flex; gap: var(--space-4); align-items: flex-start; }
+  .how-num { width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; background: var(--color-night); color: var(--color-xp-bright); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; box-shadow: 0 4px 0 var(--color-night-deep); }
+  .worlds-strip { display: flex; gap: var(--space-4); overflow-x: auto; padding: var(--space-2) 0 var(--space-4); }
+  .worlds-strip figure { flex-shrink: 0; width: 120px; text-align: center; font-size: var(--text-small); font-weight: 600; }
+  .worlds-strip img { width: 96px; margin: 0 auto var(--space-2); }
+  @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } .hero-art { height: 380px; } .hero { padding: var(--space-7) var(--space-4); } .section { padding: var(--space-7) var(--space-4); } .display { font-size: 2.25rem; } }
+  @media (max-width: 480px) { .hero-art { display: none; } }
+</style>
+</head>
+<body data-wf="03">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/</code> (es) · <code>/en</code> (en) — <code>[locale]/page.tsx</code>, servidor, cacheada</dd>
+    <dt>Datos</dt><dd>Ninguno de la API. Textos de <code>messages/es.json</code> / <code>en.json</code></dd>
+    <dt>Acceso</dt><dd>Pública. Con sesión, los CTA llevan a <code>/map</code></dd>
+    <dt>SEO</dt><dd>Indexable · <code>marketing.welcome.metaTitle</code> / <code>metaDescription</code> · OG generada · JSON-LD <code>Organization</code>, <code>WebSite</code> · hreflang es/en</dd>
+    <dt>Spec</dt><dd>S08 (base) · S11 (copy final y CTA)</dd>
+  </dl>
+  <div class="wf-note">Precios y planes: no se muestran (P-5). El FAQ dice "gratis" solo mientras dure el MVP.</div>
+</template>
+
+<section class="wf-view" data-label="Español ( / )">
+  <header class="public-header">
+    <a class="brand" href="03-welcome.html"><img src="../assets/logo/wordmark-light.svg" alt="Unblock" style="width:150px;height:auto"></a>
+    <nav class="row"><span class="segmented" style="background:rgba(255,255,255,.1)"><a class="is-active" href="#v=0">ES</a><a href="#v=1" style="color:var(--color-night-text)">EN</a></span><a class="btn btn-on-night btn-sm hide-mobile" href="07-sign-in.html">Ya tengo cuenta</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="badge badge-night"><svg class="i"><use href="#i-code"/></svg>Inglés para gente de tecnología</span>
+          <h1 class="display mt-4">Habla en tu daily sin <em>bloquearte</em>.</h1>
+          <p class="lead mt-4" style="color:var(--color-night-text)">En pocos minutos al día practicas el inglés de tu trabajo: dailies, Slack, correos, tickets y entrevistas. Como un juego, a tu nivel.</p>
+          <div class="hero-cta">
+            <a class="btn btn-google btn-lg btn-block" href="05-sign-up.html#v=3"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar con Google</a>
+            <a class="btn btn-on-night btn-block" href="05-sign-up.html">Crear cuenta con correo</a>
+            <a class="link-btn" style="color:#fff;align-self:center" href="07-sign-in.html">Ya tengo cuenta</a>
+          </div>
+          <p class="micro mt-4" style="color:var(--color-night-muted)">Para mayores de 18 años · Español o inglés · Instálala en tu computador o celular</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-card float" style="left:4%;top:6%;width:78%;padding:var(--space-5)">
+            <div class="row-between"><span class="eyebrow">Plan de hoy · 10 min</span><span class="badge badge-streak"><svg class="i"><use href="#i-flame"/></svg>12</span></div>
+            <div class="guide mt-4"><span class="guide-portrait"><img src="../assets/guides/02-tom.svg" alt=""></span><p class="bubble small"><span class="bubble-name">Tom · Scrum Master</span>Hoy practicamos cómo decir que estás bloqueado.</p></div>
+            <div class="plan-item is-done mt-4"><span class="plan-check"><svg class="i i-sm"><use href="#i-check"/></svg></span><span class="title small">Paso 2 · Ayer hice, hoy haré</span></div>
+            <div class="plan-item is-next"><span class="plan-check"></span><span class="title small">Repaso corto · 3 tarjetas</span></div>
+          </div>
+          <div class="hero-card float" style="right:0;top:52%;width:52%;padding:var(--space-4);animation-delay:-1.5s">
+            <div class="row"><div class="ring" style="--p:78;--size:56px;--stroke:6px;--ring-color:var(--color-success-text)"><span>78</span></div><div><b class="small">¡Bien! Se entiende tu idea.</b><div class="cluster mt-2"><span class="skill" data-skill="S"><span class="skill-letter">S</span>75</span><span class="skill" data-skill="L"><span class="skill-letter">L</span>85</span></div></div></div>
+          </div>
+          <div class="hero-card float" style="left:0;bottom:2%;width:40%;padding:var(--space-3) var(--space-4);animation-delay:-3s"><div class="row"><span class="icon-badge is-xp"><svg class="i"><use href="#i-sparkles"/></svg></span><b class="small">¡Subiste a Writing A2.3!</b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="eyebrow">Por qué funciona</span>
+      <h2 class="h1 mt-2" style="max-width:20ch">El inglés de tu trabajo, no el de turista.</h2>
+      <div class="grid-3 mt-6">
+        <div class="feature"><span class="icon-badge"><svg class="i"><use href="#i-briefcase"/></svg></span><b class="h3">Escenarios de tu rol</b><p class="muted">QA, frontend, soporte, data… practicas lo que de verdad te toca decir.</p></div>
+        <div class="feature"><span class="icon-badge is-gems"><svg class="i"><use href="#i-target"/></svg></span><b class="h3">Un nivel por habilidad</b><p class="muted">Escuchar, hablar, leer y escribir por separado. El camino se enfoca en lo débil.</p></div>
+        <div class="feature"><span class="icon-badge is-xp"><svg class="i"><use href="#i-sparkles"/></svg></span><b class="h3">Hecho para ti con IA</b><p class="muted">Cada ejercicio se crea con tu nivel, tus errores y tus metas.</p></div>
+        <div class="feature"><span class="icon-badge is-streak"><svg class="i"><use href="#i-flame"/></svg></span><b class="h3">Se siente como un juego</b><p class="muted">Mundos, guías, rachas, gemas y misiones. Sin vidas: equivocarte no cuesta.</p></div>
+        <div class="feature"><span class="icon-badge"><svg class="i"><use href="#i-mic"/></svg></span><b class="h3">Sin miedo a hablar</b><p class="muted">Practica en voz alta sin público y recibe correcciones claras.</p></div>
+        <div class="feature"><span class="icon-badge is-warning"><svg class="i"><use href="#i-book-open"/></svg></span><b class="h3">Teoría a la mano</b><p class="muted">Conceptos, apuntes de cada paso, glosario con audio y tus guardados.</p></div>
+      </div>
+    </section>
+
+    <section style="background:var(--color-card);border-block:1px solid var(--color-border)">
+      <div class="section">
+        <div class="grid-2" style="align-items:center;gap:var(--space-7)">
+          <div class="stack-lg">
+            <div><span class="eyebrow">Cómo empieza</span><h2 class="h1 mt-2">Tres pasos y tienes tu camino.</h2></div>
+            <div class="how-step"><span class="how-num">1</span><div><b class="h3">Cuéntanos de ti</b><p class="muted">Tu rol, tus metas y cuánto tiempo tienes. Unos 3 minutos.</p></div></div>
+            <div class="how-step"><span class="how-num">2</span><div><b class="h3">Haz tu prueba de nivel</b><p class="muted">10–12 minutos. Medimos cada habilidad por separado.</p></div></div>
+            <div class="how-step"><span class="how-num">3</span><div><b class="h3">Juega tu camino</b><p class="muted">Pasos de 5–10 minutos por mundos de trabajo, con una guía en cada uno.</p></div></div>
+          </div>
+          <div class="card" style="padding:var(--space-6)">
+            <svg class="radar" viewBox="0 0 340 300" role="img" aria-label="Ejemplo de radar: Listening B1.2, Speaking A2.3, Reading B2.1, Writing A2.1"><g transform="translate(170 150)"><polygon class="grid-line" points="0,-110 110,0 0,110 -110,0"/><polygon class="grid-line" points="0,-73 73,0 0,73 -73,0"/><polygon class="grid-line" points="0,-37 37,0 0,37 -37,0"/><polygon class="area" points="0,-59 52,0 0,73 -44,0"/><circle class="dot" cx="0" cy="-59" r="5"/><circle class="dot" cx="52" cy="0" r="5"/><circle class="dot" cx="0" cy="73" r="5"/><circle class="dot" cx="-44" cy="0" r="5"/><text x="0" y="-122" text-anchor="middle">L · B1.2</text><text x="118" y="5">S · A2.3</text><text x="0" y="132" text-anchor="middle">R · B2.1</text><text x="-118" y="5" text-anchor="end">W · A2.1</text></g></svg>
+            <p class="small muted text-center">Ejemplo: lee bien, pero le cuesta escribir. Su camino pone más writing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="eyebrow">10 mundos de trabajo</span>
+      <h2 class="h1 mt-2">Del primer día a la entrevista.</h2>
+      <div class="worlds-strip mt-5">
+        <figure><img src="../assets/worlds/01-first-day.svg" alt="">First Day</figure><figure><img src="../assets/worlds/02-daily-standup.svg" alt="">Daily Standup</figure><figure><img src="../assets/worlds/03-tickets-bugs.svg" alt="">Tickets &amp; Bugs</figure><figure><img src="../assets/worlds/04-slack-email.svg" alt="">Slack &amp; Email</figure><figure><img src="../assets/worlds/05-feedback-review.svg" alt="">Code Review</figure><figure><img src="../assets/worlds/06-client-meeting.svg" alt="">Client Meeting</figure><figure><img src="../assets/worlds/07-demo-presentation.svg" alt="">Demo</figure><figure><img src="../assets/worlds/08-one-on-one.svg" alt="">1:1 &amp; Career</figure><figure><img src="../assets/worlds/09-incidents.svg" alt="">Incidents</figure><figure><img src="../assets/worlds/10-job-interview.svg" alt="">Job Interview</figure>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 class="h1 mb-4">Preguntas frecuentes</h2>
+      <div class="accordion">
+        <details open><summary>¿Cuánto cuesta?</summary><div class="accordion-body">Por ahora es gratis. Si más adelante hay planes de pago, te lo diremos antes. [por confirmar P-5]</div></details>
+        <details><summary>¿Necesito saber programar?</summary><div class="accordion-body">No. Lo técnico es solo el escenario. Nunca evaluamos conocimientos técnicos.</div></details>
+        <details><summary>¿Me da un certificado oficial?</summary><div class="accordion-body">No. Los niveles son una estimación de la app basada en el MCER.</div></details>
+        <details><summary>¿Funciona en el celular?</summary><div class="accordion-body">Sí. Se instala como app desde el navegador, en computador y en celular.</div></details>
+        <details><summary>¿Qué pasa con mi voz?</summary><div class="accordion-body">Solo la usamos para calificar tus respuestas. Los audios de práctica se borran a los 90 días.</div></details>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="card card-night" style="padding:var(--space-7);display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);flex-wrap:wrap;background:var(--gradient-hero)">
+        <div><h2 class="h1">Desbloquea tu inglés.</h2><p class="mt-2">Tu primer paso toma menos de 5 minutos.</p></div>
+        <a class="btn btn-success btn-lg" href="05-sign-up.html">Empezar gratis</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div style="max-width:var(--content-max);margin:0 auto" class="row-between"><div class="row"><img src="../assets/logo/mark.svg" alt="" width="28"><span class="small">© 2026 Unblock (nombre provisional)</span></div><nav class="cluster small"><a href="04-legal.html">Términos</a><a href="04-legal.html#v=1">Privacidad</a><a href="#v=1">English</a></nav></div></footer>
+</section>
+
+<section class="wf-view" data-label="English ( /en )" data-note="Misma página con su propia URL /en y textos de en.json. Solo cambia el idioma.">
+  <header class="public-header">
+    <a class="brand" href="03-welcome.html"><img src="../assets/logo/wordmark-light.svg" alt="Unblock" style="width:150px;height:auto"></a>
+    <nav class="row"><span class="segmented" style="background:rgba(255,255,255,.1)"><a href="#v=0" style="color:var(--color-night-text)">ES</a><a class="is-active" href="#v=1">EN</a></span><a class="btn btn-on-night btn-sm hide-mobile" href="07-sign-in.html">I have an account</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><div>
+    <span class="badge badge-night"><svg class="i"><use href="#i-code"/></svg>English for tech people</span>
+    <h1 class="display mt-4">Speak up in your daily without <em>freezing</em>.</h1>
+    <p class="lead mt-4" style="color:var(--color-night-text)">A few minutes a day to practise the English of your job: dailies, Slack, emails, tickets and interviews. Like a game, at your level.</p>
+    <div class="hero-cta"><a class="btn btn-google btn-lg btn-block" href="05-sign-up.html">Continue with Google</a><a class="btn btn-on-night btn-block" href="05-sign-up.html">Sign up with email</a><a class="link-btn" style="color:#fff;align-self:center" href="07-sign-in.html">I have an account</a></div>
+  </div><div class="hero-art" aria-hidden="true"><div class="hero-card float" style="left:8%;top:14%;width:76%;padding:var(--space-5)"><span class="eyebrow">Today's plan · 10 min</span><div class="guide mt-4"><span class="guide-portrait"><img src="../assets/guides/02-tom.svg" alt=""></span><p class="bubble small"><span class="bubble-name">Tom · Scrum Master</span>Today we practise saying you're blocked.</p></div></div></div></div></section>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 35 Ajustes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .settings { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .settings > nav { position: sticky; top: calc(var(--topbar-height) + var(--space-4)); }
+  .settings section.card + section.card { margin-top: var(--space-4); }
+  .notif-table { width: 100%; border-collapse: collapse; }
+  .notif-table th, .notif-table td { padding: var(--space-3) var(--space-2); border-bottom: 1px solid var(--color-border); text-align: left; font-size: var(--text-small); }
+  .notif-table th:not(:first-child), .notif-table td:not(:first-child) { text-align: center; width: 80px; }
+  @media (max-width: 900px) { .settings { grid-template-columns: 1fr; } .settings > nav { position: static; flex-direction: row; overflow-x: auto; } .settings > nav a { white-space: nowrap; } }
+</style>
+</head>
+<body data-wf="35" data-shell="app" data-nav="profile">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/profile/settings</code> (secciones con ancla: <code>#data</code>, <code>#goals</code>, <code>#notifications</code>, <code>#security</code>, <code>#privacy</code>…)</dd>
+    <dt>Datos</dt><dd><code>GET /api/me</code> · <code>PATCH /api/me/profile</code> · <code>/api/me/notification-preferences</code> · <code>/api/store/*</code> (vacaciones)</dd>
+    <dt>Acceso</dt><dd>Sesión (también en exploración)</dd>
+    <dt>SEO</dt><dd>Fila <code>/profile/settings</code> · noindex</dd>
+    <dt>Spec</dt><dd>S35 (página) · S34 (notificaciones y recordatorio) · S29 (modo vacaciones)</dd>
+  </dl>
+  <ul class="mt-3"><li>✏️ respuestas del onboarding editables; minutos nuevos aplican desde mañana.</li><li>Cambiar idioma cambia la interfaz al instante.</li><li>Vacaciones: hasta 14 días por año, desde mañana; sin recordatorios.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Datos, metas, recordatorio, idioma">
+  <div class="page-head"><div><span class="eyebrow">Perfil</span><h1 class="h1">Ajustes</h1></div></div>
+  <div class="settings">
+    <nav class="settings-nav" aria-label="Secciones de ajustes"><a class="is-active" href="#v=0"><svg class="i"><use href="#i-user"/></svg>Datos y metas</a><a href="#v=1"><svg class="i"><use href="#i-bell"/></svg>Notificaciones</a><a href="#v=2"><svg class="i"><use href="#i-umbrella"/></svg>Modo vacaciones</a><a href="36-settings-security.html"><svg class="i"><use href="#i-shield"/></svg>Seguridad</a><a href="37-settings-privacy.html"><svg class="i"><use href="#i-eye"/></svg>Privacidad</a></nav>
+    <div>
+      <section class="card"><h2 class="h3">Tus datos</h2>
+        <div class="grid-2 mt-3"><div class="field"><label class="label" for="s-name">Nombre</label><input class="input" id="s-name" value="Camila"></div><div class="field"><label class="label" for="s-email">Correo</label><input class="input" id="s-email" value="c•••@gmail.com" disabled><span class="hint">Cuenta de Google</span></div></div>
+        <div class="grid-2 mt-3"><div class="field"><label class="label" for="s-role">Rol ✏️</label><select class="select" id="s-role"><option>Frontend</option></select></div><div class="field"><label class="label" for="s-sen">Experiencia ✏️</label><select class="select" id="s-sen"><option>Semi-senior</option></select></div></div>
+        <div class="field mt-3"><label class="label" for="s-tz">País y zona horaria</label><select class="select" id="s-tz"><option>Colombia · GMT-5</option></select></div>
+      </section>
+      <section class="card"><h2 class="h3">Metas y minutos</h2>
+        <div class="settings-row"><div><b>Minutos al día</b><div class="small muted">Tu meta diaria de XP sale de aquí. El cambio aplica desde mañana.</div></div><div class="segmented"><button>5</button><button class="is-active">10</button><button>20</button><button>30</button></div></div>
+        <div class="settings-row"><div><b>Para qué mejorar tu inglés ✏️</b><div class="small muted">Remoto, Entrevistas</div></div><button class="btn btn-ghost btn-sm">Cambiar</button></div>
+        <div class="settings-row"><div><b>Fecha importante ✏️</b><div class="small muted">Entrevista · 15 ene 2027</div></div><button class="btn btn-ghost btn-sm">Cambiar</button></div>
+      </section>
+      <section class="card"><h2 class="h3">Recordatorio e idioma</h2>
+        <div class="settings-row"><div><b>Hora del recordatorio</b><div class="small muted">Hora de Colombia</div></div><input class="input" type="time" value="19:30" style="width:140px" aria-label="Hora del recordatorio"></div>
+        <div class="settings-row"><div><b>Idioma de la interfaz</b><div class="small muted">Los ejercicios siempre son en inglés.</div></div><div class="segmented"><button class="is-active">Español</button><button>English</button></div></div>
+        <div class="settings-row"><div><b>Animaciones reducidas</b><div class="small muted">Sin confeti ni movimientos. También respeta la opción de tu sistema.</div></div><label class="switch"><input type="checkbox" data-reduce-motion aria-label="Animaciones reducidas"></label></div>
+      </section>
+      <div class="row mt-4" style="justify-content:flex-end"><button class="btn btn-primary" data-toast="success" data-toast-title="Cambios guardados">Guardar cambios</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Notificaciones">
+  <div class="page-head"><div><span class="eyebrow">Perfil</span><h1 class="h1">Ajustes</h1></div></div>
+  <div class="settings">
+    <nav class="settings-nav" aria-label="Secciones de ajustes"><a href="#v=0"><svg class="i"><use href="#i-user"/></svg>Datos y metas</a><a class="is-active" href="#v=1"><svg class="i"><use href="#i-bell"/></svg>Notificaciones</a><a href="#v=2"><svg class="i"><use href="#i-umbrella"/></svg>Modo vacaciones</a><a href="36-settings-security.html"><svg class="i"><use href="#i-shield"/></svg>Seguridad</a><a href="37-settings-privacy.html"><svg class="i"><use href="#i-eye"/></svg>Privacidad</a></nav>
+    <div>
+      <div class="banner banner-warning"><svg class="i"><use href="#i-bell-off"/></svg><div class="grow"><b>Las notificaciones push están bloqueadas en este navegador.</b><div class="small">Te escribimos por correo mientras tanto.</div></div><div class="banner-actions"><a class="btn btn-secondary btn-sm" href="38-notifications-pwa.html#v=1">Cómo activarlas</a></div></div>
+      <section class="card mt-4"><h2 class="h3">Qué te avisamos</h2>
+        <table class="notif-table mt-3"><thead><tr><th>Tipo</th><th>Push</th><th>Correo</th></tr></thead><tbody>
+          <tr><td><b>Recordatorio diario</b><div class="muted">Si no cumpliste tu meta</div></td><td><label class="switch"><input type="checkbox" checked aria-label="Push recordatorio"></label></td><td><label class="switch"><input type="checkbox" checked aria-label="Correo recordatorio"></label></td></tr>
+          <tr><td><b>Racha en riesgo</b><div class="muted">21:00 si no has practicado</div></td><td><label class="switch"><input type="checkbox" checked aria-label="Push racha"></label></td><td class="muted">—</td></tr>
+          <tr><td><b>Racha perdida</b><div class="muted">Si aún puedes repararla</div></td><td><label class="switch"><input type="checkbox" checked aria-label="Push racha perdida"></label></td><td><label class="switch"><input type="checkbox" checked aria-label="Correo racha perdida"></label></td></tr>
+          <tr><td><b>Te extrañamos</b><div class="muted">Tras 3, 7, 14 y 30 días sin practicar</div></td><td><label class="switch"><input type="checkbox" checked aria-label="Push regreso"></label></td><td><label class="switch"><input type="checkbox" checked aria-label="Correo regreso"></label></td></tr>
+          <tr><td><b>Cuenta regresiva</b><div class="muted">Antes de tu fecha importante</div></td><td><label class="switch"><input type="checkbox" checked aria-label="Push cuenta regresiva"></label></td><td class="muted">—</td></tr>
+          <tr><td><b>Celebraciones</b><div class="muted">Subnivel, mundo, hito de racha</div></td><td><label class="switch"><input type="checkbox" checked aria-label="Push celebraciones"></label></td><td class="muted">—</td></tr>
+          <tr><td><b>Reporte semanal</b><div class="muted">Lunes 8:00 a. m.</div></td><td class="muted">—</td><td><label class="switch"><input type="checkbox" checked aria-label="Correo reporte"></label></td></tr>
+        </tbody></table>
+        <p class="micro muted mt-3">Máximo 1 push al día (más 1 de celebración) y 3 correos por semana. Silencio de 9:30 p. m. a 7:30 a. m. Los correos de seguridad siempre llegan.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Modo vacaciones">
+  <div class="page-head"><div><span class="eyebrow">Perfil</span><h1 class="h1">Ajustes</h1></div></div>
+  <div class="settings">
+    <nav class="settings-nav" aria-label="Secciones de ajustes"><a href="#v=0"><svg class="i"><use href="#i-user"/></svg>Datos y metas</a><a href="#v=1"><svg class="i"><use href="#i-bell"/></svg>Notificaciones</a><a class="is-active" href="#v=2"><svg class="i"><use href="#i-umbrella"/></svg>Modo vacaciones</a><a href="36-settings-security.html"><svg class="i"><use href="#i-shield"/></svg>Seguridad</a><a href="37-settings-privacy.html"><svg class="i"><use href="#i-eye"/></svg>Privacidad</a></nav>
+    <div>
+      <section class="card stack"><div class="row"><span class="icon-badge is-lg"><svg class="i i-lg"><use href="#i-umbrella"/></svg></span><div><h2 class="h3">Modo vacaciones</h2><p class="small muted">Pausa tu racha y los recordatorios. Empieza mañana.</p></div></div>
+        <div class="grid-2"><div class="field"><label class="label" for="v-days">¿Cuántos días?</label><select class="select" id="v-days"><option>7 días</option></select></div><div class="card card-sunken card-tight"><span class="small muted">Te quedan este año</span><b class="h2 d-block">14 de 14 días</b></div></div>
+        <button class="btn btn-primary" style="align-self:flex-start">Activar desde mañana</button>
+      </section>
+      <section class="card mt-4" style="background:var(--color-info-tint, var(--color-brand-tint))"><div class="row"><svg class="i"><use href="#i-umbrella"/></svg><div class="grow"><b>Activo: del 24 al 30 de diciembre</b><div class="small">Tu racha de 12 días está pausada. Quedan 7 días para este año.</div></div><button class="btn btn-secondary btn-sm">Terminar ahora</button></div></section>
+      <p class="micro muted mt-2">Arriba: activar. Abajo: cómo se ve cuando está activo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Error al guardar">
+  <div class="page-head"><div><span class="eyebrow">Perfil</span><h1 class="h1">Ajustes</h1></div></div>
+  <div class="settings">
+    <nav class="settings-nav"><a class="is-active" href="#v=0"><svg class="i"><use href="#i-user"/></svg>Datos y metas</a></nav>
+    <div>
+      <div class="toast toast-error is-static"><svg class="i"><use href="#i-x-circle"/></svg><div><b>No pudimos guardar</b><div class="small">Revisa tu conexión. Tus cambios siguen en la pantalla.</div></div></div>
+      <section class="card mt-4"><div class="field has-error"><label class="label" for="e-name">Nombre</label><input class="input" id="e-name" value="C"><span class="field-error"><svg class="i i-sm"><use href="#i-alert"/></svg>Entre 2 y 30 caracteres.</span></div></section>
+    </div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

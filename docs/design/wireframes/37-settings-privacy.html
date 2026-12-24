@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 37 Ajustes · Privacidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+<style>
+  .settings { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .settings > nav { position: sticky; top: calc(var(--topbar-height) + var(--space-4)); }
+  .settings section.card + section.card { margin-top: var(--space-4); }
+  .memory { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+  @media (max-width: 900px) { .settings { grid-template-columns: 1fr; } .settings > nav { position: static; flex-direction: row; overflow-x: auto; } .settings > nav a { white-space: nowrap; } }
+</style>
+</head>
+<body data-wf="37" data-shell="app" data-nav="profile">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/profile/settings#privacy</code></dd>
+    <dt>Datos</dt><dd><code>/api/me/privacy/*</code> (consentimientos, memorias, exportar, borrar cuenta)</dd>
+    <dt>Acceso</dt><dd>Sesión</dd>
+    <dt>SEO</dt><dd>Fila <code>/profile/settings</code></dd>
+    <dt>Spec</dt><dd>S36 · KB 13 §2, §5 · KB 02 §9</dd>
+  </dl>
+  <ul class="mt-3"><li>Opt-in de mejora de modelos: desmarcado por defecto, se retira cuando quiera.</li><li>Exportar: JSON + audios disponibles por correo en ≤ 48 h.</li><li>Borrar cuenta: 14 días de gracia.</li></ul>
+</template>
+
+<section class="wf-view" data-label="Privacidad">
+  <div class="page-head"><div><span class="eyebrow">Perfil</span><h1 class="h1">Ajustes</h1></div></div>
+  <div class="settings">
+    <nav class="settings-nav" aria-label="Secciones de ajustes"><a href="35-settings.html"><svg class="i"><use href="#i-user"/></svg>Datos y metas</a><a href="35-settings.html#v=1"><svg class="i"><use href="#i-bell"/></svg>Notificaciones</a><a href="35-settings.html#v=2"><svg class="i"><use href="#i-umbrella"/></svg>Modo vacaciones</a><a href="36-settings-security.html"><svg class="i"><use href="#i-shield"/></svg>Seguridad</a><a class="is-active" href="#v=0"><svg class="i"><use href="#i-eye"/></svg>Privacidad</a></nav>
+    <div>
+      <section class="card"><h2 class="h3">Lo que la app sabe de ti</h2><p class="small muted">Lo usamos para hablarte a tu manera. Puedes borrar lo que quieras.</p>
+        <div class="memory"><svg class="i"><use href="#i-sparkles"/></svg><span class="grow small">Trabaja con React en una fintech.</span><button class="icon-btn" aria-label="Borrar"><svg class="i"><use href="#i-trash"/></svg></button></div>
+        <div class="memory"><svg class="i"><use href="#i-sparkles"/></svg><span class="grow small">Quiere conseguir trabajo remoto este año.</span><button class="icon-btn" aria-label="Borrar"><svg class="i"><use href="#i-trash"/></svg></button></div>
+        <div class="memory"><svg class="i"><use href="#i-sparkles"/></svg><span class="grow small">Se pone nerviosa al hablar en reuniones.</span><button class="icon-btn" aria-label="Borrar"><svg class="i"><use href="#i-trash"/></svg></button></div>
+        <button class="btn btn-ghost btn-sm is-danger mt-3">Borrar todo</button>
+      </section>
+      <section class="card"><h2 class="h3">Permisos</h2>
+        <div class="settings-row"><div><b>Usar mi voz para calificar</b><div class="small muted">Necesario para los ejercicios hablados.</div></div><label class="switch"><input type="checkbox" checked aria-label="Voz para calificar"></label></div>
+        <div class="settings-row"><div><b>Usar mis textos y audios para mejorar los modelos</b><div class="small muted">Opcional. Puedes retirarlo cuando quieras.</div></div><label class="switch"><input type="checkbox" aria-label="Mejorar modelos"></label></div>
+        <div class="settings-row"><div><b>Reportes y correos de novedades</b></div><label class="switch"><input type="checkbox" checked aria-label="Correos"></label></div>
+        <div class="settings-row"><div><b>Textos legales</b><div class="small muted">Términos v1 · Política de datos v1 · aceptados el 10 dic 2026</div></div><a class="small" href="04-legal.html">Ver</a></div>
+      </section>
+      <section class="card"><h2 class="h3">Tus datos</h2>
+        <div class="settings-row"><div><b>Mis datos</b><div class="small muted">Lo que guardamos de tu cuenta y tu aprendizaje.</div></div><button class="btn btn-ghost btn-sm">Ver</button></div>
+        <div class="settings-row"><div><b>Descargar mis datos</b><div class="small muted">Te enviamos un archivo con todo (y tus audios disponibles) en máximo 48 h.</div></div><a class="btn btn-secondary btn-sm" href="#v=1"><svg class="i i-sm"><use href="#i-download"/></svg>Solicitar</a></div>
+        <div class="settings-row"><div><b class="text-danger">Borrar mi cuenta</b><div class="small muted">Tienes 14 días para arrepentirte.</div></div><a class="btn btn-ghost btn-sm is-danger" href="#v=2">Borrar cuenta</a></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Descarga solicitada">
+  <div class="page-head"><div><span class="eyebrow">Ajustes · Privacidad</span><h1 class="h1">Descargar mis datos</h1></div></div>
+  <div class="card stack-sm" style="max-width:560px"><div class="alert alert-success"><svg class="i"><use href="#i-check-circle"/></svg><span>Solicitud recibida el 23 dic 2026. Te llegará un enlace a c•••@gmail.com en máximo 48 h.</span></div><div class="settings-row"><span class="small">Estado</span><span class="badge badge-warning">En preparación</span></div></div>
+</section>
+
+<section class="wf-view" data-label="Borrar cuenta (confirmación)">
+  <div class="page-head"><div><span class="eyebrow">Ajustes · Privacidad</span><h1 class="h1">Borrar mi cuenta</h1></div></div>
+  <div class="modal-inline" style="max-width:500px;margin:0">
+    <div class="modal-body stack-sm" style="padding:var(--space-5)"><span class="icon-badge is-lg is-danger"><svg class="i i-lg"><use href="#i-trash"/></svg></span><h2 class="h3">¿Seguro que quieres borrar tu cuenta?</h2>
+      <ul class="small stack-sm" style="padding-left:1.2em;list-style:disc"><li>Perderás tu racha de 12 días, 250 💎 y tu progreso.</li><li>Tienes <b>14 días</b> para arrepentirte: si vuelves a entrar, se cancela.</li><li>Después borramos tus datos personales y tus audios. Lo de aprendizaje queda anónimo para métricas.</li></ul>
+      <div class="field"><label class="label">Confirma que eres tú</label><a class="btn btn-google btn-block" href="#v=3">Confirmar con Google</a><span class="hint">Si entras con correo, te pedimos tu contraseña.</span></div>
+    </div>
+    <div class="modal-foot"><a class="btn btn-ghost" href="#v=0">Cancelar</a><a class="btn btn-danger" href="#v=3">Borrar cuenta</a></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Borrado programado">
+  <div class="banner banner-danger"><svg class="i"><use href="#i-alert"/></svg><div class="grow"><b>Tu cuenta se borrará el 6 de enero de 2027.</b><div class="small">Hasta entonces puedes cancelarlo.</div></div><div class="banner-actions"><button class="btn btn-secondary btn-sm">Cancelar el borrado</button></div></div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>

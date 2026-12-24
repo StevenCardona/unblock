@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unblock — 17 Ejercicios de escucha</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system-design/css/tokens.css">
+<link rel="stylesheet" href="../system-design/css/components.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="icon" href="../assets/logo/mark.svg">
+</head>
+<body data-wf="17">
+<template id="wf-sheet">
+  <dl>
+    <dt>Ruta</dt><dd><code>/stage-sessions/[sessionId]</code> (foco; mismo reproductor en prueba, repaso y práctica)</dd>
+    <dt>Datos</dt><dd><code>/api/attempts/*</code> — intento, URL del audio, enviar, eventos de integridad. La respuesta correcta solo llega en el resultado</dd>
+    <dt>Acceso</dt><dd>El intento pertenece a una sesión abierta</dd>
+    <dt>SEO</dt><dd>— (foco, noindex)</dd>
+    <dt>Spec</dt><dd>S19 (<code>ExercisePlayer</code>, <code>TimerBar</code>, <code>AudioPlayer</code>, <code>AnswerFooter</code>)</dd>
+  </dl>
+  <ul class="mt-3"><li><code>LISTEN_CHOICE</code>: audio ≤ 40 s, máx. 2 reproducciones, 30 s para responder. L 100%.</li><li><code>LISTEN_EXPLAIN</code>: máx. 2 reproducciones, 2 min, escrito. L 70% · W 30%.</li><li><code>DICTATION</code>: máx. 3 reproducciones, 90 s por frase. L 50% · W 50%.</li><li>Al acabar el tiempo se envía lo que haya.</li></ul>
+</template>
+
+<section class="wf-view" data-label="LISTEN_CHOICE · respondiendo">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand" role="progressbar" aria-label="Ejercicio 1 de 5"><span style="--value:20%"></span></div><span class="timer" data-countdown="30"><svg class="i i-sm"><use href="#i-clock"/></svg><span data-time>0:30</span></span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-headphones"/></svg>Escucha y elige</span>
+      <h1 class="exercise-prompt">¿Qué le pide Kenji a Laura?</h1>
+      <div class="audio-player"><button class="audio-play" data-audio aria-label="Reproducir audio (Espacio)"><svg class="i"><use href="#i-play"/></svg></button><div class="audio-track"><div class="audio-wave" data-played="0"></div><div class="row-between"><span class="plays-left"><svg class="i i-sm"><use href="#i-refresh"/></svg>Te quedan <b>2</b> reproducciones</span><span class="micro muted mono">0:18</span></div></div></div>
+      <div class="option-list en" data-options>
+        <button class="option"><span class="option-key">1</span>To merge the pull request today.</button>
+        <button class="option"><span class="option-key">2</span>To add a test for the empty state.</button>
+        <button class="option"><span class="option-key">3</span>To rewrite the whole component.</button>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span class="small muted hide-mobile">Espacio: audio · 1–3: elegir · Enter: enviar</span><button class="btn btn-primary btn-lg" disabled>Enviar</button></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="LISTEN_CHOICE · últimos 10 s">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:20%"></span></div><span class="timer is-warning" role="timer" aria-live="polite"><svg class="i i-sm"><use href="#i-clock"/></svg>0:08</span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-headphones"/></svg>Escucha y elige</span>
+      <h1 class="exercise-prompt">¿Qué le pide Kenji a Laura?</h1>
+      <div class="audio-player"><button class="audio-play" disabled aria-label="Sin reproducciones"><svg class="i"><use href="#i-play"/></svg></button><div class="audio-track"><div class="audio-wave" data-played="1"></div><span class="plays-left">Ya escuchaste el audio 2 veces</span></div></div>
+      <div class="option-list en">
+        <button class="option"><span class="option-key">1</span>To merge the pull request today.</button>
+        <button class="option is-selected"><span class="option-key">2</span>To add a test for the empty state.</button>
+        <button class="option"><span class="option-key">3</span>To rewrite the whole component.</button>
+      </div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span class="small text-danger"><b>Quedan 8 s.</b> Al terminar enviamos lo que tengas.</span><button class="btn btn-primary btn-lg">Enviar</button></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="LISTEN_CHOICE · correcto / incorrecto">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:20%"></span></div><span></span></div>
+    <div class="focus-body">
+      <h1 class="exercise-prompt">¿Qué le pide Kenji a Laura?</h1>
+      <div class="option-list en">
+        <div class="option is-dim"><span class="option-key">1</span>To merge the pull request today.</div>
+        <div class="option is-correct"><span class="option-key">2</span>To add a test for the empty state.<span class="option-mark text-success"><svg class="i"><use href="#i-check"/></svg>Correcta</span></div>
+        <div class="option is-dim"><span class="option-key">3</span>To rewrite the whole component.</div>
+      </div>
+      <p class="small muted">Debajo, la variante incorrecta del pie:</p>
+      <div class="option-list en">
+        <div class="option is-wrong"><span class="option-key">1</span>To merge the pull request today.<span class="option-mark text-danger"><svg class="i"><use href="#i-x"/></svg>Tu respuesta</span></div>
+      </div>
+    </div>
+    <div class="focus-foot is-correct"><div class="focus-foot-inner"><div class="row"><span class="icon-badge is-xp"><svg class="i"><use href="#i-check"/></svg></span><div><b class="text-success">¡Bien! +10 XP</b><div class="small">"Could you add a test…?" = pedir con cortesía.</div></div></div><div class="cluster"><button class="icon-btn" aria-label="Guardar"><svg class="i"><use href="#i-star"/></svg></button><a class="btn btn-success btn-lg" href="#v=3">Continuar</a></div></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="LISTEN_EXPLAIN · escribir lo que entendiste">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:40%"></span></div><span class="timer"><svg class="i i-sm"><use href="#i-clock"/></svg>1:42</span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-headphones"/></svg>Escucha y explica</span>
+      <h1 class="exercise-prompt">Explica con tus palabras qué dice el mensaje de voz.</h1>
+      <div class="audio-player"><button class="audio-play" data-audio aria-label="Reproducir audio"><svg class="i"><use href="#i-play"/></svg></button><div class="audio-track"><div class="audio-wave" data-played="0.5"></div><div class="row-between"><span class="plays-left"><svg class="i i-sm"><use href="#i-refresh"/></svg>Te queda <b>1</b> reproducción</span><span class="micro muted mono">0:36</span></div></div></div>
+      <div class="field"><label class="label" for="le">Tu explicación <span class="muted">(en inglés)</span></label><textarea class="textarea en" id="le" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" data-words="15-80" data-output="le-count">Kenji says the PR is good but he wants a test for the empty state and maybe move the date logic to</textarea><div class="row-between"><span class="hint"><svg class="i i-sm"><use href="#i-lock"/></svg>Pegar texto está desactivado</span><span class="counter" id="le-count"></span></div></div>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span></span><a class="btn btn-primary btn-lg" href="20-player-feedback.html">Enviar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="DICTATION · escribir la frase">
+  <div class="focus">
+    <div class="focus-bar"><a class="icon-btn" href="20-player-feedback.html#v=6" aria-label="Salir"><svg class="i"><use href="#i-x"/></svg></a><div class="progress is-brand"><span style="--value:60%"></span></div><span class="timer"><svg class="i i-sm"><use href="#i-clock"/></svg>1:05</span></div>
+    <div class="focus-body">
+      <span class="exercise-type"><svg class="i i-sm"><use href="#i-keyboard"/></svg>Dictado</span>
+      <h1 class="exercise-prompt">Escribe exactamente lo que escuchas.</h1>
+      <div class="row" style="justify-content:center"><button class="audio-play" data-audio aria-label="Reproducir la frase"><svg class="i"><use href="#i-play"/></svg></button></div>
+      <p class="plays-left" style="justify-content:center"><svg class="i i-sm"><use href="#i-refresh"/></svg>Te quedan <b>2</b> de 3 reproducciones</p>
+      <input class="input en" style="min-height:64px;font-size:1.25rem" spellcheck="false" autocomplete="off" autocorrect="off" aria-label="Tu dictado" value="It might be worth moving the date logic">
+      <p class="hint text-center">Mayúsculas y puntuación pesan poco.</p>
+    </div>
+    <div class="focus-foot"><div class="focus-foot-inner"><span></span><a class="btn btn-primary btn-lg" href="20-player-feedback.html#v=1">Enviar</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Tiempo agotado · enviado">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:60%"></span></div><span class="timer is-warning"><svg class="i i-sm"><use href="#i-clock"/></svg>0:00</span></div>
+    <div class="focus-body" style="justify-content:center"><div class="card stack" style="text-align:center;align-items:center"><span class="icon-badge is-lg is-warning"><svg class="i i-xl"><use href="#i-clock"/></svg></span><h1 class="h2">Se acabó el tiempo</h1><p class="muted">Enviamos lo que alcanzaste a escribir. ¡Sigue así!</p></div></div>
+    <div class="focus-foot is-neutral"><div class="focus-foot-inner"><span class="small"><b>Enviado automáticamente</b></span><a class="btn btn-primary btn-lg" href="20-player-feedback.html">Ver resultado</a></div></div>
+  </div>
+</section>
+
+<section class="wf-view" data-label="Cargando ejercicio">
+  <div class="focus">
+    <div class="focus-bar"><span class="icon-btn"><svg class="i"><use href="#i-x"/></svg></span><div class="progress is-brand"><span style="--value:40%"></span></div><span class="timer">––</span></div>
+    <div class="focus-body"><div class="sk-line w-40"></div><div class="sk-line is-lg w-80"></div><div class="sk-block" style="height:96px"></div><div class="sk-block" style="height:60px"></div><div class="sk-block" style="height:60px"></div><div class="sk-block" style="height:60px"></div></div>
+  </div>
+</section>
+
+<script src="viewer.js"></script>
+<script src="../system-design/js/ui.js"></script>
+</body>
+</html>
