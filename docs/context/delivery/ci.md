@@ -10,7 +10,7 @@ Runs on every pull request into `dev` or `main` and on push to them. Concurrency
 
 | Job | Steps | Blocks merge |
 | --- | --- | --- |
-| `quality` | checkout → Node from `.nvmrc` → pnpm (Corepack, store cached) → `pnpm install --frozen-lockfile` → `pnpm lint` → `pnpm typecheck` → `pnpm test` → `pnpm build` (Turborepo runs only what changed, with its cache) | yes |
+| `quality` | checkout → `pnpm/setup` (pnpm from `packageManager`, Node from `.nvmrc`, store cached) → `pnpm install --frozen-lockfile` → `pnpm lint` → `pnpm typecheck` → `pnpm test` → `pnpm build` (Turborepo runs only what changed, with its cache) | yes |
 | `audit` | `pnpm audit --audit-level=high` | yes |
 | `e2e` (from S15) | Postgres service with pgvector → migrations and seeds → API (`AI_FAKE=true`, console email) and web (production build) → Playwright; HTML report and traces uploaded as artifacts | yes |
 
@@ -28,11 +28,11 @@ Runs on every pull request into `dev` or `main` and on push to them. Concurrency
 
 ## 3. Required checks
 
-Branch protection on `main` and `dev` requires `quality` and `audit` (and `e2e` once it exists) to pass, plus the user's approval. Merge method: merge commit.
+Branch protection on `main` and `dev` requires `quality` and `audit` (and `e2e` once it exists) to pass, for administrators too. GitHub requires 0 approvals because nobody can approve their own PR; the user's OK is given before merging (D-66). Merge method: merge commit.
 
 ## 4. Dependabot
 
-`.github/dependabot.yml`: weekly, grouped minor + patch updates for npm (the workspace) and GitHub Actions; security updates immediately. Each update is a normal PR into `dev`: CI must pass; majors are reviewed by hand ([`../engineering/dependencies.md`](../engineering/dependencies.md) §5).
+`.github/dependabot.yml`: weekly, grouped minor + patch updates for npm (the workspace) and GitHub Actions; security updates immediately. Dependabot reads its config from the default branch and opens security PRs there, which is why `dev` is the default branch (D-66). Each update is a normal PR into `dev`: CI must pass; majors are reviewed by hand ([`../engineering/dependencies.md`](../engineering/dependencies.md) §5).
 
 ## 5. Later (mapped, not built)
 

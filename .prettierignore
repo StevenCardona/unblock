@@ -1,0 +1,14 @@
+# Docs are formatted by hand; skills come from their sources
+*.md
+docs/
+.claude/
+skills-lock.json
+
+# Generated
+pnpm-lock.yaml
+dist/
+.next/
+.turbo/
+coverage/
+playwright-report/
+test-results/

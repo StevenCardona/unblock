@@ -6,7 +6,7 @@ TypeScript is strict everywhere, from the first commit. Turning strictness on la
 
 ## 1. Compiler configuration
 
-One `tsconfig.base.json` at the root; every app and package extends it and adds only what its runtime needs (`jsx`, `lib: ["dom"]`, Next.js plugin, paths).
+TypeScript 6.x until `typescript-eslint` supports 7 in a stable release (D-64). One `tsconfig.base.json` at the root; every app and package extends it and adds only what its runtime needs (`jsx`, `lib: ["dom"]`, Next.js plugin, paths).
 
 | Flag | Value | Why |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ One `tsconfig.base.json` at the root; every app and package extends it and adds 
 | `verbatimModuleSyntax` · `isolatedModules` | `true` | `import type` is explicit; every file compiles alone (tsdown, Next.js, Vitest) |
 | `module` / `moduleResolution` | `NodeNext` (api, packages) · `Bundler` (Next.js apps) | Correct ESM resolution for each runtime |
 | `target` | `ES2023` or newer supported by the Node LTS | Native async, `Array.prototype.at`, `Object.hasOwn` |
+| `noEmit` · `allowImportingTsExtensions` | `true` | The bundlers build, `tsc` only checks; packages are consumed as TypeScript source |
 | `skipLibCheck` | `true` | Speed; library types are not our code |
 
 `pnpm typecheck` runs `tsc --noEmit` in every workspace (Turborepo). It is a CI gate.
@@ -42,7 +43,7 @@ One `tsconfig.base.json` at the root; every app and package extends it and adds 
 | --- | --- |
 | A workspace package | By name and subpath: `@unblock/contracts/exercises/attempt`, `@unblock/db/schema/exercises/attempts` |
 | Inside an app | `@/` alias from `src/`: `@/modules/map/components/WorldCard` |
-| The same folder | Relative: `./StageResultStars` |
+| The same folder | Relative: `./StageResultStars`; with the `.ts` extension in api and packages (`./problem.ts`, required by `NodeNext`) |
 
 Never `../../`. Packages declare their subpaths in `exports` of `package.json`; there is no root barrel.
 

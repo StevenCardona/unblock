@@ -4,6 +4,8 @@ node_modules/
 dist/
 .turbo/
 coverage/
+playwright-report/
+test-results/
 
 # Credentials (one env file per project: apps/api/.env, packages/db/.env, apps/*/.env.local)
 .env

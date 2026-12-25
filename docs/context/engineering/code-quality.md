@@ -26,11 +26,11 @@ Config files at the root: `eslint.config.mjs` (shared base + per-app blocks), `.
 | `@typescript-eslint/no-floating-promises`, `no-misused-promises`, `await-thenable` | error | Every promise handled (Express 5 handlers return promises) |
 | `@typescript-eslint/switch-exhaustiveness-check` | error | New union members handled |
 | `@typescript-eslint/consistent-type-imports` | error | `import type` (with `verbatimModuleSyntax`) |
-| `import/no-default-export` (except framework files) | error | Named exports |
+| `no-restricted-exports` with `restrictDefaultExports` (except framework and config files) | error | Named exports |
 | `no-restricted-imports` | error | No provider SDK outside `apps/api/src/ai/adapters/`; no `axios` outside `shared/api/`; no `@unblock/db` in frontends; no `../..` |
 | `react/no-danger` | error | Never `dangerouslySetInnerHTML` — the single allowed exception is `shared/seo/JsonLd.tsx` (disabled per line with a reason, [`../frontend/seo.md`](../frontend/seo.md) §6) |
 | `no-console` | error (api: use the logger) | No stray logs; no personal data leaks through `console` |
-| `boundaries/element-types` | error | §3 |
+| `boundaries/dependencies` | error | §3 |
 
 **Zero warnings:** `pnpm lint` runs with `--max-warnings 0`. A rule is either an error or off; warnings that nobody fixes are noise.
 

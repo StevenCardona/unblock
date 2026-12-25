@@ -9,7 +9,7 @@ Decisions D-37 and D-62: public GitHub repository (GitHub Free) with branch prot
 ## 1. Repository
 
 - One **public** GitHub repository for the monorepo: `StevenCardona/unblock` (D-62). Public because GitHub Free protects branches only on public repositories. Anything committed is visible to everyone: credentials only in the ignored env files, never real user data.
-- Default branch `main`. Lockfile (`pnpm-lock.yaml`) always committed.
+- Default branch `dev` (D-66); `main` is the stable branch. Lockfile (`pnpm-lock.yaml`) always committed.
 - Never committed: `.env*` (except `.env.example`), `node_modules/`, `.next/`, `dist/`, `.turbo/`, `coverage/`, `playwright-report/`, `test-results/`. Before committing, `git status` must show every new source file (a file hidden by `.gitignore` breaks a clean clone).
 
 ## 2. Branches
@@ -65,6 +65,6 @@ Commits made with an AI agent end with the agent's attribution line. Never rewri
 
 ## 6. Branch protection (set up in S01)
 
-`main` and `dev`: pull request required, CI checks required ([`ci.md`](ci.md)), no force-push, no deletion.
+`main` and `dev`: pull request required (0 approvals), CI checks required ([`ci.md`](ci.md)), administrators included, no force-push, no deletion.
 
 CI, Dependabot and the checks a PR must pass: [`ci.md`](ci.md). Release notes: [`release-notes.md`](release-notes.md).

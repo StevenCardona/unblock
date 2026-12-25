@@ -6,7 +6,7 @@ How packages enter, stay current and leave. Few, well-known dependencies are a f
 
 ## 1. Package manager and workspace
 
-- **pnpm** (version pinned in the root `package.json` `packageManager` field; enabled with Corepack). Strict `node_modules`: a package can import only what it declares, so hidden dependencies fail early.
+- **pnpm** (version pinned in the root `package.json` `packageManager` field; installed on its own, without Corepack, D-65). Strict `node_modules`: a package can import only what it declares, so hidden dependencies fail early.
 - **Workspaces:** `apps/*`, `packages/*` in `pnpm-workspace.yaml`. Internal packages are referenced as `"@unblock/contracts": "workspace:*"`.
 - **Turborepo** runs tasks (`dev`, `build`, `lint`, `typecheck`, `test`) with caching and the dependency graph.
 - **Node.js** active LTS, pinned in `.nvmrc` and `engines` (S01 writes the exact version and the date checked).
