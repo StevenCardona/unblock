@@ -3,6 +3,30 @@ import boundaries from 'eslint-plugin-boundaries';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
+const contractsElement = { type: 'contracts', pattern: 'packages/contracts' };
+
+// Layers of the API and what each one may import (backend/architecture.md §1)
+const apiLayers = [
+  { category: 'routes', pattern: 'apps/api/src/**/*.{routes,admin-routes,job}.ts' },
+  { category: 'use-case', pattern: 'apps/api/src/modules/**/*.use-case.ts' },
+  { category: 'repository', pattern: 'apps/api/src/modules/**/repositories/*.ts' },
+  { category: 'rule', pattern: 'apps/api/src/modules/**/rules/*.ts' },
+  { category: 'mapper', pattern: 'apps/api/src/modules/**/mappers/*.ts' },
+  { category: 'infrastructure', pattern: 'apps/api/src/{ai,infrastructure}/**/*.ts' },
+  { category: 'shared', pattern: 'apps/api/src/shared/**/*.ts' },
+  { category: 'app', pattern: 'apps/api/src/{main,worker,app,dependencies,env,jobs,openapi}.ts' },
+];
+
+function allowLayer(category, importedLayers, externalModules) {
+  const from = { file: { categories: category } };
+
+  return [
+    { from, allow: { to: { file: { categories: importedLayers } } } },
+    { from, allow: { to: { element: { type: 'contracts' } } } },
+    { from, allow: { to: { module: { origin: ['external', 'core'], source: externalModules } } } },
+  ];
+}
+
 export default defineConfig(
   { ignores: ['**/dist/**', '**/.next/**', '**/coverage/**', '**/.claude/**'] },
   {
@@ -44,7 +68,7 @@ export default defineConfig(
     plugins: { boundaries },
     settings: {
       'boundaries/root-path': import.meta.dirname,
-      'boundaries/elements': [{ type: 'contracts', pattern: 'packages/contracts' }],
+      'boundaries/elements': [contractsElement],
     },
     rules: {
       'boundaries/dependencies': [
@@ -61,6 +85,37 @@ export default defineConfig(
               from: { element: { type: 'contracts' } },
               allow: { to: { module: { origin: 'external', source: 'zod' } } },
             },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['apps/api/src/**/*.ts'],
+    ignores: ['**/*.test.ts', 'apps/api/src/testing/**'],
+    plugins: { boundaries },
+    settings: {
+      'boundaries/root-path': import.meta.dirname,
+      'boundaries/elements': [contractsElement],
+      'boundaries/files': apiLayers,
+      'import/resolver': { typescript: { project: 'apps/api/tsconfig.json' } },
+    },
+    rules: {
+      'boundaries/no-unknown-files': 'error',
+      'boundaries/dependencies': [
+        'error',
+        {
+          default: 'disallow',
+          checkAllOrigins: true,
+          policies: [
+            ...allowLayer('routes', ['use-case', 'shared', 'app'], ['express']),
+            ...allowLayer('use-case', ['use-case', 'repository', 'rule', 'mapper', 'shared', 'app'], ['!express']),
+            ...allowLayer('repository', [], ['drizzle-orm']),
+            ...allowLayer('rule', ['rule'], []),
+            ...allowLayer('mapper', [], []),
+            ...allowLayer('infrastructure', ['infrastructure', 'shared', 'app'], ['**']),
+            ...allowLayer('shared', ['shared', 'app'], ['**']),
+            ...allowLayer('app', ['app', 'routes', 'infrastructure', 'shared'], ['**']),
           ],
         },
       ],
