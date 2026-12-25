@@ -7,12 +7,15 @@
     "node": ">=26.15.1 <27"
   },
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "turbo run dev dev:worker",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @unblock/db generate",
+    "db:migrate": "pnpm --filter @unblock/db migrate",
+    "db:seed": "pnpm --filter @unblock/db seed"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -23,5 +26,9 @@
     "turbo": "^2.11.17",
     "typescript": "catalog:",
     "typescript-eslint": "^8.77.0"
+  },
+  "dependencies": {
+    "@neon/config": "^1.19.0",
+    "@neon/env": "^2.1.32"
   }
 }

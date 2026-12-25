@@ -24,7 +24,7 @@ Security is a priority from day one: the app stores personal data and voice reco
 | LLM10 Unbounded consumption | Per-user technical AI limits, max output tokens, timeouts, max 2 retries, entitlements |
 | Cheating | Integrity measures ([`knowledge-base/05-ejercicios.md`](knowledge-base/05-ejercicios.md) §4); scores and unlocks only computed server-side; timers enforced server-side with a tolerance |
 
-## 2. Rate limits (`express-rate-limit`, values in `app_settings`)
+## 2. Rate limits (`express-rate-limit`, maximums in `app_settings`)
 
 | Policy | Key | Default |
 | --- | --- | --- |

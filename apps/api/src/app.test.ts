@@ -1,15 +1,33 @@
 import { healthSchema } from '@unblock/contracts/common/health';
 import supertest from 'supertest';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { createTestDependencies } from '@/testing/create-test-dependencies';
 
 import { buildApp } from './app.ts';
+import type { AppDependencies } from './dependencies.ts';
 import type { Env } from './env.ts';
 
+let dependencies: AppDependencies;
+
+beforeAll(async () => {
+  dependencies = await createTestDependencies();
+});
+
+afterAll(async () => {
+  await dependencies.closeDatabase();
+});
+
 function createClient(nodeEnv: Env['NODE_ENV'] = 'test') {
-  const env: Env = { NODE_ENV: nodeEnv, API_PORT: 5446, TRUST_PROXY_HOPS: 0 };
-  const app = buildApp(createTestDependencies(), env);
+  const databaseUrl = 'postgresql://unused.invalid/unused';
+  const env: Env = {
+    NODE_ENV: nodeEnv,
+    API_PORT: 5446,
+    TRUST_PROXY_HOPS: 0,
+    DATABASE_URL: databaseUrl,
+    DATABASE_DIRECT_URL: databaseUrl,
+  };
+  const app = buildApp(dependencies, env);
 
   return supertest(app);
 }

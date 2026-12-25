@@ -12,6 +12,8 @@ Heavy or scheduled work runs as pg-boss jobs in the worker process, never inline
 
 ## 2. Job definition
 
+`defineJob` is in `shared/define-job.ts`; `JobQueue` (`infrastructure/queue/job-queue.ts`) runs the definitions.
+
 ```ts
 // modules/exercises/jobs/exercise-grade.job.ts
 export const exerciseGradeJob = defineJob({

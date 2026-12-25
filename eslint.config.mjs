@@ -4,6 +4,7 @@ import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 const contractsElement = { type: 'contracts', pattern: 'packages/contracts' };
+const dbElement = { type: 'db', pattern: 'packages/db' };
 
 // Layers of the API and what each one may import (backend/architecture.md §1)
 const apiLayers = [
@@ -17,12 +18,16 @@ const apiLayers = [
   { category: 'app', pattern: 'apps/api/src/{main,worker,app,dependencies,env,jobs,openapi}.ts' },
 ];
 
+// Only these layers know the database package
+const layersWithDatabase = ['repository', 'infrastructure', 'shared', 'app'];
+
 function allowLayer(category, importedLayers, externalModules) {
   const from = { file: { categories: category } };
+  const packages = layersWithDatabase.includes(category) ? ['contracts', 'db'] : ['contracts'];
 
   return [
     { from, allow: { to: { file: { categories: importedLayers } } } },
-    { from, allow: { to: { element: { type: 'contracts' } } } },
+    { from, allow: { to: { element: { type: packages } } } },
     { from, allow: { to: { module: { origin: ['external', 'core'], source: externalModules } } } },
   ];
 }
@@ -91,12 +96,42 @@ export default defineConfig(
     },
   },
   {
+    // code-quality.md §3: db imports only Drizzle, the driver and its own files
+    files: ['packages/db/src/**/*.ts'],
+    ignores: ['**/*.test.ts'],
+    plugins: { boundaries },
+    settings: {
+      'boundaries/root-path': import.meta.dirname,
+      'boundaries/elements': [dbElement],
+      'import/resolver': { typescript: { project: 'packages/db/tsconfig.json' } },
+    },
+    rules: {
+      'boundaries/dependencies': [
+        'error',
+        {
+          default: 'disallow',
+          checkAllOrigins: true,
+          policies: [
+            {
+              from: { element: { type: 'db' } },
+              allow: { to: { element: { type: 'db' } } },
+            },
+            {
+              from: { element: { type: 'db' } },
+              allow: { to: { module: { origin: ['external', 'core'], source: ['drizzle-orm', 'pg', 'node:*'] } } },
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['apps/api/src/**/*.ts'],
     ignores: ['**/*.test.ts', 'apps/api/src/testing/**'],
     plugins: { boundaries },
     settings: {
       'boundaries/root-path': import.meta.dirname,
-      'boundaries/elements': [contractsElement],
+      'boundaries/elements': [contractsElement, dbElement],
       'boundaries/files': apiLayers,
       'import/resolver': { typescript: { project: 'apps/api/tsconfig.json' } },
     },

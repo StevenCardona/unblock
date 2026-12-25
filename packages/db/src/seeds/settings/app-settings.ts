@@ -1,0 +1,40 @@
+import { sql } from 'drizzle-orm';
+
+import type { DatabaseExecutor } from '@unblock/db/client';
+import { appSettings, type NewAppSetting } from '@unblock/db/schema/settings/app-settings';
+
+type AppSettingSeed = Pick<NewAppSetting, 'key' | 'value' | 'group' | 'description'>;
+
+export const appSettingSeeds: readonly AppSettingSeed[] = [
+  // security.md §2: maximum of requests per window; the windows live in rate-limit-policies.ts (D-71)
+  rateLimitSeed('auth', 10, 'Sign-in, sign-up, codes and password reset, per 15 minutes'),
+  rateLimitSeed('ai', 10, 'AI generation and grading, per minute'),
+  rateLimitSeed('uploads', 30, 'Upload URLs, per minute'),
+  rateLimitSeed('writes', 120, 'Requests that change data, per minute'),
+  rateLimitSeed('reads', 600, 'Requests that read data, per minute'),
+  rateLimitSeed('admin', 300, 'Requests of an admin user, per minute'),
+  rateLimitSeed('default', 1200, 'Every API request of one IP address, per minute'),
+];
+
+/** Inserts or refreshes every setting. A row that an admin edited, or that is already equal, is not touched. */
+export async function seedAppSettings(database: DatabaseExecutor): Promise<void> {
+  await database
+    .insert(appSettings)
+    .values([...appSettingSeeds])
+    .onConflictDoUpdate({
+      target: appSettings.key,
+      set: {
+        value: sql`excluded.value`,
+        group: sql`excluded."group"`,
+        description: sql`excluded.description`,
+        updatedAt: sql`now()`,
+      },
+      setWhere: sql`${appSettings.updatedBy} is null
+        and (${appSettings.value}, ${appSettings.group}, ${appSettings.description})
+          is distinct from (excluded.value, excluded."group", excluded.description)`,
+    });
+}
+
+function rateLimitSeed(policy: string, max: number, description: string): AppSettingSeed {
+  return { key: `rate_limit.${policy}.max`, value: max, group: 'rate_limit', description };
+}

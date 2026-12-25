@@ -47,8 +47,8 @@ No product changes. Files: deploy workflow in `.github/workflows/`, host config 
 
 ## Tasks
 
-1. [ ] Host comparison (dated) → user decision → `decisions.md`.
-2. [ ] Production resources created with the user's OK; secrets stored.
+1. [ ] Host comparison (dated) → user decision → `decisions.md`. Include the Neon plan: the worker polls the database all the time, so Neon cannot suspend while it runs; check whether the free plan is enough.
+2. [ ] Production resources created with the user's OK; secrets stored; `production` password different from `dev`; the migration guard accepts the production host only from the deploy workflow (D-70).
 3. [ ] Domains, HTTPS, rewrites, email DNS.
 4. [ ] Deploy workflow + rollback rehearsal.
 5. [ ] Sentry in api and worker; monitoring and alerts.

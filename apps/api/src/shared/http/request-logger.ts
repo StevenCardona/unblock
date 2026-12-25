@@ -2,6 +2,7 @@ import type { Request, RequestHandler, Response } from 'express';
 import { pinoHttp } from 'pino-http';
 
 import type { Logger } from '@/shared/logger';
+import { serializeError } from '@/shared/serialize-error';
 
 import { assignRequestId } from './request-id.ts';
 
@@ -11,8 +12,9 @@ export function createRequestLogger(logger: Logger): RequestHandler {
     logger,
     genReqId: assignRequestId,
     quietReqLogger: true,
-    // pino-http adds the whole request (URL and headers) and response to the line
-    serializers: { req: () => undefined, res: () => undefined },
+    // pino-http adds the whole request (URL and headers) and response to the line, and replaces the logger's serializers
+    serializers: { req: () => undefined, res: () => undefined, err: serializeError },
+    wrapSerializers: false,
     customAttributeKeys: { reqId: 'requestId' },
     customLogLevel: (_request, response) => (response.statusCode >= 500 ? 'error' : 'info'),
     customSuccessMessage: () => 'request completed',

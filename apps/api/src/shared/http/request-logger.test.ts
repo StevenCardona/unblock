@@ -1,3 +1,5 @@
+import { DrizzleQueryError } from 'drizzle-orm';
+import { DatabaseError } from 'pg';
 import supertest from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -55,6 +57,34 @@ describe('createRequestLogger', () => {
 
     expect(logLines).toHaveLength(1);
     expect(logLines[0]).not.toContain('private-');
+  });
+
+  it('logs a failed query without the values it carried', async () => {
+    const logLines: string[] = [];
+    const logger = createLogger('info', { write: (line) => logLines.push(line) });
+    const databaseError = new DatabaseError('invalid value "private-email"', 100, 'error');
+    Object.assign(databaseError, {
+      code: '23505',
+      constraint: 'user_email_unique',
+      detail: 'Key (email)=(private-email)',
+    });
+    const app = createRouteTestApp((router) => {
+      router.get('/api/users', () => {
+        throw new DrizzleQueryError('insert into "user" values ($1)', ['private-email'], databaseError);
+      });
+    }, logger);
+
+    await supertest(app).get('/api/users');
+
+    expect(logLines.join('')).not.toContain('private-');
+    expect(JSON.parse(logLines[0] ?? '')).toMatchObject({
+      err: {
+        type: 'DatabaseError',
+        code: '23505',
+        constraint: 'user_email_unique',
+        query: 'insert into "user" values ($1)',
+      },
+    });
   });
 
   it('keeps a request id that is a UUID and replaces any other', async () => {
