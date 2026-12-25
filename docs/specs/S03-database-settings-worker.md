@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Done |
 | Milestone | M0 — Foundation ([roadmap](../context/project/roadmap.md)) |
 | Areas | db · api |
 | Branch | `spec/s03-database-settings-worker` |
@@ -94,6 +94,8 @@ None. The Neon project exists; the user writes the `dev` URLs in the env files (
 
 ## Close-out
 
+Closed on 2026-12-25. PR: [#3](https://github.com/StevenCardona/unblock/pull/3).
+
 **Versions (npm, checked 2026-12-25):** drizzle-orm 0.45.4 (1.0 is still beta) · drizzle-kit 0.31.11 · pg 8.23.1 · pg-boss 12.43.0 · @electric-sql/pglite 0.6.4 · @electric-sql/pglite-pgvector 0.2.0.
 
 | AC | Evidence |
@@ -107,7 +109,7 @@ None. The Neon project exists; the user writes the `dev` URLs in the env files (
 | AC7 | curl: 200 with Neon `dev`, 503 `server.unavailable` with an unreachable database; `health.routes.test.ts` |
 | AC8 | `rate_limit.default.max` changed to 777 in `dev`: the `RateLimit-Policy` header went from 1200 to 777 after 59 s; value restored |
 
-Lint, typecheck, 56 tests and build pass locally; `pnpm audit` reports one moderate advisory (an old esbuild inside `drizzle-kit`, development only) and nothing high or critical. CI and the PR are pending.
+Lint, typecheck, 56 tests and build pass locally; `pnpm audit` reports one moderate advisory (an old esbuild inside `drizzle-kit`, development only) and nothing high or critical. [CI](https://github.com/StevenCardona/unblock/actions/runs/51862104178) green.
 
 **Deviations:**
 
