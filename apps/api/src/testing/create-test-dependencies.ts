@@ -1,8 +1,28 @@
-import type { AppDependencies } from '@/dependencies';
-import { createLogger } from '@/shared/logger';
+import { seedAppSettings } from '@unblock/db/seeds/settings/app-settings';
 
-export function createTestDependencies(): AppDependencies {
+import type { AppDependencies } from '@/dependencies';
+import { createRateLimitPolicies } from '@/shared/http/rate-limit-policies';
+import { createLogger } from '@/shared/logger';
+import { SettingsService } from '@/shared/settings/settings.service';
+import type { Clock } from '@/shared/time/clock';
+
+import { createTestDatabase, type TestDatabase } from './create-test-database.ts';
+
+const fixedClock: Clock = { now: () => new Date('2026-01-15T12:00:00Z') };
+
+/** A test database with the seeded settings, a fixed clock and a silent logger. */
+export async function createTestDependencies(testDatabase?: TestDatabase): Promise<AppDependencies> {
+  const { database, pglite } = testDatabase ?? (await createTestDatabase());
+  const settings = new SettingsService({ database, clock: fixedClock });
+
+  await seedAppSettings(database);
+
   return {
+    database,
+    closeDatabase: () => pglite.close(),
+    clock: fixedClock,
+    settings,
+    rateLimitPolicies: createRateLimitPolicies(settings),
     logger: createLogger('silent'),
     serverState: { isDraining: false },
   };

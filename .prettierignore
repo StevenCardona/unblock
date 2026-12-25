@@ -6,6 +6,7 @@ skills-lock.json
 
 # Generated
 pnpm-lock.yaml
+packages/db/migrations/
 dist/
 .next/
 .turbo/

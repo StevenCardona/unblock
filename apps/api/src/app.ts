@@ -9,7 +9,6 @@ import { generateOpenApiDocument } from '@/openapi';
 import { errorHandler } from '@/shared/http/error-handler';
 import { rejectWhileDraining } from '@/shared/http/graceful-shutdown';
 import { notFoundHandler } from '@/shared/http/not-found-handler';
-import { rateLimitPolicies } from '@/shared/http/rate-limit-policies';
 import { createRequestLogger } from '@/shared/http/request-logger';
 
 import packageJson from '../package.json' with { type: 'json' };
@@ -29,10 +28,10 @@ export function buildApp(dependencies: AppDependencies, env: Env): Express {
   app.use(createRequestLogger(dependencies.logger));
   app.use(helmet(helmetOptions));
   app.use(rejectWhileDraining(dependencies.serverState));
-  app.use(createHealthRouter(packageJson.version));
+  app.use(createHealthRouter(dependencies, packageJson.version));
   // S10 mounts Better Auth here, before express.json(): it reads the raw body itself
   app.use(express.json({ limit: '256kb' }));
-  app.use('/api', rateLimitPolicies.default);
+  app.use('/api', dependencies.rateLimitPolicies.default);
 
   if (env.NODE_ENV === 'development') {
     mountApiReference(app);

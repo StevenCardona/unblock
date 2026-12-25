@@ -4,7 +4,12 @@ packages:
 
 # Versions shared by two or more workspaces (D-50)
 catalog:
+  '@types/node': ^26.6.12
+  '@types/pg': ^8.23.1
+  drizzle-orm: ^0.45.4
   eslint: ^10.17.0
+  pg: ^8.23.1
+  tsx: ^4.23.16
   typescript: ^6.0.3 # 6.x until typescript-eslint supports 7 (D-64)
   vitest: ^5.1.2
   zod: ^4.6.7

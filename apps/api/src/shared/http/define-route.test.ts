@@ -151,7 +151,7 @@ describe('defineRoute', () => {
         summary: 'Test route',
         tags: ['test'],
         access: access.public(),
-        rateLimit: createRateLimiter({ limit: 1, windowSeconds: 60 }),
+        rateLimit: createRateLimiter({ limit: () => Promise.resolve(1), windowSeconds: 60 }),
         responses: { 204: null },
         handler: () => ({ status: 204 }),
       });
