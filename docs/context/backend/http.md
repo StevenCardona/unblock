@@ -18,14 +18,14 @@ The order is part of the security model; `app.ts` follows it exactly.
 | # | Middleware | Why here |
 | --- | --- | --- |
 | 1 | `app.disable('x-powered-by')`, `app.set('trust proxy', env.TRUST_PROXY_HOPS)` | No framework fingerprint; real client IP for rate limits behind the host's proxy |
-| 2 | `requestId` (header `x-request-id` or `randomUUID()`) + `pino-http` | Every log line of a request carries its id |
+| 2 | `requestId` (header `x-request-id` when it is a UUID, else `randomUUID()`) + `pino-http` | Every log line of a request carries its id |
 | 3 | `helmet()` | Security headers on every response, errors included |
-| 4 | `GET /health` | Before auth and limits: the host's checks must always reach it |
+| 4 | `GET /health` (declared with `defineRoute`, no rate limit) | Before auth and limits: the host's checks must always reach it |
 | 5 | `app.all('/api/auth/*splat', toNodeHandler(auth))` | **Before `express.json()`**: Better Auth reads the raw body itself ([`auth.md`](auth.md)) |
 | 6 | `express.json({ limit: '256kb' })` | JSON body for everything else; audio never goes through the API |
-| 7 | Rate limit `default` policy on `/api` | Floor for every route; stricter policies per route (§8) |
-| 8 | Module routers under `/api` and `/api/admin` | The business |
-| 9 | `/docs` + `/openapi.json` (development only) | Scalar UI from the generated document (§7) |
+| 7 | Rate limit `default` policy on `/api`, per IP | Floor for every route, before the session is known; stricter policies per route (§8) |
+| 8 | Module routers (`/api/…` and `/api/admin/…`) | The business |
+| 9 | `/docs` + `/openapi.json` (development only) | Scalar UI from the generated document (§7); `/docs` alone gets a relaxed CSP because Scalar loads its script from a CDN |
 | 10 | `notFoundHandler` → `404 route.not_found` | Unknown paths answer with the problem shape |
 | 11 | `errorHandler` (4 arguments, last) | One place turns every error into a problem response (§6) |
 
@@ -43,7 +43,7 @@ export function createExercisesRouter(dependencies: AppDependencies): Router {
 
   defineRoute(router, {
     method: 'post',
-    path: '/attempts/:attemptId/submit',
+    path: '/api/attempts/:attemptId/submit',
     summary: 'Submit the answer of an attempt and queue its grading',
     tags: ['exercises'],
     access: access.session(),
@@ -64,9 +64,9 @@ export function createExercisesRouter(dependencies: AppDependencies): Router {
 
 What `defineRoute` does, in order:
 
-1. Registers the path, method, schemas, summary and tags in the OpenAPI registry.
-2. Applies the route's rate-limit policy.
-3. Resolves the **access** level ([`api-access.md`](api-access.md) §2): `public` → no actor; `session()` → `actor = { userId, role }` or `401`; `admin(roles)` → role + TOTP-verified session or `403`. `access` is required: a route without it does not compile.
+1. Registers the full path (`:attemptId` becomes `{attemptId}`), method, schemas, summary and tags in the OpenAPI registry.
+2. Resolves the **access** level ([`api-access.md`](api-access.md) §2): `public` → no actor; `session()` → `actor = { userId, role }` or `401`; `admin(roles)` → role + TOTP-verified session or `403`. `access` is required: a route without it does not compile.
+3. Applies the route's rate-limit policy, counted per user when there is one (D-69).
 4. Parses `params`, `query` and `body` with their schemas → `400 request.invalid` with field paths.
 5. Calls `handler` with typed `{ actor, params, query, body, requestId }`. The handler never touches `req`/`res`.
 6. Parses the returned body with the response schema of that status (unknown fields stripped, so internal columns never leak) and sends it. `204` sends no body.
@@ -76,7 +76,7 @@ Not in `defineRoute`: business rules, prerequisites, entitlements (use cases), a
 ## 4. Routers and mounting
 
 - Each module exports `create<Module>Router(dependencies)` and, if it has admin endpoints, `create<Module>AdminRouter(dependencies)`.
-- `app.ts` mounts them: `app.use('/api', createExercisesRouter(dependencies))`, `app.use('/api/admin', createExercisesAdminRouter(dependencies))`.
+- `app.ts` mounts them without a prefix: `app.use(createExercisesRouter(dependencies))`. Every route declares its full path (`/api/…`, `/api/admin/…`), so OpenAPI shows the real one and a path is found with one search (D-69).
 - Use cases are created once per router (they hold no request state).
 
 ## 5. Validation rules
@@ -109,7 +109,7 @@ Not in `defineRoute`: business rules, prerequisites, entitlements (use cases), a
 
 ## 8. Rate limits
 
-Policies in `shared/http/rate-limit-policies.ts`, values from `app_settings` ([`../security.md`](../security.md) §2): `auth`, `ai`, `uploads`, `writes`, `reads`, `admin`, `default`. Key: user id when there is a session, else IP (+ email for auth). Memory store while there is one API instance; a shared store (Postgres or Redis) if the host runs several — decided in S47 (D-59).
+Policies in `shared/http/rate-limit-policies.ts`, values from `app_settings` ([`../security.md`](../security.md) §2): `auth`, `ai`, `uploads`, `writes`, `reads`, `admin`, `default`. Key: IP for `default`; for the rest, user id when there is a session, else IP (+ email for auth). Memory store while there is one API instance; a shared store (Postgres or Redis) if the host runs several — decided in S47 (D-59).
 
 ## 9. API conventions
 
@@ -123,5 +123,5 @@ Policies in `shared/http/rate-limit-policies.ts`, values from `app_settings` ([`
 
 ## 10. Startup and graceful shutdown
 
-- `main.ts`: init Sentry → parse env (exit naming the invalid key) → create dependencies → `buildApp()` → `listen`.
-- On `SIGTERM`/`SIGINT`: stop accepting connections, answer new requests `503 server.unavailable`, let in-flight requests finish (timeout ~10 s), close the database pool, flush Sentry, exit. The worker stops pg-boss gracefully (`stop({ graceful: true })`) the same way.
+- `main.ts`: parse env (exit naming the invalid key) → init Sentry (from S47) → create dependencies → `buildApp()` → `listen`.
+- On `SIGTERM`/`SIGINT`: stop accepting connections, answer new requests on connections already open with `503 server.unavailable`, let in-flight requests finish (timeout ~10 s), close the database pool, flush Sentry, exit. The worker stops pg-boss gracefully (`stop({ graceful: true })`) the same way.

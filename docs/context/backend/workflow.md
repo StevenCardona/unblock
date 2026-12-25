@@ -23,7 +23,7 @@ Needs `apps/api/.env` (copy `.env.example`; values from the user, never printed)
 5. **Use case** — `use-cases/<verb-noun>/<verb-noun>.use-case.ts` + test (PGlite). Reads settings, checks prerequisites and entitlements, opens the transaction if it writes, returns the contract type.
 6. **Route** — `defineRoute` in `<module>.routes.ts` (or `.admin-routes.ts`): `access`, `rateLimit`, `request`, `responses`, the handler in steps.
 7. **Route test** — one test per gate the route uses (401, 400, 404 foreign id, 409 prerequisite, 403 entitlement/role) + happy path.
-8. **Check** — run the API, try it in Scalar (`/docs`) or with a script; `pnpm lint typecheck test` green.
+8. **Check** — run the API, try it in Scalar (`/docs`) or with a script; `pnpm lint`, `pnpm typecheck` and `pnpm test` green.
 
 ## Adding a module
 

@@ -39,8 +39,8 @@ Why layers and not "fat routes" or full Clean Architecture: routes with logic be
 apps/api/
   package.json  tsconfig.json  tsdown.config.ts  vitest.config.ts  .env.example
   src/
-    main.ts                     HTTP process: Sentry → env → dependencies → buildApp() → listen(:5446) → graceful shutdown
-    worker.ts                   Worker process: Sentry → env → dependencies → pg-boss → register jobs and crons
+    main.ts                     HTTP process: env → Sentry (from S47) → dependencies → buildApp() → listen(:5446) → graceful shutdown
+    worker.ts                   Worker process: env → Sentry (from S47) → dependencies → pg-boss → register jobs and crons
     app.ts                      buildApp(dependencies): middleware in order (http.md §2), module routers, error handler
     dependencies.ts             AppDependencies type + createAppDependencies(env)
     env.ts                      process.env validated with Zod → typed `env` (invalid → exit naming the key, never its value)

@@ -40,7 +40,7 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 | ID | Title | Areas | Outcome (what works when done) | Status |
 | --- | --- | --- | --- | --- |
 | [S01](S01-repository-tooling-ci.md) | Repository, tooling and CI | repo · contracts · docs | Public GitHub repo with protected `main`/`dev`, pnpm + Turborepo + catalogs, strict TS, ESLint + Prettier, `packages/contracts` base, CI, PR template, Dependabot, CHANGELOG | Done |
-| [S02](S02-api-foundation.md) | API foundation | api · contracts | Express 5 app with env validation, logs, error format, `defineRoute`, OpenAPI + Scalar, helmet, rate limits, `/health`, graceful shutdown, Sentry, tests | Draft |
+| [S02](S02-api-foundation.md) | API foundation | api · contracts | Express 5 app with env validation, logs, error format, `defineRoute`, OpenAPI + Scalar, helmet, rate limits, `/health`, graceful shutdown, tests | Ready |
 | [S03](S03-database-settings-worker.md) | Database, settings and worker | db · api | `packages/db` on Neon `dev` with pgvector, migrations, seeds runner, PGlite tests, `app_settings` + settings service, pg-boss worker | Draft |
 | [S04](S04-ai-gateway-text-spike.md) | AI gateway and text spike | ai · db · api | Gateway pipeline, routes/prompts/calls tables, fake + Gemini + Groq adapters, golden-set runner; text capabilities measured | Draft |
 | [S05](S05-speech-spike.md) | Speech spike | ai · db · api | STT, pronunciation and TTS adapters with TTS cache; measured with real recordings; P-4 closed | Draft |

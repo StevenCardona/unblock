@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft |
+| Status | Ready |
 | Milestone | M0 — Foundation ([roadmap](../context/project/roadmap.md)) |
 | Areas | api · contracts |
 | Branch | `spec/s02-api-foundation` |
@@ -12,7 +12,7 @@
 
 ## Goal
 
-`apps/api` runs on port 5446 as an Express 5 app with every cross-cutting piece in place: validated env, structured logs with redaction, one error shape, `defineRoute` with access levels and OpenAPI registration, Scalar docs, helmet, rate limits, `/health`, graceful shutdown and Sentry. No business module yet: the next specs only add modules.
+`apps/api` runs on port 5446 as an Express 5 app with every cross-cutting piece in place: validated env, structured logs with redaction, one error shape, `defineRoute` with access levels and OpenAPI registration, Scalar docs, helmet, rate limits, `/health` and graceful shutdown. No business module yet: the next specs only add modules.
 
 ## Scope
 
@@ -21,8 +21,8 @@
 - `apps/api` package: `main.ts`, `app.ts`, `env.ts`, `dependencies.ts` (logger + clock for now), `openapi.ts`.
 - `shared/http/`: `define-route.ts`, `access.ts` (`public`, `session`, `admin` — `session`/`admin` resolve to "not available yet → 401/403" until S10 wires Better Auth), `error-handler.ts`, `not-found-handler.ts`, `rate-limit-policies.ts`, `request-id.ts`.
 - `shared/errors/app-error.ts` with helpers; `shared/time/clock.ts`; `shared/assert-never.ts`.
-- `/health` (process up + build version; database check added in S03), `/openapi.json` and `/docs` in development.
-- Sentry init (disabled when `SENTRY_DSN` is empty), graceful shutdown.
+- `/health` declared with `defineRoute` (process up + version of `package.json`; database check added in S03), its response in `packages/contracts`; `/openapi.json` and `/docs` in development.
+- Graceful shutdown.
 - `testing/` helpers for route tests (supertest over `buildApp`).
 - ESLint boundaries for `apps/api` layers.
 - `apps/api/.env.example`.
@@ -30,7 +30,8 @@
 **Out (and where it goes):**
 
 - Database, settings service, worker → S03 (rate-limit values are code defaults until settings exist, then move to `app_settings` in S03).
-- Better Auth and real sessions → S10.
+- Better Auth, real sessions, `WEB_ORIGIN` and `ADMIN_ORIGIN` → S10.
+- Sentry → S47 (D-68).
 
 ## Product rules
 
@@ -55,19 +56,21 @@ None.
 
 ## Decisions
 
-- `defineRoute` signature and behaviour exactly as [`backend/http.md`](../context/backend/http.md) §3 (D-45). Response parsing always on (also in production) so internal fields never leak.
+- `default` policy: 1,200 requests / 60 s per IP (the user's OK, 2026-12-25).
+- `/docs` alone relaxes the helmet CSP, because Scalar loads its script from a CDN; the route does not exist in production.
+- `defineRoute` signature and behaviour exactly as [`backend/http.md`](../context/backend/http.md) §3 (D-45, D-69). Response parsing always on (also in production) so internal fields never leak.
 - Build with `tsdown`, dev with `tsx watch`; verify both handle the workspace `@unblock/contracts` TypeScript source.
 
 ## Tasks
 
-1. [ ] Check versions (Express 5, helmet, express-rate-limit, pino, pino-http, zod-to-openapi with Zod 4, Scalar Express, Sentry Node, tsdown, tsx, supertest); note with date.
+1. [ ] Check versions (Express 5, helmet, express-rate-limit, pino, pino-http, zod-to-openapi with Zod 4, Scalar Express, tsdown, tsx, supertest); note with date.
 2. [ ] Package setup: `package.json` scripts (`dev`, `build`, `start`, `test`, `lint`, `typecheck`), tsconfig, vitest config, tsdown config.
-3. [ ] `env.ts` with Zod: `NODE_ENV`, `API_PORT`, `TRUST_PROXY_HOPS`, `WEB_ORIGIN`, `ADMIN_ORIGIN`, `SENTRY_DSN` (optional); exit naming the invalid key.
+3. [ ] `env.ts` with Zod: `NODE_ENV`, `API_PORT`, `TRUST_PROXY_HOPS`; exit naming the invalid key.
 4. [ ] Logger (pino with redaction) + `request-id` + `pino-http`.
 5. [ ] `AppError` + helpers; error codes union from contracts; `error-handler` and `not-found-handler`.
 6. [ ] `define-route.ts` + `access.ts` + `rate-limit-policies.ts` + `openapi.ts` (registry, document generation).
 7. [ ] `app.ts` middleware order of http.md §2 (auth mount placeholder documented for S10); `/health`; `/docs` + `/openapi.json` in development.
-8. [ ] `main.ts`: Sentry → env → dependencies → app → listen → graceful shutdown (SIGTERM/SIGINT, 503 while draining).
+8. [ ] `main.ts`: env → dependencies → app → listen → graceful shutdown (SIGTERM/SIGINT, 503 on open connections while draining).
 9. [ ] Tests: `define-route` (400 with field paths, 401 on `session` access, response stripping, 429), error handler (500 hides details), `/health`.
 10. [ ] ESLint boundaries for api layers; `no-console`; restricted imports.
 11. [ ] Run it, open `/docs`, send a few requests; write the close-out.
@@ -76,20 +79,22 @@ None.
 
 - [ ] AC1 — `pnpm --filter @unblock/api dev` serves `GET /health` → 200 · *verify:* curl.
 - [ ] AC2 — Missing or invalid env key stops the process with the key name and without its value · *verify:* run with a bad `API_PORT`.
-- [ ] AC3 — Invalid input → 400 `request.invalid` with field paths; unknown route → 404 `route.not_found`; thrown unknown error → 500 `server.unexpected` with no stack · *verify:* route tests.
+- [ ] AC3 — Invalid input → 400 `request.invalid` with field paths; malformed JSON → 400 `request.invalid`; body over 256 KB → 413 `request.too_large`; unknown route → 404 `route.not_found`; thrown unknown error → 500 `server.unexpected` with no stack · *verify:* route tests.
 - [ ] AC4 — Response fields not in the schema are stripped · *verify:* test.
 - [ ] AC5 — Security headers present (helmet) and `x-powered-by` absent · *verify:* `curl -I`.
 - [ ] AC6 — A policy limit returns 429 `request.rate_limited` with `Retry-After` · *verify:* test.
 - [ ] AC7 — `/docs` shows the registered routes in development and is absent with `NODE_ENV=production` · *verify:* browser + run in production mode.
-- [ ] AC8 — SIGTERM during a slow request lets it finish and new requests get 503 · *verify:* test or manual check.
+- [ ] AC8 — Shutdown during a slow request lets it finish; new requests on connections already open get 503 and new connections are refused · *verify:* automated test with a real server (Windows does not deliver SIGTERM).
 - [ ] AC9 — Logs are JSON with request id and contain no cookie or body · *verify:* log sample in close-out.
 - [ ] AC10 — Lint (boundaries included), typecheck, tests and build green in CI.
 
 ## Docs to update
 
-- [ ] `backend/http.md` if any detail changed · `security.md` §2 `default` policy value · CHANGELOG.
+- [ ] `backend/http.md` if any detail changed · AGENTS.md §9 and README (`pnpm dev`) · `security.md` §2 `default` policy value · CHANGELOG.
 
 ## Open questions
+
+Resolved 2026-12-25 with the user: value of the `default` policy, full paths and access before rate limit (D-69), Sentry in S47 (D-68), relaxed CSP only on `/docs`, `/health` through `defineRoute`.
 
 ## Follow-ups
 

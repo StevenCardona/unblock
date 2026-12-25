@@ -31,7 +31,7 @@ The code that talks to the outside world lives in `src/infrastructure/` (and `sr
 
 ## 5. Errors and monitoring
 
-- `@sentry/node` initialised first in `main.ts` and `worker.ts`; events carry only the user id; `beforeSend` scrubs personal data.
+- `@sentry/node` (from S47, D-68) initialised right after the env in `main.ts` and `worker.ts`; events carry only the user id; `beforeSend` scrubs personal data.
 - `GET /health` checks the database (and returns build version); used locally and by the host.
 - AI cost, latency and errors are measured in `ai_calls` ([`../ai/gateway.md`](../ai/gateway.md) §7).
 
@@ -48,7 +48,7 @@ Each project owns its credentials; nothing is shared through a root `.env` (D-47
 
 - `env.ts` validates every key with Zod at startup; an invalid or missing key stops the process naming the **key**, never printing its value.
 - Production refuses `AI_FAKE=true` and `EMAIL_TRANSPORT=console`.
-- Every app has a `.env.example` with every key and no values. Real values come from the user, are never printed, logged or committed.
+- Every app has a `.env.example` with every key; only non-secret local values (ports, `NODE_ENV`) are filled in. Real values come from the user, are never printed, logged or committed.
 
 ## 7. Time
 
