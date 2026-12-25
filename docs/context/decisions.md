@@ -4,6 +4,8 @@ One line per architecture or product decision, newest first, with its reason and
 
 | # | Date | Decision | Why | Detail |
 | --- | --- | --- | --- | --- |
+| D-71 | 2026-12-25 | `app_settings` stores only the maximum of each rate-limit policy; the time window stays in code | `express-rate-limit` accepts a function for the limit but fixes the window when the limiter is created, so an edited window would silently do nothing until a restart | backend/http §8, security §2 |
+| D-70 | 2026-12-25 | Migrations and seeds accept a single host, the Neon `dev` server, written in code; S47 opens the way for production | A wrong URL in an env file must fail before it connects; a host name is not a secret without its password | backend/data §5, §7 |
 | D-69 | 2026-12-25 | `defineRoute` takes the full path (`/api/attempts/:attemptId/submit`) and routers are mounted without a prefix; it resolves access before the route's rate limit, after the per-IP `default` floor. Refines D-45 | A prefix added at mount time is invisible to the OpenAPI registry; limits counted per user need the user resolved first | backend/http §2–4 |
 | D-68 | 2026-12-25 | Sentry in the API and the worker is added in S47, with the production project, not in S02 | Without a DSN it would stay off and nothing would verify it; S47 tests it with a real error | specs S02, S47 |
 | D-67 | 2026-12-25 | Merged branches are kept, locally and on GitHub | The user wants to be able to review how each spec was built, step by step | delivery/version-control §4 |

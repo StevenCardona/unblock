@@ -110,7 +110,7 @@ Not in `defineRoute`: business rules, prerequisites, entitlements (use cases), a
 
 ## 8. Rate limits
 
-Policies in `shared/http/rate-limit-policies.ts`, values from `app_settings` ([`../security.md`](../security.md) §2): `auth`, `ai`, `uploads`, `writes`, `reads`, `admin`, `default`. Key: IP for `default`; for the rest, user id when there is a session, else IP (+ email for auth). Memory store while there is one API instance; a shared store (Postgres or Redis) if the host runs several — decided in S47 (D-59).
+Policies in `shared/http/rate-limit-policies.ts`; the maximum comes from `app_settings` and the window stays in code (D-71, [`../security.md`](../security.md) §2): `auth`, `ai`, `uploads`, `writes`, `reads`, `admin`, `default`. Key: IP for `default`; for the rest, user id when there is a session, else IP (+ email for auth). Memory store while there is one API instance; a shared store (Postgres or Redis) if the host runs several — decided in S47 (D-59).
 
 ## 9. API conventions
 

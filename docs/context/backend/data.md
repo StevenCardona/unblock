@@ -57,7 +57,7 @@ Neon: work only on the `dev` branch; never write to production without the user'
 
 1. Edit or add a table file in `packages/db/src/schema/<module>/<table>.ts`.
 2. `pnpm db:generate --name <spec-id>-<slug>` → **read the generated SQL** (renames, defaults, data loss).
-3. `pnpm db:migrate` applies to the Neon `dev` branch (direct URL).
+3. `pnpm db:migrate` applies to the Neon `dev` branch (direct URL) and refuses any other host, like the seeds (§7).
 4. Update [`../data-model.md`](../data-model.md) in the same PR.
 5. Never edit a migration already merged into `dev`; write a new one.
 6. **Backward compatible:** add first, remove later (expand → migrate data → contract), so the previous API version keeps working during a deploy and a rollback is safe.
@@ -74,5 +74,5 @@ Each spec creates **only the tables it needs** (no "all tables up front"): schem
 
 - Typed data in `packages/db/src/seeds/<area>/`, each value citing its KB section (`// KB 09 §2`).
 - Upserts by stable key (`world_key`, `question_key`, `template_code`): running them twice changes nothing.
-- `pnpm db:seed` refuses to run against anything but the dev branch (checks a `NEON_BRANCH`/host allow-list).
+- `pnpm db:seed` refuses to run against anything but the dev branch: the only accepted host is the Neon `dev` server, written in code (D-70).
 - Content that editors will own later (worlds, concepts, templates) is seeded once and then edited in the admin; the seed never overwrites an edited row (`updated_by` set).
