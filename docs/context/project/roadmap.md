@@ -44,7 +44,7 @@ Accounts, keys and decisions only the user can give, by the spec that first need
 | Needed by | Item | Status |
 | --- | --- | --- |
 | **S01** | Repository visibility and branch protection: public on GitHub Free, protected, PRs and CI (D-62) | Done |
-| **S01** | Install the GitHub CLI (`winget install GitHub.cli`) and sign in (`gh auth login`) | Open |
+| **S01** | GitHub CLI installed and signed in (`gh` 2.108.0, scope `repo`, checked 2026-12-25) | Done |
 | **S01** | Accept the project plugins (`/plugin`) and sign in to the MCP servers (`/mcp`) once | Check |
 | **S01** | Review S01 together and move it to `Ready` | Open |
 | S03 | Neon project with a `dev` branch; the user writes the connection strings in the env files of `packages/db` and `apps/api` | Open |
