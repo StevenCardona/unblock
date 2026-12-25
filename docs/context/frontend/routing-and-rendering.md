@@ -23,11 +23,12 @@ src/app/
       sign-in/page.tsx  sign-in/verify/page.tsx  sign-up/page.tsx  verify/page.tsx  forgot-password/page.tsx
     onboarding/layout.tsx                  session + onboarding pending
       page.tsx                             /onboarding
-    (app)/layout.tsx                       session + onboarding done + AppShell (sidebar / bottom bar + top bar)
+    (app)/layout.tsx                       session + onboarding done + AppShell (top bar + mobile bottom bar, no sidebar — D-63)
       error.tsx  loading.tsx
       map/page.tsx                         /map
       map/worlds/[worldKey]/page.tsx       /map/worlds/[worldKey]
-      study/page.tsx  study/concepts/[slug]/page.tsx   (sub-section routes decided in S07)
+      study/page.tsx  study/concepts/page.tsx  study/concepts/[slug]/page.tsx
+      study/notes/page.tsx  study/glossary/page.tsx  study/saved/page.tsx  study/mistakes/page.tsx  study/review/page.tsx
       profile/page.tsx  profile/settings/page.tsx  profile/achievements/page.tsx
       store/page.tsx  avatar/page.tsx
     (focus)/layout.tsx                     session + FocusShell: no navigation (KB 16 §5)

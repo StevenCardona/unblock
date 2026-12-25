@@ -17,7 +17,7 @@ Visual system: [`../../design/DESIGN.md`](../../design/DESIGN.md) (produced in S
 - **Desktop first, perfect at every width** from 360 px (D-27, KB 16 §1).
 - Breakpoints from Tailwind defaults; layouts tested at 360, 768, 1024, 1440.
 - Mobile: bottom navigation, primary actions in thumb reach, no hover-only affordances, touch targets ≥ 44 px.
-- Desktop: sidebar navigation, keyboard shortcuts in the player.
+- Desktop: top bar navigation (no sidebar), keyboard shortcuts in the player.
 
 ## 3. Motion
 

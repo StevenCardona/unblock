@@ -2,7 +2,7 @@
 
 Fuente única de verdad del producto. Todo lo que la app hace, para quién, con qué reglas y con qué números está en esta carpeta. **No inventar reglas, pantallas, números ni integraciones fuera de estos documentos.** Si falta un dato: marcarlo `[por confirmar]` y preguntar.
 
-> **Unblock** es un nombre de trabajo (ver [`17-marca.md`](17-marca.md)). Cuando se elija el nombre definitivo se reemplaza en todos los documentos.
+> **Unblock** es el nombre del producto, decidido el 2026-12-25 (ver [`17-marca.md`](17-marca.md)). Falta verificar su disponibilidad antes del lanzamiento.
 
 Estado: definición de producto cerrada para el MVP (2026-12-21). Sin código todavía.
 
@@ -39,7 +39,7 @@ Una **app web instalable (PWA) con estética de videojuego** donde profesionales
 | 14 | [`14-ia.md`](14-ia.md) | Capacidades de IA, proveedores (gratis → pago), rúbricas, golden set, límites |
 | 15 | [`15-pedagogia.md`](15-pedagogia.md) | La base de cómo se enseña y por qué |
 | 16 | [`16-interfaz-y-copy.md`](16-interfaz-y-copy.md) | Pantallas, navegación, idiomas (es/en), responsive, tono de los textos |
-| 17 | [`17-marca.md`](17-marca.md) | Nombre de trabajo, candidatos, criterios y lo que falta definir |
+| 17 | [`17-marca.md`](17-marca.md) | Nombre, logo, criterios y lo que falta definir |
 | — | [`glosario.md`](glosario.md) | Un concepto, un nombre: términos del producto (español ↔ código) |
 
 Documentos técnicos (en inglés, fuera de esta carpeta):
@@ -58,7 +58,7 @@ Documentos técnicos (en inglés, fuera de esta carpeta):
 | [`../security.md`](../security.md) | Mapa OWASP Top 10 + OWASP LLM Top 10, límites, secretos |
 | [`../decisions.md`](../decisions.md) | Cada decisión con su porqué (D-xx) |
 | [`../../specs/README.md`](../../specs/README.md) | Qué se construye (S01–S47), en qué orden, y el backlog de fase 2 |
-| [`../../design/DESIGN.md`](../../design/DESIGN.md) | Sistema visual (pendiente de marca) |
+| [`../../design/DESIGN.md`](../../design/DESIGN.md) | Sistema visual y wireframes (aprobados el 2026-12-25) |
 
 ## 3. Decisiones de producto clave (resumen)
 
@@ -85,7 +85,7 @@ Documentos técnicos (en inglés, fuera de esta carpeta):
 
 | # | Tema | Dónde |
 | --- | --- | --- |
-| P-1 | Nombre y marca definitivos | [`17-marca.md`](17-marca.md) |
+| P-1 | ~~Nombre y logo~~ (Unblock, decidido 2026-12-25). Falta: verificar disponibilidad (dominio, redes, SIC) | [`17-marca.md`](17-marca.md) |
 | P-2 | Nombres, ilustración y personalidad de las 10 guías | [`06-curriculo-y-mundos.md`](06-curriculo-y-mundos.md) §3 |
 | P-3 | Flujo para menores con consentimiento de los padres (fuera del MVP) | [`02-cuenta-y-acceso.md`](02-cuenta-y-acceso.md) §7 |
 | P-4 | Proveedores de IA definitivos por capacidad, tras los spikes S04 y S05 | [`14-ia.md`](14-ia.md) |

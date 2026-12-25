@@ -2,11 +2,11 @@
 
 [← Directorio](README.md) · Visual: [`../../design/DESIGN.md`](../../design/DESIGN.md)
 
-Estado: **pendiente (P-1).** No hay nombre, logo ni identidad visual. Se define en S06, antes de cualquier pantalla.
+Estado: **nombre y logo decididos** por el usuario el 2026-12-25 (D-60): **Unblock**, con el logo de los wireframes. Falta verificar la disponibilidad (dominio, redes, marca ante la SIC) antes del lanzamiento; se hace en S06.
 
-## 1. Nombre de trabajo: **Unblock**
+## 1. Nombre: **Unblock**
 
-Se usa solo para nombrar la carpeta, el repositorio y los documentos mientras se decide. Por qué funciona como candidato:
+Por qué funciona:
 
 1. **"Me bloqueo"** es justo el dolor de quien estudia inglés ("hablar sin bloquearme" es una opción del onboarding).
 2. **"Blocked"** es palabra diaria de un desarrollador ("I'm blocked by…" en cada daily).
@@ -23,7 +23,7 @@ Lema posible: *"Desbloquea tu inglés."* / *"Unblock your English."*
 - **Disponible:** dominio (.com o .app / .io), usuario en redes, y **marca registrable** (en Colombia ante la SIC, clase 41 educación y 9/42 software). Se verifica antes de enamorarse.
 - No se parece a una marca existente del sector (evitar "-lingo" por Duolingo).
 
-## 3. Candidatos para explorar
+## 3. Candidatos que se exploraron
 
 | Dirección | Candidatos |
 | --- | --- |
@@ -32,13 +32,13 @@ Lema posible: *"Desbloquea tu inglés."* / *"Unblock your English."*
 | Juego y progreso | Level Up English, Questy, Fluency Quest |
 | Trabajo remoto | Remote Ready, Ready to Ship |
 
-Ninguno ha sido verificado legalmente ni en dominios.
+Ninguno ha sido verificado legalmente ni en dominios, tampoco Unblock (ver §4).
 
 ## 4. Lo que falta definir (en S06)
 
-1. Nombre definitivo + verificación de disponibilidad.
+1. ~~Nombre definitivo~~ (Unblock) + **verificación de disponibilidad** (pendiente).
 2. Personalidad de marca (3 adjetivos; propuesta: cercana, retadora, optimista).
-3. Logo (símbolo + wordmark) y favicon / íconos de la PWA (192, 512, maskable).
+3. ~~Logo (símbolo + wordmark) y favicon~~ (hechos: [`../../design/assets/logo/`](../../design/assets/logo/)) · íconos de la PWA (192, 512, maskable) pendientes.
 4. Paleta, tipografía, radios, sombras y tokens de diseño.
 5. **Estilo de ilustración** del mundo, el avatar y las guías: flat, pixel art, chibi o isométrico 2D.
 6. Diseño de las 10 guías (nombre, rol, apariencia, personalidad).

@@ -1,6 +1,6 @@
 # Design system
 
-Status: **proposal under review** (2026-12-23) — design system and wireframes drafted ahead of S06/S07 for the user to review. Nothing here is final until the user approves it; then S06/S07 record the decisions and every UI spec uses these files as its reference. Brand name and logo stay provisional (P-1, [KB 17](../context/knowledge-base/17-marca.md)).
+Status: **approved by the user** (2026-12-25) — the design system and the wireframes are the reference for every UI spec. Final: name **Unblock** and logo (`assets/logo/`). Still open: the 10 guides (P-2, [`guides.md`](guides.md)) and the dark theme (S06).
 
 ## Where things are
 
@@ -13,8 +13,9 @@ Status: **proposal under review** (2026-12-23) — design system and wireframes 
 | [`wireframes/index.html`](wireframes/index.html) | Directory of every screen in flow order: learner app `01`–`39`, admin `a01`–`a08` |
 | `wireframes/viewer.*` | Review bar on each wireframe: previous/next, state selector, width 1440/768/360, sheet (route, endpoint, access, SEO, spec) |
 | [`guides.md`](guides.md) | The 10 world guides — provisional names and looks (P-2) |
-| [`prompts.md`](prompts.md) | Prompts for Stitch / ChatGPT / other tools to make the final logo, icons and illustrations |
-| `assets/` | Placeholder flat SVGs: logo, guides, worlds, avatar parts, store items, state illustrations |
+| [`prompts.md`](prompts.md) | Prompts for Stitch / ChatGPT / other tools to make the final icons and illustrations (the logo is done) |
+| `assets/logo/` | Final logo: `mark.svg` (symbol only), `wordmark.svg` / `wordmark-light.svg` (symbol + name, text as paths; light version for dark backgrounds), `favicon.ico` (16, 32, 48) |
+| `assets/` (other folders) | Placeholder flat SVGs: guides, worlds, avatar parts, store items, state illustrations |
 
 Open the HTML files straight from disk (file://); no server needed.
 
@@ -52,10 +53,9 @@ All 28 text/background pairs of the tokens pass. Text needs 4.5:1; large text an
 - Motion ≤ 2 s and skippable; `prefers-reduced-motion` and the in-app setting show a static version.
 - Icons: line icons, `currentColor`, 24 px grid, always with a text label or `aria-label`.
 
-## Decisions to confirm in the review
+## Review outcome (2026-12-25)
 
-1. Visual direction, tokens and components as drawn.
-2. Study with sub-routes (`/study/concepts`, `/notes`, `/glossary`, `/saved`, `/mistakes`, `/review`) — proposal of S07.
-3. Placement test in fullscreen — drawn as a proposal (`15-placement`, view "Pantalla completa").
-4. Guide names and looks ([`guides.md`](guides.md), P-2).
-5. Items marked `[por confirmar]` inside the wireframes (open the sheet of each screen).
+1. Visual direction, tokens and components: approved as drawn.
+2. Study with sub-routes and placement full screen: approved as drawn (D-63).
+3. Guide names and looks ([`guides.md`](guides.md), P-2): open, closed in S06.
+4. Items marked `[por confirmar]` inside the wireframes belong to the spec named in each one and are settled there.

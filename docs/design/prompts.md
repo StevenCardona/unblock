@@ -7,7 +7,7 @@ How to use:
 1. Paste **§0 Style block** first, then the prompt of the asset.
 2. Ask for **SVG** when the tool supports it (Recraft, Figma); otherwise PNG at 2× and vectorise later.
 3. Save with the exact path and name given, so wireframes and code pick it up.
-4. "Unblock" is the **working name** (P-1, [KB 17](../context/knowledge-base/17-marca.md)). If the name changes, change it in the prompts before generating the logo.
+4. "Unblock" is the product name and the logo is final (D-60, `assets/logo/`); use these prompts only for icons and illustrations.
 
 ## 0. Style block (paste before every prompt)
 

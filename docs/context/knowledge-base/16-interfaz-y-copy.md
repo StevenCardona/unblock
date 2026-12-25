@@ -20,7 +20,7 @@
 
 | Escritorio | Móvil |
 | --- | --- |
-| Barra lateral izquierda: Mapa · Estudio · Perfil; arriba a la derecha: racha 🔥, gemas 💎, XP de hoy / meta | Barra inferior: Mapa · Estudio · Perfil; barra superior: racha, gemas, meta |
+| Barra superior, sin barra lateral. Izquierda: logo + Mapa · Estudio. Derecha: racha 🔥, gemas 💎, meta del día y menú de usuario (Perfil, Logros, Tu personaje, Tienda, Ajustes, Cerrar sesión) | Barra superior: logo, racha, gemas y menú de usuario; barra inferior: Mapa · Estudio |
 
 Rutas en inglés (`/map`, `/study`, `/profile`…); etiquetas en el idioma de la interfaz.
 
@@ -42,7 +42,7 @@ Rutas en inglés (`/map`, `/study`, `/profile`…); etiquetas en el idioma de la
 | 12 | Prueba de nivel | `/placement` | Intro → preparación de audio y micrófono → secciones → resultados (radar) |
 | 13 | Examen de nivel (F2) | `/exam/[skill]` | Igual a la prueba, por habilidad |
 | 14 | Repaso | `/play/review` | Sesión de tarjetas |
-| 15 | Estudio | `/study` | Para ti · Conceptos · Mis apuntes · Glosario · Guardados · Mis errores · Repaso ([`08-estudio.md`](08-estudio.md)) |
+| 15 | Estudio | `/study` (Para ti) · `/study/concepts` · `/study/notes` · `/study/glossary` · `/study/saved` · `/study/mistakes` · `/study/review` | Una sub-ruta por sección ([`08-estudio.md`](08-estudio.md)) |
 | 16 | Ficha de concepto | `/study/concepts/[slug]` | Explicación, ejemplos, errores típicos, "Tu caso", quiz, practicar |
 | 17 | Perfil | `/profile` | Avatar, rango, radar de habilidades con subniveles, XP total, racha, logros, estadísticas |
 | 18 | Ajustes | `/profile/settings` | Datos, metas y minutos, hora del recordatorio, idioma, notificaciones, seguridad (contraseña, 2FA, sesiones), privacidad (memorias, consentimientos, exportar, borrar), modo vacaciones, animaciones reducidas |

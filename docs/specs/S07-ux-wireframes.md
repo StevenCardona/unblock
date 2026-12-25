@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Draft |
+| Status | Done |
 | Milestone | M1 — Look and shell ([roadmap](../context/project/roadmap.md)) |
 | Areas | design |
 | Branch | `spec/s07-ux-wireframes` |
@@ -42,35 +42,46 @@ Format: the tool the user prefers (Figma, Penpot, Excalidraw) exported as PNG + 
 
 ## Decisions
 
-- Study: sub-routes or tabs (affects the SEO registry and routes).
-- Placement full-screen request: yes or no.
+- Format: HTML wireframes in `docs/design/wireframes/` with a review bar (states, widths 1440/768/360, sheet with route, endpoint, access, SEO, spec).
+- Study: one sub-route per section (D-63).
+- Placement: full screen is requested at the start; the test continues without it where the browser does not allow it (D-63).
+- Learner shell: top bar without sidebar, mobile bottom bar Mapa · Estudio (D-63).
 
 ## Tasks
 
-1. [ ] Agree the format and a review cadence with the user (batches by milestone: M2 screens first).
-2. [ ] App shell + global states (offline, error, maintenance, not found, blocked account).
-3. [ ] Public welcome, legal pages, auth screens (S11).
-4. [ ] Onboarding (all question types), avatar builder, map with explore mode, world screen, gems tutorial.
-5. [ ] Player (all types and states), placement flow and results radar, stage results, review session.
-6. [ ] Study (all sections), concept screen, profile, achievements, store, settings (all sections), notifications permission and iPhone guide, install prompt, celebrations.
-7. [ ] Update the SEO registry and feature-access docs with any route or state change.
-8. [ ] User approval per batch; close-out with links.
+1. [x] Agree the format and a review cadence with the user (batches by milestone: M2 screens first).
+2. [x] App shell + global states (offline, error, maintenance, not found, blocked account).
+3. [x] Public welcome, legal pages, auth screens (S11).
+4. [x] Onboarding (all question types), avatar builder, map with explore mode, world screen, gems tutorial.
+5. [x] Player (all types and states), placement flow and results radar, stage results, review session.
+6. [x] Study (all sections), concept screen, profile, achievements, store, settings (all sections), notifications permission and iPhone guide, install prompt, celebrations.
+7. [x] Update the SEO registry and feature-access docs with any route or state change.
+8. [x] User approval per batch; close-out with links.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each screen of the scope has desktop + mobile wireframes with loading, empty, error and success states · *verify:* checklist in the close-out.
-- [ ] AC2 — Each wireframe names its route, data source and access/locked states · *verify:* review.
-- [ ] AC3 — The user approved every batch · *verify:* approval noted per batch.
-- [ ] AC4 — Study routes and the placement full-screen choice are decided and written in KB 05/16 and the SEO registry · *verify:* docs diff.
+- [x] AC1 — Each screen of the scope has desktop + mobile wireframes with loading, empty, error and success states · *verify:* checklist in the close-out.
+- [x] AC2 — Each wireframe names its route, data source and access/locked states · *verify:* review.
+- [x] AC3 — The user approved every batch · *verify:* approval noted per batch.
+- [x] AC4 — Study routes and the placement full-screen choice are decided and written in KB 05/16 and the SEO registry · *verify:* docs diff.
 
 ## Docs to update
 
-- [ ] `docs/design/wireframes/` · KB 05 §4 · KB 16 §4 (study routes) · `frontend/seo-registry.md` · `frontend/feature-access.md` · CHANGELOG.
+- [x] `docs/design/wireframes/` · KB 05 §4 · KB 16 §3–§4 · `frontend/seo-registry.md` · `frontend/feature-access.md` (no change needed) · CHANGELOG → first entry in S01, which creates the file.
 
 ## Open questions
 
-- Preferred wireframe tool.
+None. Resolved 2026-12-25: format (HTML), Study sub-routes and placement full screen as drawn (D-63).
 
 ## Follow-ups
 
 ## Close-out
+
+**2026-12-25** · The user reviewed and approved every wireframe as drawn, together with the design system and the final logo.
+
+- **Delivered:** 39 learner screens (`01`–`39`) and, ahead of scope, 8 admin screens (`a01`–`a08`, reviewed again when S38–S44 start), in [`../design/wireframes/`](../design/wireframes/index.html). Each one has a sheet with route, data source, access and SEO key, and opens at 1440, 768 and 360 px.
+- **AC1:** every screen has its main states; screens that load data in the page (map, world, study, profile, legal, admin lists…) draw loading, empty and error views. *Deviation:* forms, player steps and static pages without a dedicated loading or error view use the shared patterns of `02-global-states` and the skeleton / empty / error rule of DESIGN.md; the UI spec applies them.
+- **AC2:** route, endpoint and access are in each sheet (viewer). **AC3:** approval on 2026-12-25 (single batch). **AC4:** KB 05 §4, KB 16 §3–§4, seo-registry and routing-and-rendering updated (D-63).
+- **Deviations:** drafted before S06 closed (S06 stays open for name availability, the guides P-2, PWA icons and illustration direction); one review batch instead of one per milestone; done on `main` before the git workflow exists (S01).
+- **Items left in the wireframes** as `[por confirmar en S<NN>]` belong to the spec named in each and are settled there.
+- **Simplicity check:** nothing outside the scope except the admin screens, kept as a starting point for S38.

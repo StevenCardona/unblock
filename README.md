@@ -2,7 +2,7 @@
 
 *Desbloquea tu inglés.* A game-like PWA where Spanish-speaking tech professionals learn the English of their job — dailies, Slack, emails, tickets, client meetings, interviews. It measures each skill (listening, speaking, reading, writing) separately and builds a personal path of 2D worlds with AI-generated exercises, study notes, rewards and reminders.
 
-> **Unblock** is a working name ([`docs/context/knowledge-base/17-marca.md`](docs/context/knowledge-base/17-marca.md)).
+> **Unblock** is the product name, decided on 2026-12-25 ([`docs/context/knowledge-base/17-marca.md`](docs/context/knowledge-base/17-marca.md)).
 
 | | |
 | --- | --- |

@@ -22,7 +22,7 @@ apps/web/
       seo/                     buildMetadata.ts · JsonLd.tsx · publicRoutes.ts · siteConfig.ts
       audio/                   useRecorder.ts · useAudioPlayback.ts · checkMicrophone.ts · AudioPlayer.tsx · RecordButton/
       components/              EmptyState · ErrorState · LoadingState · PageHeader · ConfirmDialog · SkillBadge · SublevelLabel …
-      layout/                  AppShell/ (Sidebar, BottomNav, TopBar with slots) · FocusShell/ · AuthCard.tsx · PublicShell/
+      layout/                  AppShell/ (TopBar with nav and user menu, BottomNav) · FocusShell/ · AuthCard.tsx · PublicShell/
       hooks/                   useMediaQuery · usePageVisibility · useApiErrorMessage · usePrefersReducedMotion
       utils/                   formatSublevel · formatLocalDate · assertNever …  (one purpose per file)
       constants/               routes.ts (route builders) · queryDefaults.ts

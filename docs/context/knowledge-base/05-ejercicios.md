@@ -52,7 +52,7 @@ Los errores detectados se clasifican (ver [`07-personalizacion.md`](07-personali
 | Temporizador | Visible; al terminar se envía lo que haya | Igual |
 | Ritmo de escritura anómalo (bloques grandes de texto de golpe) | Se registra como alerta | Se registra; el ítem se marca para revisión |
 | Repetir el audio | Límite por tipo | Límite por tipo |
-| Pantalla completa | No | Se pide al iniciar `[por confirmar en S07]` |
+| Pantalla completa | No | Se pide al iniciar; si el navegador no la permite (iPhone), se sigue sin ella (D-63) |
 
 - Las alertas se guardan en `integrity_events`. Los intentos con alertas graves **no cuentan para el dominio** (ver [`04-evaluacion-y-niveles.md`](04-evaluacion-y-niveles.md) §4).
 - No se puede impedir que alguien use otro dispositivo. Por eso las respuestas habladas con tiempo y las recompensas por constancia pesan más que las notas.

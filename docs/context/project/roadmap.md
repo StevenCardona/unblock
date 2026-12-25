@@ -36,3 +36,23 @@ The MVP is done when, in production:
 ## 3. After the MVP
 
 Phase 2 items live in the backlog of [`../../specs/README.md`](../../specs/README.md#phase-2-backlog). The first candidates by value: level exam, practice on demand, billing (when P-5 is decided), public SEO pages (glossary/concepts), smart send time.
+
+## 4. What the user provides, and when
+
+Accounts, keys and decisions only the user can give, by the spec that first needs them. A spec does not start while its rows are open. Updated 2026-12-25.
+
+| Needed by | Item | Status |
+| --- | --- | --- |
+| **S01** | Repository visibility and branch protection: public on GitHub Free, protected, PRs and CI (D-62) | Done |
+| **S01** | Install the GitHub CLI (`winget install GitHub.cli`) and sign in (`gh auth login`) | Open |
+| **S01** | Accept the project plugins (`/plugin`) and sign in to the MCP servers (`/mcp`) once | Check |
+| **S01** | Review S01 together and move it to `Ready` | Open |
+| S03 | Neon project with a `dev` branch; the user writes the connection strings in the env files of `packages/db` and `apps/api` | Open |
+| S04 | Gemini and Groq API keys in the env file of `apps/api` | Open |
+| S05 | Azure Speech resource (region chosen with the user) and an R2 dev bucket | Open |
+| S06 close | Name availability (domain, handles, SIC classes 41 and 9/42); the 10 guides (P-2); who makes illustrations and Rive animations; budget for domain and trademark | Open |
+| S07 close | Placement full screen and Study sub-routes as drawn (D-63); S07 `Done` | Done |
+| S08 | S06 `Done` (S07 is done); first UI spec | Open |
+| S10 | Google OAuth client for localhost | Open |
+
+M0 (S01–S05) does not depend on S06, so it starts while S06 closes in parallel; S08 waits for S06.

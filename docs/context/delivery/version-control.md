@@ -2,13 +2,13 @@
 
 How code moves from a branch to `dev` and `main`. The spec workflow itself (Ready → In progress → Done) is in [`../../../AGENTS.md`](../../../AGENTS.md) §5; this file owns the git and pull request rules. CI: [`ci.md`](ci.md).
 
-Decision D-37: private GitHub repository from S01, one pull request per spec, CI on every pull request.
+Decisions D-37 and D-62: public GitHub repository (GitHub Free) with branch protection, one pull request per spec, CI on every pull request.
 
 ---
 
 ## 1. Repository
 
-- One private GitHub repository for the monorepo, created in S01 with the user's OK.
+- One **public** GitHub repository for the monorepo: `StevenCardona/unblock` (D-62). Public because GitHub Free protects branches only on public repositories. Anything committed is visible to everyone: credentials only in the ignored env files, never real user data.
 - Default branch `main`. Lockfile (`pnpm-lock.yaml`) always committed.
 - Never committed: `.env*` (except `.env.example`), `node_modules/`, `.next/`, `dist/`, `.turbo/`, `coverage/`, `playwright-report/`, `test-results/`. Before committing, `git status` must show every new source file (a file hidden by `.gitignore` breaks a clean clone).
 

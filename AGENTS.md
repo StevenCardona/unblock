@@ -18,7 +18,7 @@ Before opening a spec and before merging it, ask: *"Is there anything here nobod
 
 ## 2. What this repo is
 
-**Unblock** (working name): a game-like PWA where Spanish-speaking tech professionals learn work English. Per-skill levels (L, S, R, W) from an adaptive placement test, a personal path of 2D worlds with guides, AI-generated and AI-graded exercises, a Study section, XP, gems, streaks, quests and reminders. An internal admin panel manages users, content, AI and metrics.
+**Unblock**: a game-like PWA where Spanish-speaking tech professionals learn work English. Per-skill levels (L, S, R, W) from an adaptive placement test, a personal path of 2D worlds with guides, AI-generated and AI-graded exercises, a Study section, XP, gems, streaks, quests and reminders. An internal admin panel manages users, content, AI and metrics.
 
 TypeScript only: `apps/api` (**Express 5**) owns every rule, AI call and write; `apps/web` (Next.js PWA) and `apps/admin` (Next.js) only show what the API returns. Neon Postgres + Drizzle; Better Auth; AI through the AI Gateway (capabilities + adapters).
 

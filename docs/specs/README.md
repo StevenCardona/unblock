@@ -39,13 +39,13 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 
 | ID | Title | Areas | Outcome (what works when done) | Status |
 | --- | --- | --- | --- | --- |
-| [S01](S01-repository-tooling-ci.md) | Repository, tooling and CI | repo · contracts · docs | Private GitHub repo, `main`/`dev`, pnpm + Turborepo + catalogs, strict TS, ESLint + Prettier, `packages/contracts` base, CI, PR template, Dependabot, CHANGELOG | Draft |
+| [S01](S01-repository-tooling-ci.md) | Repository, tooling and CI | repo · contracts · docs | Public GitHub repo with protected `main`/`dev`, pnpm + Turborepo + catalogs, strict TS, ESLint + Prettier, `packages/contracts` base, CI, PR template, Dependabot, CHANGELOG | Draft |
 | [S02](S02-api-foundation.md) | API foundation | api · contracts | Express 5 app with env validation, logs, error format, `defineRoute`, OpenAPI + Scalar, helmet, rate limits, `/health`, graceful shutdown, Sentry, tests | Draft |
 | [S03](S03-database-settings-worker.md) | Database, settings and worker | db · api | `packages/db` on Neon `dev` with pgvector, migrations, seeds runner, PGlite tests, `app_settings` + settings service, pg-boss worker | Draft |
 | [S04](S04-ai-gateway-text-spike.md) | AI gateway and text spike | ai · db · api | Gateway pipeline, routes/prompts/calls tables, fake + Gemini + Groq adapters, golden-set runner; text capabilities measured | Draft |
 | [S05](S05-speech-spike.md) | Speech spike | ai · db · api | STT, pronunciation and TTS adapters with TTS cache; measured with real recordings; P-4 closed | Draft |
 | [S06](S06-brand-visual-system.md) | Brand and visual system | design · docs | Name (P-1), guides (P-2), DESIGN.md tokens, logo, PWA icons, illustration and motion direction | Draft |
-| [S07](S07-ux-wireframes.md) | UX wireframes | design | Wireframes of every MVP screen with states, desktop and mobile | Draft |
+| [S07](S07-ux-wireframes.md) | UX wireframes | design | Wireframes of every MVP screen with states, desktop and mobile | Done |
 | [S08](S08-web-foundation.md) | Web foundation | web | Next.js app: two root layouts, i18n (`/` es, `/en`), tokens + shadcn, data layer, SEO base, welcome page, global states | Draft |
 | [S09](S09-pwa-shell.md) | PWA shell | web | Manifest, Serwist service worker, offline page, install prompt | Draft |
 | [S10](S10-accounts-api.md) | Accounts API | api · db · contracts | Better Auth: Google, email + password with code, OTP at every login, reset, lockout, consents, `GET /api/me` | Draft |

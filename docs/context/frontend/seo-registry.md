@@ -34,7 +34,13 @@ Columns: **Index** = indexable · **Locales** = URL locales (public) or `profile
 | `/play/stage/[stageId]` | `player.stage.metaTitle` (with stage name) | S23 | planned |
 | `/play/review` | `player.review.metaTitle` | S25 | planned |
 | `/store` | `store.metaTitle` | S29 | planned |
-| `/study` (+ sub-routes from S07) | `study.metaTitle` | S30–S32 | planned |
+| `/study` | `study.metaTitle` | S30–S32 | planned |
+| `/study/concepts` | `study.concepts.metaTitle` | S30 | planned |
+| `/study/notes` | `study.notes.metaTitle` | S31 | planned |
+| `/study/glossary` | `study.glossary.metaTitle` | S31 | planned |
+| `/study/saved` | `study.saved.metaTitle` | S32 | planned |
+| `/study/mistakes` | `study.mistakes.metaTitle` | S32 | planned |
+| `/study/review` | `study.review.metaTitle` | S25, S32 | planned |
 | `/study/concepts/[slug]` | `study.concept.metaTitle` (with concept title) | S30 | planned |
 | `/profile` | `profile.metaTitle` | S35 | planned |
 | `/profile/settings` | `settings.metaTitle` | S34–S36 | planned |

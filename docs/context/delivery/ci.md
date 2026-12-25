@@ -41,4 +41,4 @@ Branch protection on `main` and `dev` requires `quality` and `audit` (and `e2e` 
 | Deploy workflow (build once, migrate, deploy api/worker/web/admin) | S47, with the chosen host |
 | Preview deployments per PR for web/admin | S47 if the host supports it |
 | Lighthouse CI on public pages | S45 if manual checks prove insufficient |
-| CodeQL / secret scanning | S46 (GitHub's free features for private repos are checked then) |
+| CodeQL / secret scanning | S46 (GitHub's free features for public repos are checked then) |
