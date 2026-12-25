@@ -18,9 +18,10 @@ export async function runOnDevDatabase(name: string, script: (database: Database
   }
 
   function reportError(error: unknown): void {
-    const reason = error instanceof Error ? error.message : 'unknown error';
-    const cause = error instanceof Error && error.cause instanceof Error ? ` (${error.cause.message})` : '';
+    // Drizzle wraps the driver error, which is the one that explains the failure
+    const failure = error instanceof Error ? (error.cause ?? error) : error;
+    const reason = failure instanceof Error ? failure.message : 'unknown error';
 
-    process.stderr.write(`${name}: ${reason}${cause}\n`);
+    process.stderr.write(`${name}: ${reason}\n`);
   }
 }
