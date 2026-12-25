@@ -54,11 +54,11 @@ Tables above (data-model §2). Settings: extraction batch size 10, weekly fallba
 
 ## Decisions
 
-- pgvector index type (HNSW) and embedding dimension follow the S04 provider choice; recorded in `data.md`.
+- pgvector index type (HNSW) and embedding dimension follow the provider chosen in task 1; recorded in `data.md`.
 
 ## Tasks
 
-1. [ ] Tables + migration (pgvector column + index).
+1. [ ] Capabilities `tone.chat`, `memory.extract` and `memory.embed` with schemas, v1 prompts and routes (moved from S04); choose the embedding model, record its dimension as a decision; tables + migration (pgvector column + index).
 2. [ ] Initial profile reaction (onboarding completed, placement confirmed).
 3. [ ] Extraction job + validation + embeddings; fake outputs; idempotency.
 4. [ ] Retrieval + gateway context wiring for the three capabilities.

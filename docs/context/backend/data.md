@@ -35,7 +35,7 @@ packages/db/
 - Enums as Postgres enums generated from the same Zod enum list in `packages/contracts` (one source of values).
 - Money (future) in integer minor units; scores, XP and gems as integers.
 - Soft delete only where the KB needs history (`archived_at`); otherwise rows are deleted.
-- pgvector `vector(n)` columns with an HNSW index for memories; `n` fixed by the embedding model chosen in S04 (changing it = re-embed).
+- pgvector `vector(n)` columns with an HNSW index for memories; `n` fixed by the embedding model chosen in S26 (changing it = re-embed).
 
 ## 3. Connections
 

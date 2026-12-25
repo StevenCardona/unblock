@@ -30,7 +30,7 @@ How Unblock uses AI. Product rules (capabilities, providers, rubrics, limits): [
 | --- | --- | --- | --- |
 | `exercise.generate` | text → JSON | structured | Gemini Flash |
 | `answer.evaluate` | text → JSON | structured | Gemini Flash |
-| `tone.chat` | text → short text | structured | Groq (Llama) |
+| `tone.chat` | text → short text | structured | Groq (GPT OSS 120B) |
 | `content.draft` | text → JSON | structured | Gemini |
 | `memory.extract` | text → JSON | structured | Gemini Flash |
 | `memory.embed` | text → vector | embed | Gemini embeddings |

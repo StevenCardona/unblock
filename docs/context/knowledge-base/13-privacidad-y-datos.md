@@ -61,7 +61,7 @@ Ejemplo: 5 minutos de voz al día por usuario son unos 27 MB al mes. Por eso se 
 
 - **Voz:** se guarda en un bucket privado y cifrado. Solo se accede con URLs firmadas de pocos minutos: el propio usuario, o soporte con un motivo registrado. Se envía al proveedor de IA de voz solo para transcribir y calificar.
 - **Foto (F2):** se envía al proveedor de imagen solo para generar el avatar y se borra. No se usa para reconocimiento facial ni para nada más.
-- **Proveedores de IA:** solo se usan proveedores cuyas condiciones de API **no entrenen con los datos enviados**, o con esa opción desactivada `[verificar por proveedor en S04 y S05]`. En los planes gratuitos algunos proveedores sí pueden usar los datos: se documenta en `14-ia.md` y se informa en la política de privacidad.
+- **Proveedores de IA:** solo se usan proveedores cuyas condiciones de API **no entrenen con los datos enviados**, o con esa opción desactivada `[verificar por proveedor en S04 y S05]`. El plan gratis de Gemini sí usa los datos, así que nunca recibe textos de usuarios reales (D-72; detalle en [`14-ia.md`](14-ia.md) §2.1).
 - Nunca se envía a la IA el correo, el nombre completo ni la fecha de nacimiento. Solo el nombre para mostrar, cuando hace falta para el tono.
 
 ## 5. Derechos del usuario (en el perfil)
