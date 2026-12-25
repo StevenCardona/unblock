@@ -59,14 +59,14 @@ The AI Gateway runs `ai.run(capability, input, context)` end to end with validat
 
 ## Tasks
 
-1. [ ] Free-tier limits, prices and data-use terms of Gemini and Groq, checked and dated in KB 14 (done in the review, except the Gemini limits, which only the user's account shows).
+1. [x] Free-tier limits, prices and data-use terms of Gemini and Groq, checked and dated in KB 14 §2.1.
 2. [ ] UUID v7 ids generated in the app (first tables with a generated id; moved from S03). Tables + migration + seeds (routes, v1 prompts as seed files under `packages/db/src/seeds/prompts/`).
 3. [ ] Gateway pipeline (validate → limits → route → prompt → adapter → validate output → retry/fallback → log) with unit tests on a scripted fake adapter.
 4. [ ] Fake adapter producing schema-valid outputs; `AI_FAKE` flag.
 5. [ ] Gemini and Groq adapters with recorded-response tests.
 6. [ ] Capability definitions (schemas) for `answer.evaluate` and `exercise.generate`.
 7. [ ] Golden-set runner + `WRITE_TASK` cases (team-made, no personal data) + generation sampling script.
-8. [ ] Run the spike: MAE, invalid rate, latency, cost estimate; human review of generations.
+8. [ ] Run the spike (`gemini-4-hydrogen` allows 20 requests per day: grading and generation on different days): MAE, invalid rate, latency, cost estimate; human review of generations.
 9. [ ] Close-out with results and a recommendation per capability; user decides initial routes for text (part of P-4).
 
 ## Acceptance criteria
