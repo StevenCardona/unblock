@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Done |
 | Milestone | M0 — Foundation ([roadmap](../context/project/roadmap.md)) |
 | Areas | api · contracts |
 | Branch | `spec/s02-api-foundation` |
@@ -86,7 +86,7 @@ None.
 - [x] AC7 — `/docs` shows the registered routes in development and is absent with `NODE_ENV=production` · *verify:* browser + run in production mode.
 - [x] AC8 — Shutdown during a slow request lets it finish; new requests on connections already open get 503 and new connections are refused · *verify:* automated test with a real server (Windows does not deliver SIGTERM).
 - [x] AC9 — Logs are JSON with request id and contain no cookie or body · *verify:* log sample in close-out.
-- [ ] AC10 — Lint (boundaries included), typecheck, tests and build green in CI.
+- [x] AC10 — Lint (boundaries included), typecheck, tests and build green in CI.
 
 ## Docs to update
 
@@ -100,7 +100,7 @@ Resolved 2026-12-25 with the user: value of the `default` policy, full paths and
 
 ## Close-out
 
-Local work finished on 2026-12-25; AC10 waits for CI on the PR.
+Closed on 2026-12-25. PR: [#2](https://github.com/StevenCardona/unblock/pull/2).
 
 **Versions (npm, checked 2026-12-25):** Express 5.3.0 · helmet 9.0.0 · express-rate-limit 8.7.6 · pino 10.4.0 · pino-http 11.0.0 · @asteasolutions/zod-to-openapi 9.3.0 · @scalar/express-api-reference 0.10.51 · tsdown 0.23.12 · tsx 4.23.16 · supertest 7.3.2 · eslint-import-resolver-typescript 4.4.6.
 
@@ -115,7 +115,7 @@ Local work finished on 2026-12-25; AC10 waits for CI on the PR.
 | AC7 | Browser: `/docs` lists `GET /health`. Production build: `/docs` and `/openapi.json` give 404 |
 | AC8 | `graceful-shutdown.test.ts` with a real server: the slow request finishes, 503 on its connection, ECONNREFUSED for a new one, forced close after the timeout |
 | AC9 | `{"level":30,"requestId":"73bb4d63-…","method":"GET","route":"/health","status":200,"durationMs":1,"msg":"request completed"}`; `request-logger.test.ts` checks that no URL, cookie, header or body is logged |
-| AC10 | Lint, typecheck, 40 tests, build and audit pass locally; 8 temporary violations of the layer rules were all reported; CI pending |
+| AC10 | Lint, typecheck, 40 tests, build and audit pass locally; 8 temporary violations of the layer rules were all reported; [CI](https://github.com/StevenCardona/unblock/actions/runs/51857640097) green |
 
 **Deviations:**
 
