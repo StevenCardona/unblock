@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Ready |
+| Status | In progress |
 | Milestone | M0 — Foundation ([roadmap](../context/project/roadmap.md)) |
 | Areas | ai · db · api |
 | Branch | `spec/s04-ai-gateway-text-spike` |
