@@ -6,7 +6,7 @@ TypeScript is strict everywhere, from the first commit. Turning strictness on la
 
 ## 1. Compiler configuration
 
-One `tsconfig.base.json` at the root; every app and package extends it and adds only what its runtime needs (`jsx`, `lib: ["dom"]`, Next.js plugin, paths).
+TypeScript 6.x until `typescript-eslint` supports 7 in a stable release (D-64). One `tsconfig.base.json` at the root; every app and package extends it and adds only what its runtime needs (`jsx`, `lib: ["dom"]`, Next.js plugin, paths).
 
 | Flag | Value | Why |
 | --- | --- | --- |
