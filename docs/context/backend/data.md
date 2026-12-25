@@ -11,7 +11,8 @@ packages/db/
   package.json  drizzle.config.ts  tsconfig.json  .env.example
   migrations/                       generated SQL + meta; never edited once merged into dev
   src/
-    client.ts                       createDatabase(url) · Database · DatabaseExecutor (database or transaction)
+    client.ts                       createDatabase(url, onIdleConnectionError) · Database · DatabaseExecutor (database or transaction)
+    migrations-folder.ts            path of migrations/, for the migrate script and the test database
     schema/
       <module>/<table>.ts           one table (+ its enums and inferred types) per file
                                     e.g. schema/exercises/attempts.ts → attempts, Attempt, NewAttempt
@@ -20,7 +21,7 @@ packages/db/
       run-seeds.ts                  pnpm db:seed — refuses to run unless the target is the dev branch
       <area>/<seed>.ts              typed seed data, each value citing its KB section
       prompts/<prompt-key>/v1.md    first version of every AI prompt (reviewable in PRs)
-    scripts/                        migrate.ts (uses the direct URL)
+    scripts/                        migrate.ts · run-on-dev-database.ts · read-dev-database-url.ts (the guard, D-70)
 ```
 
 - Exports by subpath, no barrels: `@unblock/db/client`, `@unblock/db/schema/exercises/attempts`.
@@ -56,7 +57,7 @@ Neon: work only on the `dev` branch; never write to production without the user'
 ## 5. Migrations
 
 1. Edit or add a table file in `packages/db/src/schema/<module>/<table>.ts`.
-2. `pnpm db:generate --name <spec-id>-<slug>` → **read the generated SQL** (renames, defaults, data loss).
+2. `pnpm db:generate --name <spec-id>-<slug>` → **read the generated SQL** (renames, defaults, data loss). Extensions are added to it by hand.
 3. `pnpm db:migrate` applies to the Neon `dev` branch (direct URL) and refuses any other host, like the seeds (§7).
 4. Update [`../data-model.md`](../data-model.md) in the same PR.
 5. Never edit a migration already merged into `dev`; write a new one.

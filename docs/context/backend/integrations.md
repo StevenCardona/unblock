@@ -25,7 +25,7 @@ The code that talks to the outside world lives in `src/infrastructure/` (and `sr
 ## 4. Logging
 
 - `pino` with `pino-http`: JSON logs, one line per request with request id, method, route pattern, status and duration.
-- **Redaction** removes cookies, authorization headers, request bodies and any field named like a secret. Never log emails, names, birth dates, free texts, transcripts or audio keys (AGENTS.md §7); log ids instead.
+- **Redaction** removes cookies, authorization headers, request bodies and any field named like a secret. Never log emails, names, birth dates, free texts, transcripts or audio keys (AGENTS.md §7); log ids instead. A failed query is logged with its text and Postgres codes, never its values (`shared/serialize-error.ts`).
 - Levels: `error` (needs action), `warn` (unexpected but handled), `info` (lifecycle: start, stop, job done), `debug` (local only).
 - `no-console` is an ESLint error in the API: everything goes through the logger.
 

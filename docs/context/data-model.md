@@ -133,7 +133,7 @@ In the MVP every user resolves to plan `free` (no `subscriptions` row needed).
 
 | Table | Key columns |
 | --- | --- |
-| `app_settings` | key (PK), value jsonb, group, description, updated_by |
+| `app_settings` | key (PK), value jsonb, group, description, updated_by (uuid, null until an admin edits it) |
 | `audit_log` | id, actor_id, action, entity, entity_id, before jsonb, after jsonb, reason, ip |
 | `consents` | id, user_id, type, version, granted bool, ip, user_agent, granted_at |
 | `legal_documents` | id, type (`terms`,`privacy`), version, body_es, body_en, published_at |

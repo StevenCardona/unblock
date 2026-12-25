@@ -47,7 +47,7 @@ Accounts, keys and decisions only the user can give, by the spec that first need
 | **S01** | GitHub CLI installed and signed in (`gh` 2.108.0, scope `repo`, checked 2026-12-25) | Done |
 | **S01** | Accept the project plugins (`/plugin`) and sign in to the MCP servers (`/mcp`) once | Check |
 | **S01** | Review S01 together and move it to `Ready` | Open |
-| S03 | Neon project with a `dev` branch (created 2026-12-25); the user writes the connection strings in the env files of `packages/db` and `apps/api` | Open |
+| S03 | Neon project with a `dev` branch (created 2026-12-25); the user writes the connection strings in the env files of `packages/db` and `apps/api` | Done |
 | S04 | Gemini and Groq API keys in the env file of `apps/api` | Open |
 | S05 | Azure Speech resource (region chosen with the user) and an R2 dev bucket | Open |
 | S06 close | Name availability (domain, handles, SIC classes 41 and 9/42); the 10 guides (P-2); who makes illustrations and Rive animations; budget for domain and trademark | Open |

@@ -57,7 +57,10 @@ apps/api/
     shared/
       http/                     define-route.ts · access.ts · resolve-actor.ts · error-handler.ts · not-found-handler.ts
                                 rate-limit-policies.ts · request-id.ts · request-logger.ts · graceful-shutdown.ts
+                                assert-database-reachable.ts
       logger.ts                 pino with redaction
+      serialize-error.ts        errors in logs, without the values of a failed query
+      define-job.ts             JobDefinition + defineJob (jobs.md §2)
       errors/app-error.ts       AppError + notFound() forbidden() conflict() validationFailed() entitlementRequired() prerequisiteMissing()
       settings/                 settings.service.ts · setting-definitions.ts
       time/                     clock.ts · to-user-local-date.ts

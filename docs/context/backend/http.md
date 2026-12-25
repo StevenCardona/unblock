@@ -20,7 +20,7 @@ The order is part of the security model; `app.ts` follows it exactly.
 | 1 | `app.disable('x-powered-by')`, `app.set('trust proxy', env.TRUST_PROXY_HOPS)` | No framework fingerprint; real client IP for rate limits behind the host's proxy |
 | 2 | `requestId` (header `x-request-id` when it is a UUID, else `randomUUID()`) + `pino-http` | Every log line of a request carries its id |
 | 3 | `helmet()` (framing denied), then `503` while the server drains (§10) | Security headers on every response, errors included |
-| 4 | `GET /health` (declared with `defineRoute`, no rate limit) | Before auth and limits: the host's checks must always reach it |
+| 4 | `GET /health` (declared with `defineRoute`, no rate limit; 503 when the database does not answer) | Before auth and limits: the host's checks must always reach it |
 | 5 | `app.all('/api/auth/*splat', toNodeHandler(auth))` | **Before `express.json()`**: Better Auth reads the raw body itself ([`auth.md`](auth.md)) |
 | 6 | `express.json({ limit: '256kb' })` | JSON body for everything else; audio never goes through the API |
 | 7 | Rate limit `default` policy on `/api`, per IP | Floor for every route, before the session is known; stricter policies per route (§8) |
@@ -47,7 +47,7 @@ export function createExercisesRouter(dependencies: AppDependencies): Router {
     summary: 'Submit the answer of an attempt and queue its grading',
     tags: ['exercises'],
     access: access.session(),
-    rateLimit: rateLimitPolicies.writes,
+    rateLimit: dependencies.rateLimitPolicies.writes,
     request: { params: attemptParamsSchema, body: submitAttemptBodySchema },
     responses: { 202: submittedAttemptSchema },
     async handler({ actor, params, body }) {
@@ -99,7 +99,7 @@ Not in `defineRoute`: business rules, prerequisites, entitlements (use cases), a
 ```
 
 - The API sends codes, never display text; the frontends translate (es/en). Unknown errors → `500 server.unexpected`, logged with the request id and sent to Sentry; no stack, SQL or framework detail in the response.
-- Global codes: `request.invalid` (400), `auth.unauthenticated` (401), `auth.forbidden` (403), `account.blocked` (403), `route.not_found` (404), `request.too_large` (413), `request.rate_limited` (429 + `Retry-After`), `server.unexpected` (500), `server.unavailable` (503, during shutdown).
+- Global codes: `request.invalid` (400), `auth.unauthenticated` (401), `auth.forbidden` (403), `account.blocked` (403), `route.not_found` (404), `request.too_large` (413), `request.rate_limited` (429 + `Retry-After`), `server.unexpected` (500), `server.unavailable` (503, during shutdown or from `/health` without a database).
 - A resource of another user → `404` with the resource's `not_found` code, never `403`.
 
 ## 7. OpenAPI and Scalar

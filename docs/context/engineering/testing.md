@@ -20,7 +20,7 @@ What every spec tests, with which tool, and where the tests live. Goal: confiden
 ## 2. Why these tools
 
 - **Vitest:** fast, ESM and TypeScript native, same runner for API and frontends.
-- **PGlite** (Postgres compiled to WASM, in process, with the `vector` extension): real SQL, real constraints and real migrations without Docker or a Neon branch; each test file gets a fresh database in milliseconds. Rejected: mocking repositories (tests would not catch SQL bugs), Testcontainers (needs Docker on every machine and in CI), a shared Neon test branch (secrets in CI, slow, shared state).
+- **PGlite** (Postgres compiled to WASM, in process, with the `vector` extension): real SQL, real constraints and real migrations without Docker or a Neon branch; each test file gets a fresh database (a few seconds to start: create it once per file). Rejected: mocking repositories (tests would not catch SQL bugs), Testcontainers (needs Docker on every machine and in CI), a shared Neon test branch (secrets in CI, slow, shared state).
 - **supertest:** the standard way to call an Express app in process without opening a port.
 - **Playwright:** cross-browser, reliable auto-waiting, traces; also used by agents to check screens (`playwright-cli` skill).
 - **Fake AI adapter:** deterministic outputs that satisfy every capability schema, so grading flows are testable and e2e runs without keys ([`../ai/gateway.md`](../ai/gateway.md) §6).
