@@ -7,7 +7,23 @@
 | | |
 | --- | --- |
 | Stack | TypeScript only · pnpm + Turborepo monorepo · API: Node.js + Express 5 · Web: Next.js PWA · Admin: Next.js · Neon Postgres + Drizzle + pgvector · Better Auth · AI Gateway (Gemini, Groq, Azure Speech → paid providers later) · Cloudflare R2 · pg-boss · Resend · PostHog · Sentry |
-| Status | Product and technical architecture defined (2026-12-22). Specs S01–S47 drafted. No code yet. Next: review the specs and start [S01](docs/specs/S01-repository-tooling-ci.md) |
+| Status | Foundation in progress (milestone M0). What is built and what is next: [`docs/specs/README.md`](docs/specs/README.md) |
+
+## Getting started
+
+Needs Node.js (version in `.nvmrc`) and pnpm 12 (`npm install -g pnpm@12`; the exact version comes from `packageManager`).
+
+```bash
+pnpm install
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm format
+pnpm audit --audit-level=high
+```
+
+All commands: [`AGENTS.md`](AGENTS.md) §9.
 
 ## Documentation map
 

@@ -97,7 +97,7 @@ Proposed, not enabled: `typescript-lsp` (needs a global language server), `commi
 | --- | --- | --- |
 | Permissions | `.claude/settings.json` | Allow-list for `pnpm lint/typecheck/test/build` and `git status/diff/log` |
 | Hook before tools | `.claude/hooks/block-env-files.mjs` | Blocks `Read`, `Grep`, `Glob`, `Bash` and `PowerShell` calls that name an env file (`.env`, `.env.local`…); `.env.example` is allowed. Strict on purpose: a shell command that only mentions `.env` is blocked too (edit docs with the editor tools), and copying `.env.example` to `.env` is done by the person |
-| Hook after edits | `.claude/hooks/format-edited-file.mjs` | Runs the repo's Prettier on the written or edited file; does nothing until S01 installs Prettier |
+| Hook after edits | `.claude/hooks/format-edited-file.mjs` | Runs the repo's Prettier on the written or edited file (Markdown is ignored: docs are formatted by hand) |
 | `/start-spec S<NN>` | `.claude/skills/start-spec/` | Checks the spec is `Ready`, branches from `dev`, sets it `In progress`, reads the context of AGENTS.md §3, proposes the plan and waits for the OK |
 | `/close-spec S<NN>` | `.claude/skills/close-spec/` | Runs the Definition of Done, verifies each criterion, writes the close-out, updates the specs README and CHANGELOG, drafts the PR text and asks before pushing |
 
