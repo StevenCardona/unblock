@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Ready |
+| Status | In progress |
 | Milestone | M0 — Foundation ([roadmap](../context/project/roadmap.md)) |
 | Areas | db · api |
 | Branch | `spec/s03-database-settings-worker` |
