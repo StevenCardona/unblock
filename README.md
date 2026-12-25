@@ -15,6 +15,7 @@ Needs Node.js (version in `.nvmrc`) and pnpm 12 (`npm install -g pnpm@12`; the e
 
 ```bash
 pnpm install
+pnpm dev          # needs apps/api/.env: copy apps/api/.env.example
 pnpm lint
 pnpm typecheck
 pnpm test

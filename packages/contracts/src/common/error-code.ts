@@ -14,3 +14,6 @@ export const globalErrorCodeSchema = z.enum([
 ]);
 
 export type GlobalErrorCode = z.infer<typeof globalErrorCodeSchema>;
+
+/** Every code the API can answer with. A module adds the type of its own codes here. */
+export type ErrorCode = GlobalErrorCode;

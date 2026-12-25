@@ -4,6 +4,9 @@ One line per architecture or product decision, newest first, with its reason and
 
 | # | Date | Decision | Why | Detail |
 | --- | --- | --- | --- | --- |
+| D-69 | 2026-12-25 | `defineRoute` takes the full path (`/api/attempts/:attemptId/submit`) and routers are mounted without a prefix; it resolves access before the route's rate limit, after the per-IP `default` floor. Refines D-45 | A prefix added at mount time is invisible to the OpenAPI registry; limits counted per user need the user resolved first | backend/http §2–4 |
+| D-68 | 2026-12-25 | Sentry in the API and the worker is added in S47, with the production project, not in S02 | Without a DSN it would stay off and nothing would verify it; S47 tests it with a real error | specs S02, S47 |
+| D-67 | 2026-12-25 | Merged branches are kept, locally and on GitHub | The user wants to be able to review how each spec was built, step by step | delivery/version-control §4 |
 | D-66 | 2026-12-25 | `dev` is the default branch on GitHub; branch protection requires a PR and green checks with 0 approvals, administrators included | Dependabot reads its config from the default branch and opens security PRs there; GitHub does not let an author approve their own PR, so requiring one would block the only maintainer | delivery/version-control §1, §6 |
 | D-65 | 2026-12-25 | Node 26 (active LTS) and pnpm 12 pinned in `packageManager`, installed without Corepack; CI uses the `pnpm/setup` action. Supersedes the Corepack part of D-50 | Node no longer ships Corepack since version 25 and the pnpm docs advise against it | engineering/dependencies |
 | D-64 | 2026-12-25 | TypeScript 6.x, not 7, until `typescript-eslint` supports 7 in a stable release | `typescript-eslint` 8.77 stops with an error on TypeScript 7, and the type-aware lint rules depend on it | engineering/typescript |

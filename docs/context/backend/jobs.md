@@ -6,7 +6,7 @@ Heavy or scheduled work runs as pg-boss jobs in the worker process, never inline
 
 ## 1. Worker process
 
-- `src/worker.ts`: init Sentry → env → `createAppDependencies` → start pg-boss on the **direct** Neon connection → register every definition in `src/jobs.ts` → schedule crons.
+- `src/worker.ts`: env → init Sentry (from S47) → `createAppDependencies` → start pg-boss on the **direct** Neon connection → register every definition in `src/jobs.ts` → schedule crons.
 - Same code and dependencies as the API; no HTTP server.
 - Graceful stop on `SIGTERM` (`boss.stop({ graceful: true })`), so a deploy does not cut a job in half.
 

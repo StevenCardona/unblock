@@ -129,6 +129,7 @@ Details: [`docs/context/architecture.md`](docs/context/architecture.md) and the 
 ```bash
 # Available
 pnpm install
+pnpm dev            # api :5446, reference at /docs · worker from S03, web :3002 from S08, admin :3003 from S38
 pnpm lint           # ESLint, 0 warnings
 pnpm typecheck
 pnpm test
@@ -138,7 +139,6 @@ pnpm audit --audit-level=high
 pnpm --filter @unblock/contracts test              # one workspace
 
 # With their specs
-pnpm dev            # api :5446 (+ worker) from S02, web :3002 from S08, admin :3003 from S38
 pnpm db:generate    # from S03 · Drizzle migration from schema changes (review the SQL)
 pnpm db:migrate     # apply migrations to the Neon dev branch
 pnpm db:seed        # dev branch only
@@ -146,7 +146,7 @@ pnpm --filter @unblock/web e2e                     # Playwright (from S15)
 pnpm --filter @unblock/api ai:evaluate -- …        # golden-set run (from S04)
 ```
 
-S02 and S03 add their exact scripts here.
+S03 adds its exact scripts here.
 
 ---
 

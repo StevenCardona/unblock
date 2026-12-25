@@ -55,7 +55,7 @@ Commits made with an AI agent end with the agent's attribution line. Never rewri
 - **One PR per spec** into `dev`, titled `S16 — Exercise engine`. Small branches (`fix/`, `docs/`, `chore/`) also go through a PR.
 - The body follows `.github/pull_request_template.md`: summary, link to the spec, evidence per acceptance criterion, Definition of Done checklist, screenshots (desktop and mobile) for frontend work.
 - Required before merging: CI green, the spec's close-out written, the user's approval.
-- Merge method: **Create a merge commit** (the same as `git merge --no-ff`: the spec's commits stay visible). Delete the branch after merging.
+- Merge method: **Create a merge commit** (the same as `git merge --no-ff`: the spec's commits stay visible). Branches are kept after merging, locally and on GitHub (D-67).
 - Agents may commit on the spec branch during the work. **Pushing, opening a PR and merging only with the user's explicit OK.**
 
 ## 5. Releases

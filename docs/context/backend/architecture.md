@@ -39,12 +39,13 @@ Why layers and not "fat routes" or full Clean Architecture: routes with logic be
 apps/api/
   package.json  tsconfig.json  tsdown.config.ts  vitest.config.ts  .env.example
   src/
-    main.ts                     HTTP process: Sentry → env → dependencies → buildApp() → listen(:5446) → graceful shutdown
-    worker.ts                   Worker process: Sentry → env → dependencies → pg-boss → register jobs and crons
+    main.ts                     HTTP process: env → Sentry (from S47) → dependencies → buildApp() → listen(:5446) → graceful shutdown
+    worker.ts                   Worker process: env → Sentry (from S47) → dependencies → pg-boss → register jobs and crons
     app.ts                      buildApp(dependencies): middleware in order (http.md §2), module routers, error handler
     dependencies.ts             AppDependencies type + createAppDependencies(env)
     env.ts                      process.env validated with Zod → typed `env` (invalid → exit naming the key, never its value)
     jobs.ts                     list of every job definition the worker registers
+    health.routes.ts            GET /health
     openapi.ts                  OpenAPI registry + generateOpenApiDocument() (http.md §7)
     modules/<module>/           one folder per business context (modules.md)
     ai/                         AI Gateway (../ai/gateway.md)
@@ -55,12 +56,14 @@ apps/api/
       queue/job-queue.ts            pg-boss: start, send, work, schedule — typed by JobDefinition
     shared/
       http/                     define-route.ts · access.ts · resolve-actor.ts · error-handler.ts · not-found-handler.ts
-                                rate-limit-policies.ts · request-id.ts
+                                rate-limit-policies.ts · request-id.ts · request-logger.ts · graceful-shutdown.ts
+      logger.ts                 pino with redaction
       errors/app-error.ts       AppError + notFound() forbidden() conflict() validationFailed() entitlementRequired() prerequisiteMissing()
       settings/                 settings.service.ts · setting-definitions.ts
       time/                     clock.ts · to-user-local-date.ts
       assert-never.ts
     testing/                    test helpers only (excluded from the build)
+      create-route-test-app.ts  an app with only the given routes, to test the HTTP layer
       create-test-database.ts   PGlite + vector extension + migrations
       create-test-dependencies.ts   real database, fakes for AI, storage, queue, email, push; fixed clock
       create-test-session.ts    signed-in session cookie for route tests (auth.md §6)

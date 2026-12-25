@@ -34,13 +34,13 @@ Security is a priority from day one: the app stores personal data and voice reco
 | `writes` (any POST/PUT/PATCH/DELETE) | user | 120 / 60 s |
 | `reads` | user | 600 / 60 s |
 | `admin` | admin user | 300 / 60 s |
-| `default` | user or IP | floor for every `/api` route `[S02]` |
+| `default` | IP | 1,200 / 60 s, floor for every `/api` route (above `reads`, so several people behind one office IP fit) |
 
 Body limit: 256 KB for JSON (audio never goes through the API body). Policies are applied per route by `defineRoute` ([`backend/http.md`](backend/http.md) §8); with more than one API instance they need a shared store (D-59).
 
 ## 3. Secrets
 
-Only in environment variables / per-project env files (gitignored): `apps/api/.env` (database URLs, Better Auth secret, Google OAuth client, AI provider keys, Azure Speech key, R2 keys, Resend key, VAPID private key, Sentry DSN), `packages/db/.env` (direct database URL for migrations), `apps/web/.env.local` and `apps/admin/.env.local` (API URL and public keys only). Each `.env.example` lists its keys without values. Never print, echo, log or commit them. A frontend never holds a server secret (D-47).
+Only in environment variables / per-project env files (gitignored): `apps/api/.env` (database URLs, Better Auth secret, Google OAuth client, AI provider keys, Azure Speech key, R2 keys, Resend key, VAPID private key, Sentry DSN), `packages/db/.env` (direct database URL for migrations), `apps/web/.env.local` and `apps/admin/.env.local` (API URL and public keys only). Each `.env.example` lists its keys and fills in only non-secret local values. Never print, echo, log or commit them. A frontend never holds a server secret (D-47).
 
 ## 4. Admin panel
 
