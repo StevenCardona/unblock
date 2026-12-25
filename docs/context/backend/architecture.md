@@ -45,6 +45,7 @@ apps/api/
     dependencies.ts             AppDependencies type + createAppDependencies(env)
     env.ts                      process.env validated with Zod → typed `env` (invalid → exit naming the key, never its value)
     jobs.ts                     list of every job definition the worker registers
+    health.routes.ts            GET /health
     openapi.ts                  OpenAPI registry + generateOpenApiDocument() (http.md §7)
     modules/<module>/           one folder per business context (modules.md)
     ai/                         AI Gateway (../ai/gateway.md)
@@ -55,12 +56,14 @@ apps/api/
       queue/job-queue.ts            pg-boss: start, send, work, schedule — typed by JobDefinition
     shared/
       http/                     define-route.ts · access.ts · resolve-actor.ts · error-handler.ts · not-found-handler.ts
-                                rate-limit-policies.ts · request-id.ts
+                                rate-limit-policies.ts · request-id.ts · request-logger.ts · graceful-shutdown.ts
+      logger.ts                 pino with redaction
       errors/app-error.ts       AppError + notFound() forbidden() conflict() validationFailed() entitlementRequired() prerequisiteMissing()
       settings/                 settings.service.ts · setting-definitions.ts
       time/                     clock.ts · to-user-local-date.ts
       assert-never.ts
     testing/                    test helpers only (excluded from the build)
+      create-route-test-app.ts  an app with only the given routes, to test the HTTP layer
       create-test-database.ts   PGlite + vector extension + migrations
       create-test-dependencies.ts   real database, fakes for AI, storage, queue, email, push; fixed clock
       create-test-session.ts    signed-in session cookie for route tests (auth.md §6)

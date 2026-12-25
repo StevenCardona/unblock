@@ -19,13 +19,13 @@ The order is part of the security model; `app.ts` follows it exactly.
 | --- | --- | --- |
 | 1 | `app.disable('x-powered-by')`, `app.set('trust proxy', env.TRUST_PROXY_HOPS)` | No framework fingerprint; real client IP for rate limits behind the host's proxy |
 | 2 | `requestId` (header `x-request-id` when it is a UUID, else `randomUUID()`) + `pino-http` | Every log line of a request carries its id |
-| 3 | `helmet()` | Security headers on every response, errors included |
+| 3 | `helmet()` (framing denied), then `503` while the server drains (§10) | Security headers on every response, errors included |
 | 4 | `GET /health` (declared with `defineRoute`, no rate limit) | Before auth and limits: the host's checks must always reach it |
 | 5 | `app.all('/api/auth/*splat', toNodeHandler(auth))` | **Before `express.json()`**: Better Auth reads the raw body itself ([`auth.md`](auth.md)) |
 | 6 | `express.json({ limit: '256kb' })` | JSON body for everything else; audio never goes through the API |
 | 7 | Rate limit `default` policy on `/api`, per IP | Floor for every route, before the session is known; stricter policies per route (§8) |
 | 8 | Module routers (`/api/…` and `/api/admin/…`) | The business |
-| 9 | `/docs` + `/openapi.json` (development only) | Scalar UI from the generated document (§7); `/docs` alone gets a relaxed CSP because Scalar loads its script from a CDN |
+| 9 | `/docs` + `/openapi.json` (development only) | Scalar UI from the generated document (§7); `/docs` alone gets a relaxed CSP because Scalar loads its script from a CDN; Scalar's telemetry, AI agent and sharing tools are off |
 | 10 | `notFoundHandler` → `404 route.not_found` | Unknown paths answer with the problem shape |
 | 11 | `errorHandler` (4 arguments, last) | One place turns every error into a problem response (§6) |
 
@@ -69,6 +69,7 @@ What `defineRoute` does, in order:
 3. Applies the route's rate-limit policy, counted per user when there is one (D-69).
 4. Parses `params`, `query` and `body` with their schemas → `400 request.invalid` with field paths.
 5. Calls `handler` with typed `{ actor, params, query, body, requestId }`. The handler never touches `req`/`res`.
+   A literal string in a response is typed through a variable of the contract type (`const health: Health = …`): TypeScript widens it inside the returned object.
 6. Parses the returned body with the response schema of that status (unknown fields stripped, so internal columns never leak) and sends it. `204` sends no body.
 
 Not in `defineRoute`: business rules, prerequisites, entitlements (use cases), and anything route-specific.

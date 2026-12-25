@@ -18,7 +18,7 @@ TypeScript 6.x until `typescript-eslint` supports 7 in a stable release (D-64). 
 | `useUnknownInCatchVariables` | `true` (in `strict`) | `catch (error)` is `unknown`; narrow before use |
 | `verbatimModuleSyntax` · `isolatedModules` | `true` | `import type` is explicit; every file compiles alone (tsdown, Next.js, Vitest) |
 | `module` / `moduleResolution` | `NodeNext` (api, packages) · `Bundler` (Next.js apps) | Correct ESM resolution for each runtime |
-| `target` | `ES2023` or newer supported by the Node LTS | Native async, `Array.prototype.at`, `Object.hasOwn` |
+| `target` | `ES2023` or newer supported by the Node LTS | Native async, `Array.prototype.at`, `Object.hasOwn`; `ES2024` in the API |
 | `noEmit` · `allowImportingTsExtensions` | `true` | The bundlers build, `tsc` only checks; packages are consumed as TypeScript source |
 | `skipLibCheck` | `true` | Speed; library types are not our code |
 
