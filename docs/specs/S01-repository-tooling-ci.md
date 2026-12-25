@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Ready |
+| Status | In progress |
 | Milestone | M0 — Foundation ([roadmap](../context/project/roadmap.md)) |
 | Areas | repo · contracts · docs |
 | Branch | `spec/s01-repository-tooling-ci` (from `main`; `dev` is created in this spec) |
