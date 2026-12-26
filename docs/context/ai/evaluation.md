@@ -26,7 +26,7 @@ A provider, model or prompt change for a grading capability is approved when:
 
 - mean absolute error vs humans **≤ 8 points**, and
 - **no more than 2 points worse** than the current route (KB 14 §5), and
-- invalid-output rate after retries ≤ 1% `[S04 proposes]`.
+- invalid-output rate after retries ≤ 1% (proposed; S04 measured 0%).
 
 Generation capabilities are reviewed by sampling: a human checks 4 generated exercises per type, at different levels, for level fit, correctness and safety.
 
