@@ -26,6 +26,7 @@ function createClient(nodeEnv: Env['NODE_ENV'] = 'test') {
     TRUST_PROXY_HOPS: 0,
     DATABASE_URL: databaseUrl,
     DATABASE_DIRECT_URL: databaseUrl,
+    AI_FAKE: 'true',
   };
   const app = buildApp(dependencies, env);
 

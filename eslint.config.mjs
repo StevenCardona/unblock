@@ -32,6 +32,11 @@ function allowLayer(category, importedLayers, externalModules) {
   ];
 }
 
+const deepRelativeImports = {
+  group: ['../../*'],
+  message: 'Use the @/ alias or the package name (typescript.md §3).',
+};
+
 export default defineConfig(
   { ignores: ['**/dist/**', '**/.next/**', '**/coverage/**', '**/.claude/**'] },
   {
@@ -57,10 +62,7 @@ export default defineConfig(
           },
         },
       ],
-      'no-restricted-imports': [
-        'error',
-        { patterns: [{ group: ['../../*'], message: 'Use the @/ alias or the package name (typescript.md §3).' }] },
-      ],
+      'no-restricted-imports': ['error', { patterns: [deepRelativeImports] }],
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
@@ -151,6 +153,29 @@ export default defineConfig(
             ...allowLayer('infrastructure', ['infrastructure', 'shared', 'app'], ['**']),
             ...allowLayer('shared', ['shared', 'app'], ['**']),
             ...allowLayer('app', ['app', 'routes', 'infrastructure', 'shared'], ['**']),
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // gateway.md §4: only the adapters talk to an AI provider
+    files: ['apps/api/src/**/*.ts'],
+    ignores: ['apps/api/src/ai/adapters/**'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        { name: 'fetch', message: 'Call AI with ai.run(); only ai/adapters/ calls a provider.' },
+      ],
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            deepRelativeImports,
+            {
+              group: ['@google/*', '@google-cloud/*', 'groq-sdk', 'openai', '@anthropic-ai/*', '@ai-sdk/*'],
+              message: 'Provider SDKs live only in ai/adapters/.',
+            },
           ],
         },
       ],

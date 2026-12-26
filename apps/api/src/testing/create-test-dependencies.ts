@@ -1,5 +1,7 @@
-import { seedAppSettings } from '@unblock/db/seeds/settings/app-settings';
+import { seedDatabase } from '@unblock/db/seeds/seed-database';
 
+import { FakeAdapter } from '@/ai/adapters/fake/fake.adapter';
+import { AiGateway } from '@/ai/ai-gateway';
 import type { AppDependencies } from '@/dependencies';
 import { createRateLimitPolicies } from '@/shared/http/rate-limit-policies';
 import { createLogger } from '@/shared/logger';
@@ -10,12 +12,13 @@ import { createTestDatabase, type TestDatabase } from './create-test-database.ts
 
 const fixedClock: Clock = { now: () => new Date('2026-01-15T12:00:00Z') };
 
-/** A test database with the seeded settings, a fixed clock and a silent logger. */
+/** A test database with every seed, a fixed clock, fake AI and a silent logger. */
 export async function createTestDependencies(testDatabase?: TestDatabase): Promise<AppDependencies> {
   const { database, pglite } = testDatabase ?? (await createTestDatabase());
   const settings = new SettingsService({ database, clock: fixedClock });
+  const fakeAdapter = new FakeAdapter();
 
-  await seedAppSettings(database);
+  await seedDatabase(database);
 
   return {
     database,
@@ -23,6 +26,12 @@ export async function createTestDependencies(testDatabase?: TestDatabase): Promi
     clock: fixedClock,
     settings,
     rateLimitPolicies: createRateLimitPolicies(settings),
+    ai: new AiGateway({
+      database,
+      settings,
+      clock: fixedClock,
+      adapters: { gemini: fakeAdapter, groq: fakeAdapter },
+    }),
     logger: createLogger('silent'),
     serverState: { isDraining: false },
   };

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import type { AiErrorCode } from '../ai/errors.ts';
+
 /** Error codes any endpoint can return. Each module adds its own codes in its `errors.ts`. */
 export const globalErrorCodeSchema = z.enum([
   'request.invalid',
@@ -16,4 +18,4 @@ export const globalErrorCodeSchema = z.enum([
 export type GlobalErrorCode = z.infer<typeof globalErrorCodeSchema>;
 
 /** Every code the API can answer with. A module adds the type of its own codes here. */
-export type ErrorCode = GlobalErrorCode;
+export type ErrorCode = GlobalErrorCode | AiErrorCode;

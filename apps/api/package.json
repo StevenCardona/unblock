@@ -11,7 +11,9 @@
     "start:worker": "node --env-file-if-exists=.env dist/worker.js",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "ai:evaluate": "tsx --env-file-if-exists=.env src/ai/golden-set/run-golden-set.ts",
+    "ai:sample-exercises": "tsx --env-file-if-exists=.env src/ai/golden-set/generate-exercise-samples.ts"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^9.3.0",

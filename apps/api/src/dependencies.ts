@@ -1,5 +1,7 @@
 import { createDatabase, type Database } from '@unblock/db/client';
 
+import { createAdapterRegistry } from '@/ai/adapters/adapter-registry';
+import { AiGateway } from '@/ai/ai-gateway';
 import type { Env } from '@/env';
 import type { ServerState } from '@/shared/http/graceful-shutdown';
 import { createRateLimitPolicies, type RateLimitPolicies } from '@/shared/http/rate-limit-policies';
@@ -14,6 +16,7 @@ export type AppDependencies = {
   clock: Clock;
   settings: SettingsService;
   rateLimitPolicies: RateLimitPolicies;
+  ai: AiGateway;
   logger: Logger;
   serverState: ServerState;
 };
@@ -31,6 +34,7 @@ export function createAppDependencies(env: Env): AppDependencies {
     clock: systemClock,
     settings,
     rateLimitPolicies: createRateLimitPolicies(settings),
+    ai: new AiGateway({ database, settings, clock: systemClock, adapters: createAdapterRegistry(env) }),
     logger,
     serverState: { isDraining: false },
   };
