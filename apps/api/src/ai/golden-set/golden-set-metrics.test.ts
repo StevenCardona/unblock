@@ -20,11 +20,11 @@ describe('combineCriteria', () => {
 });
 
 describe('summariseErrors', () => {
-  it('returns the mean and the largest distance to the human score', () => {
+  it('returns the mean and the largest distance to the reference score', () => {
     const cases = [
-      { humanScore: 80, aiScore: 70 },
-      { humanScore: 50, aiScore: 55 },
-      { humanScore: 90, aiScore: 90 },
+      { referenceScore: 80, aiScore: 70 },
+      { referenceScore: 50, aiScore: 55 },
+      { referenceScore: 90, aiScore: 90 },
     ];
 
     expect(summariseErrors(cases)).toEqual({ meanAbsoluteError: 5, maximumError: 10 });

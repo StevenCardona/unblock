@@ -24,10 +24,6 @@ async function runGoldenSet(): Promise<void> {
     task.answers.map((answer) => ({ ...answer, input: buildInput(task, answer.text) })),
   );
 
-  if (cases.some(({ humanScore }) => humanScore === null)) {
-    throw new Error('Some golden cases have no human score yet');
-  }
-
   const env = readEnvOrExit();
   const { database, closeDatabase } = createDatabase(env.DATABASE_URL, () => undefined);
   const results = await runCandidate(
@@ -39,13 +35,15 @@ async function runGoldenSet(): Promise<void> {
     },
     { adapters: createAdapterRegistry(env), database },
   ).finally(closeDatabase);
-  const rows = cases.map(({ id, humanScore }, index) => {
+  const rows = cases.map(({ id, referenceScore, scoredBy }, index) => {
     const outcome = results[index]?.outcome;
 
     return {
       id,
-      humanScore: humanScore ?? 0,
+      scoredBy,
+      referenceScore,
       aiScore: outcome?.status === 'ok' ? combineCriteria(outcome.output.criteria, writeTaskRubric) : undefined,
+      criteria: outcome?.status === 'ok' ? outcome.output.criteria : undefined,
       problem: outcome?.status === 'ok' ? '' : outcome?.errorCode,
     };
   });

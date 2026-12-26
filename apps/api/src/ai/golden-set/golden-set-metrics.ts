@@ -2,7 +2,7 @@ import type { ModelCallMetrics } from '@/ai/call-model';
 
 type WeightedCriterion = { key: string; weight: number };
 
-export type ScoredCase = { humanScore: number; aiScore: number };
+export type ScoredCase = { referenceScore: number; aiScore: number };
 
 /** Weighted score of the criteria, rounded to a multiple of 5 (KB 14 §4). */
 export function combineCriteria(criteria: Record<string, number>, rubric: readonly WeightedCriterion[]): number {
@@ -12,7 +12,7 @@ export function combineCriteria(criteria: Record<string, number>, rubric: readon
 }
 
 export function summariseErrors(cases: readonly ScoredCase[]): { meanAbsoluteError: number; maximumError: number } {
-  const errors = cases.map(({ humanScore, aiScore }) => Math.abs(humanScore - aiScore));
+  const errors = cases.map(({ referenceScore, aiScore }) => Math.abs(referenceScore - aiScore));
 
   return {
     meanAbsoluteError: errors.reduce((sum, error) => sum + error, 0) / errors.length,

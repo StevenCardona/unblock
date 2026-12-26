@@ -7,6 +7,7 @@ How we know an AI capability is good enough, and how a provider or prompt change
 ## 1. Golden sets
 
 - Per evaluation capability and template: answers with a **human score** (team-made, or anonymised from learners who opted in). Target: 50 per production type (KB 14 §5).
+- Each case says who scored it (`scoredBy`). The 20 first `WRITE_TASK` cases have **provisional scores by the agent** (D-74): they compare models with each other and with a stricter reader, but they do not prove that a grade is right. A person who knows the levels scores them before learners are graded.
 - Team-made cases live in `apps/api/src/ai/golden-set/cases/<capability>/<template>.json` (no personal data) and are imported into `golden_cases` in S42; opt-in learner cases live only in the database.
 - Audio cases (speaking, pronunciation) are recordings made by the team with consent, stored in the dev bucket and referenced by key; never real learner audio in the repo.
 
@@ -17,7 +18,7 @@ pnpm --filter @unblock/api ai:evaluate -- --model <model> [--prompt-version 3]  
 pnpm --filter @unblock/api ai:sample-exercises -- --model <model>               # 12 exercises for human review
 ```
 
-The models that can be measured, with their pace and prices, are in `golden-set/candidate-models.ts`; the other params come from the current route. Prints each score next to the human one, and the mean absolute error vs humans, max error, invalid-output rate, latency p50/p95, estimated cost per 1 000 calls. From S42 it also writes a row to `ai_evaluations`. It makes one call per case, without retries, so the real failure rate is visible. Uses real keys from `apps/api/.env`; **never runs in CI**.
+The models that can be measured, with their pace and prices, are in `golden-set/candidate-models.ts`; the other params come from the current route. Prints each score next to the reference one, and the mean absolute error vs humans, max error, invalid-output rate, latency p50/p95, estimated cost per 1 000 calls. From S42 it also writes a row to `ai_evaluations`. It makes one call per case, without retries, so the real failure rate is visible. Uses real keys from `apps/api/.env`; **never runs in CI**.
 
 ## 3. Approval thresholds (initial; in `app_settings` from S42)
 

@@ -19,15 +19,17 @@ const writeTaskSchema = z.object({
     z.object({
       id: z.int(),
       text: z.string(),
-      /** 0–100, given by a person before seeing any AI score. */
-      humanScore: z.int().min(0).max(100).nullable(),
+      /** 0–100, given before any candidate model saw the text. */
+      referenceScore: z.int().min(0).max(100),
+      /** `agent` scores are provisional: a person replaces them before learners are graded (D-74). */
+      scoredBy: z.enum(['human', 'agent']),
     }),
   ),
 });
 
 export type GoldenWriteTask = z.infer<typeof writeTaskSchema>;
 
-/** Answers written by the team, without personal data, with the score of a person (evaluation.md §1). */
+/** Answers written by the team, without personal data, with their reference score (evaluation.md §1). */
 export async function loadWriteTaskCases(): Promise<GoldenWriteTask[]> {
   const file = new URL('./cases/answer.evaluate/WRITE_TASK.json', import.meta.url);
 

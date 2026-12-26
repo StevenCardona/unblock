@@ -22,7 +22,7 @@ The AI Gateway runs `ai.run(capability, input, context)` end to end with validat
 - Capabilities `answer.evaluate` and `exercise.generate`: schemas, v1 prompts, measured.
 - Tables `ai_routes`, `prompts`, `ai_calls`; seeds for routes and v1 prompts.
 - Settings: generation calls per day and evaluation calls per minute (KB 14 §6).
-- Golden-set runner CLI (`pnpm --filter @unblock/api ai:evaluate`) and its first cases, as files in the repo: 20 `WRITE_TASK` answers drafted by the agent and scored by the user (target 50 later). Generation sample: 12 exercises reviewed by the user, 4 each of reading, listening (script only) and writing.
+- Golden-set runner CLI (`pnpm --filter @unblock/api ai:evaluate`) and its first cases, as files in the repo: 20 `WRITE_TASK` answers drafted by the agent, with provisional scores by the agent (D-74; target 50 later). Generation sample: 12 exercises reviewed by the user, 4 each of reading, listening (script only) and writing.
 - `AI_FAKE` env flag and production refusal.
 
 **Out (and where it goes):**
@@ -49,7 +49,7 @@ The AI Gateway runs `ai.run(capability, input, context)` end to end with validat
 
 | Capability | Candidates | Spike measure |
 | --- | --- | --- |
-| `answer.evaluate` | `gemini-4-hydrogen`, `gemini-3.5-flash-lite`; fallback `openai/gpt-oss-120b` on Groq | MAE vs human scores on `WRITE_TASK`, invalid-output rate, latency p50/p95 |
+| `answer.evaluate` | `gemini-4-hydrogen`, `gemini-3.5-flash-lite`; fallback `openai/gpt-oss-120b` on Groq | MAE vs the provisional reference scores (D-74) on `WRITE_TASK`, invalid-output rate, latency p50/p95 |
 | `exercise.generate` | The same | Human review of the 12 exercises: level fit, correctness, schema validity |
 
 ## Decisions
@@ -87,8 +87,10 @@ The AI Gateway runs `ai.run(capability, input, context)` end to end with validat
 
 ## Open questions
 
-None. Answered on 2026-12-25: the agent drafts the golden answers and the user scores them; no paid model for now.
+None. Answered on 2026-12-25: the agent drafts the golden answers; no paid model for now. On 2026-12-26 the user asked the agent to score them too (D-74).
 
 ## Follow-ups
+
+- A person who knows the levels scores the 20 `WRITE_TASK` answers before learners are graded with AI (D-74).
 
 ## Close-out
