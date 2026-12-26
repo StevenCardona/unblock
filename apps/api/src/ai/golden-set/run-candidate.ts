@@ -72,7 +72,13 @@ export async function runCandidate<Name extends CapabilityName>(
     });
 
     results.push(result);
-    process.stderr.write(`${results.length.toString()}/${inputs.length.toString()} ${result.outcome.status}\n`);
+
+    const { outcome, metrics } = result;
+    const reason = outcome.status === 'ok' ? 'ok' : outcome.errorCode;
+
+    process.stderr.write(
+      `${results.length.toString()}/${inputs.length.toString()} ${reason} ${metrics.latencyMs.toString()} ms\n`,
+    );
   }
 
   return results;

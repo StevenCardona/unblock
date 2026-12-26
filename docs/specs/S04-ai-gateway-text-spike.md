@@ -94,3 +94,23 @@ None. Answered on 2026-12-25: the agent drafts the golden answers; no paid model
 - A person who knows the levels scores the 20 `WRITE_TASK` answers before learners are graded with AI (D-74).
 
 ## Close-out
+
+### Spike results, prompts v1 (2026-12-26, one call per case, no retries)
+
+`answer.evaluate`, 20 `WRITE_TASK` answers against the provisional reference scores (D-74). Threshold: MAE ≤ 8 (KB 14 §5).
+
+| Model | Answered | MAE | Max error | Invalid output | p50 / p95 | USD per 1 000 calls |
+| --- | --- | --- | --- | --- | --- | --- |
+| `openai/gpt-oss-120b` (Groq) | 20 of 20 | 8.25 | 25 | 0% | 1.2 s / 2.0 s | 0.92 |
+| `gemini-3.5-flash-lite` | 19 of 20 (one 503) | 13.9 | 45 | 0% | 1.7 s / 4.7 s | 1.11 |
+| `gemini-4-hydrogen` | Not measured | — | — | — | — | — |
+
+- `gemini-4-hydrogen` (free) failed 2 of its first 4 calls, so the run was stopped to keep its daily quota; a one-sentence request then got no answer in 90 s.
+- Both measured models are too generous with weak answers: an 8-word message, an email the reader cannot understand, an answer without the required points.
+
+`exercise.generate`, 12 exercises per model, read by the agent; the user's review is pending.
+
+| Model | Valid | Finding |
+| --- | --- | --- |
+| `openai/gpt-oss-120b` (Groq) | 12 of 12 | Correct English and richer situations. 6 of 8 texts outside the length asked, 5 too short and 1 too long; one question asks for a verb tense instead of comprehension |
+| `gemini-3.5-flash-lite` | 12 of 12 | 7 of 8 texts shorter than asked. **The A1 reading text has grammar mistakes** ("I am QA tester", "I happy to join"): the prompt lists the target mistakes and the model wrote them |
