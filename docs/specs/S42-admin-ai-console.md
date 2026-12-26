@@ -60,7 +60,7 @@ The team controls the AI from the panel: which provider and model serves each ca
 
 ## Tasks
 
-1. [ ] Tables + migration; golden sets from S04/S17 files imported as cases.
+1. [ ] Tables + migration; golden sets from S04/S17 files imported as cases; approval thresholds as settings (KB 14 §5); the `ai:evaluate` CLI also writes `ai_evaluations`.
 2. [ ] Route/prompt use cases with audit and the activation guard + tests.
 3. [ ] Evaluation job sharing the CLI code + tests with the fake adapter.
 4. [ ] Review queue query (👎 ratings + validation failures) + resolve + retire exercise (pool excludes it).

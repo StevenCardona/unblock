@@ -1,8 +1,4 @@
 import { runOnDevDatabase } from '../scripts/run-on-dev-database.ts';
-import { seedAppSettings } from './settings/app-settings.ts';
+import { seedDatabase } from './seed-database.ts';
 
-await runOnDevDatabase('db:seed', (database) =>
-  database.transaction(async (tx) => {
-    await seedAppSettings(tx);
-  }),
-);
+await runOnDevDatabase('db:seed', (database) => database.transaction((tx) => seedDatabase(tx)));

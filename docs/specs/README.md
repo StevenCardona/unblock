@@ -42,7 +42,7 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 | [S01](S01-repository-tooling-ci.md) | Repository, tooling and CI | repo · contracts · docs | Public GitHub repo with protected `main`/`dev`, pnpm + Turborepo + catalogs, strict TS, ESLint + Prettier, `packages/contracts` base, CI, PR template, Dependabot, CHANGELOG | Done |
 | [S02](S02-api-foundation.md) | API foundation | api · contracts | Express 5 app with env validation, logs, error format, `defineRoute`, OpenAPI + Scalar, helmet, rate limits, `/health`, graceful shutdown, tests | Done |
 | [S03](S03-database-settings-worker.md) | Database, settings and worker | db · api | `packages/db` on Neon `dev` with pgvector, migrations, seeds runner, PGlite tests, `app_settings` + settings service, pg-boss worker | Done |
-| [S04](S04-ai-gateway-text-spike.md) | AI gateway and text spike | ai · db · api | Gateway pipeline, routes/prompts/calls tables, fake + Gemini + Groq adapters, golden-set runner; text capabilities measured | Draft |
+| [S04](S04-ai-gateway-text-spike.md) | AI gateway and text spike | ai · db · api | Gateway pipeline, routes/prompts/calls tables, fake + Gemini + Groq adapters, golden-set runner; grading and generation measured | Done |
 | [S05](S05-speech-spike.md) | Speech spike | ai · db · api | STT, pronunciation and TTS adapters with TTS cache; measured with real recordings; P-4 closed | Draft |
 | [S06](S06-brand-visual-system.md) | Brand and visual system | design · docs | Name (P-1), guides (P-2), DESIGN.md tokens, logo, PWA icons, illustration and motion direction | Draft |
 | [S07](S07-ux-wireframes.md) | UX wireframes | design | Wireframes of every MVP screen with states, desktop and mobile | Done |

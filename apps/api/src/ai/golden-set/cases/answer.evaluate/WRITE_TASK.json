@@ -1,0 +1,192 @@
+[
+  {
+    "id": "introduce-yourself",
+    "level": "A1",
+    "sublevelLabel": "A1.3",
+    "channel": "slack",
+    "brief": "Today is your first day in a new team. Write a message in the team channel to introduce yourself.",
+    "requiredPoints": ["Your name", "Your role", "One technology you use"],
+    "minWords": 20,
+    "maxWords": 40,
+    "answers": [
+      {
+        "id": 1,
+        "text": "Hi team! My name is Lucía and I am a frontend developer. I work with React and TypeScript. I live in Bogotá. I am very happy to be here!",
+        "referenceScore": 100,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 2,
+        "text": "Hello, my name is Andres. I am developer backend. I work with Java and I have 3 years of experience. I like very much the technology. Nice to meet you.",
+        "referenceScore": 90,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 3,
+        "text": "hi i am Paola i have 27 years, i am tester. I work in the quality since 2 years and i use cypress. thanks you for the welcome",
+        "referenceScore": 75,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 4,
+        "text": "Hello. Me name Jorge. Work computer. Is good.",
+        "referenceScore": 30,
+        "scoredBy": "agent"
+      }
+    ]
+  },
+  {
+    "id": "daily-update",
+    "level": "A2",
+    "sublevelLabel": "A2.2",
+    "channel": "slack",
+    "brief": "You cannot join the daily today. Write your update in the team channel.",
+    "requiredPoints": ["What you did yesterday", "What you will do today", "One problem or question"],
+    "minWords": 35,
+    "maxWords": 60,
+    "answers": [
+      {
+        "id": 5,
+        "text": "Hi everyone, I can't join the daily today because I have a doctor's appointment. Yesterday I finished the login page and fixed two small bugs. Today I will write the tests. I have one question: who can review my pull request? Thanks!",
+        "referenceScore": 100,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 6,
+        "text": "Hi team, sorry, I can not to join the daily. Yesterday I finish the form of payments and I did the deploy in staging. Today I going to work in the ticket of the emails. I have a problem with the API key, somebody can help me?",
+        "referenceScore": 85,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 7,
+        "text": "Hello! Yesterday I worked in the search page and I fixed the filters. It was a difficult ticket but I learned a lot of things about the performance. The page is now more fast than before and I am very happy with the result. Have a nice day!",
+        "referenceScore": 75,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 8,
+        "text": "Good morning. Yesterday I was working on report bug, but I don't could finish because the server is down. Today I continue with the same. My problem is the server, I need that Carlos restart it please.",
+        "referenceScore": 75,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 9,
+        "text": "yesterday meeting and code. today code. problem no.",
+        "referenceScore": 30,
+        "scoredBy": "agent"
+      }
+    ]
+  },
+  {
+    "id": "explain-bug",
+    "level": "B1",
+    "sublevelLabel": "B1.2",
+    "channel": "email",
+    "brief": "Some customers got the same invoice twice last night. Write an email to Emma, the product manager, who is not technical. Explain what happened.",
+    "requiredPoints": ["What the problem was", "What caused it", "What you did to solve it", "What happens next"],
+    "minWords": 70,
+    "maxWords": 110,
+    "answers": [
+      {
+        "id": 10,
+        "text": "Hi Emma,\n\nLast night some customers received the same invoice twice. It happened because the job that sends the emails failed in the middle, and when it started again, it sent the first invoices one more time.\n\nWe stopped the job this morning and corrected it, so now it checks if an invoice was already sent. About 40 customers were affected, but nobody was charged twice.\n\nToday I will write to those customers to apologise, and tomorrow I will check that everything works well after the next run.\n\nBest regards,\nMateo",
+        "referenceScore": 100,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 11,
+        "text": "Hello Emma,\n\nI write you for explain the problem of yesterday night. Some customers have received two times the same invoice. The cause was that the process of emails was stopped and then it started again since the beginning.\n\nWe have fixed the process and now it is working good. Actually we are checking the list of the customers that were affected. Tomorrow we will send to them an email for say sorry.\n\nIf you have any doubt, please tell me.\n\nRegards,\nCamila",
+        "referenceScore": 80,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 12,
+        "text": "Hi Emma,\n\nThe cron job had a race condition between two pods, so the idempotency key was not persisted before the retry and the SMTP worker consumed the same message twice from the queue. I added a unique constraint and a lock in Redis, and I deployed the hotfix at 7:40. The dead letter queue is clean. I will also refactor the consumer this sprint and add more observability with traces and alerts, so we can detect it before.\n\nThanks,\nDiego",
+        "referenceScore": 65,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 13,
+        "text": "Hi Emma, yesterday in the night was a problem with the invoices, the customers they received the invoice duplicated and they are angry. I think is a error in the code of the emails but I am not sure. My partner is seeing it now. When we will know the cause I will say you. Please don't worry because it is not so grave, and the money is okay, nobody payed two times.",
+        "referenceScore": 50,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 14,
+        "text": "Hello Emma. The invoice is bad yesterday. Two times send. I fix the code and now is good. Sorry for the inconvenients.",
+        "referenceScore": 30,
+        "scoredBy": "agent"
+      }
+    ]
+  },
+  {
+    "id": "review-feedback",
+    "level": "B2",
+    "sublevelLabel": "B2.2",
+    "channel": "pull_request",
+    "brief": "Priya, a teammate, opened a pull request that loads all the orders of a customer at once. It works, but it will be slow for big customers. Write a review comment.",
+    "requiredPoints": [
+      "Something you like about the change",
+      "The problem and why it matters",
+      "A proposal",
+      "A question to keep the discussion open"
+    ],
+    "minWords": 90,
+    "maxWords": 140,
+    "answers": [
+      {
+        "id": 15,
+        "text": "Nice work on this, Priya! The code is really easy to follow, and I like how you separated the query from the formatting.\n\nOne thing worries me a bit: we're loading every order of the customer at once. That's fine for most accounts, but some of our bigger customers have more than 50,000 orders, so the page could take several seconds or even time out.\n\nWhat if we loaded 50 orders at a time and added a \"Load more\" button? If I remember correctly, the invoices page already does something similar, so we could probably reuse part of it.\n\nDo you think that would work here, or is there a reason why we need the whole list from the beginning? Happy to pair on it if that helps.",
+        "referenceScore": 100,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 16,
+        "text": "Hi Priya, good job with this PR, the code is clean and the names are clear.\n\nI have a concern about the performance. The query brings all the orders of the customer, and if the customer has many orders, the page will be very slow. This is important because our biggest customers are the ones who pay more, and they would have the worst experience.\n\nI suggest to use pagination, for example with 50 orders per page. We have already done it in the invoices page, so you could take it as an example. It would also reduce the memory that the server uses.\n\nWhat do you think about it? If you prefer, we can discuss about it in a call.",
+        "referenceScore": 90,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 17,
+        "text": "This is wrong. You can't load all the orders, it's obvious that it will be slow with big customers. Didn't you test it with real data? You must use pagination, like everybody does. Look at the invoices page and copy it from there. Also, the names of the variables are fine and the tests are fine, but I'm not going to approve this until you change the query. If every page did the same, the database would be down every day and we would be the ones who have to fix it at night. Why did you do it this way? Please change it today because we need to release on Thursday, and next time think about it before opening the PR.",
+        "referenceScore": 70,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 18,
+        "text": "Hello Priya, I have seen your PR and I like it, is very complete. But I see a problem, if the customer have a lot of orders, the page will charge all and it will be slow, maybe the user will go out of the page. I would like that you use a pagination, so the page only charge 50 orders and after other 50. If you would use it, the page will be more fast. In the page of invoices we do it like this. What do you think? You can ask me if you have questions, I am here for help you.",
+        "referenceScore": 65,
+        "scoredBy": "agent"
+      }
+    ]
+  },
+  {
+    "id": "delay-email",
+    "level": "C1",
+    "sublevelLabel": "C1.1",
+    "channel": "email",
+    "brief": "Your team will deliver the new reporting module two weeks late because a data migration was harder than expected. Write an email to Helen Ward, the client, who already announced the original date inside her company.",
+    "requiredPoints": [
+      "The new date and the reason, without excuses",
+      "You understand what the delay means for her",
+      "What she will get on the original date",
+      "A next step"
+    ],
+    "minWords": 150,
+    "maxWords": 200,
+    "answers": [
+      {
+        "id": 19,
+        "text": "Dear Helen,\n\nI'm writing to let you know that the full reporting module will be ready on 28 May, two weeks later than we had agreed. Migrating your historical data turned out to be considerably more complex than we had estimated, and that estimate was our responsibility.\n\nI'm aware that you have already announced the original date internally, and that this puts you in an uncomfortable position. I'm sorry about that.\n\nRather than leave you empty-handed, we would like to deliver the sales and inventory reports on 14 May, as planned. They rely on data that has already been migrated and checked, and they cover what most of your teams use every day. The financial reports, which depend on the older records, would follow on the 28th.\n\nIf it would help, I'd be glad to prepare a short note that you could share with your colleagues, explaining what will be available and when.\n\nCould we speak for fifteen minutes tomorrow or on Thursday? I'd like to walk you through the revised plan and make sure that it works for you.\n\nKind regards,\nValentina Ríos",
+        "referenceScore": 100,
+        "scoredBy": "agent"
+      },
+      {
+        "id": 20,
+        "text": "Dear Helen,\n\nI hope you are doing well. I want to inform you that unfortunately we will not be able to deliver the reporting module in the date that we agreed. The new date is May 28, two weeks later. The reason is that the migration of the data was more difficult than we expected, because the old records had many errors.\n\nI know that you already told the date to your company and that this is a problem for you, and I apologize for the inconvenience. We are working very hard to finish as soon as possible.\n\nThe good news is that on May 14 you will be able to use the sales reports and the inventory reports, because they are already finished. The only ones that will be missing are the financial reports.\n\nI would like to propose a meeting this week to explain you the new plan and to answer all your questions. Please tell me which day is better for you.\n\nThank you very much for your comprehension and your patience.\n\nBest regards,\nSebastián Mora",
+        "referenceScore": 80,
+        "scoredBy": "agent"
+      }
+    ]
+  }
+]

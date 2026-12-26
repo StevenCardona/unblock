@@ -66,7 +66,7 @@ Tables above (data-model §6). Settings: quiz XP, concepts per page.
 ## Tasks
 
 1. [ ] Tables + migration.
-2. [ ] Draft script + user review of the A1–B1 catalog; seed published concepts.
+2. [ ] Capability `content.draft` (moved from S04) unless S15 already added it; draft script + user review of the A1–B1 catalog; seed published concepts.
 3. [ ] Rules + tests (order, quiz XP once per day).
 4. [ ] Use cases + routes + tests; "Tu caso" generation and cache.
 5. [ ] Study layout + concepts screens + quiz; links from feedback and world page.

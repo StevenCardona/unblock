@@ -6,7 +6,7 @@ How prompts are stored, versioned, rendered and kept safe. Product rules: KB 14 
 
 ## 1. Storage and versions
 
-- `prompts` table: `key`, `version`, `text`, `output_schema_key`, `suggested_model`, `active`, `notes`, `created_by`.
+- `prompts` table: `key`, `version`, `text`, `output_schema_key`, `suggested_model`, `is_active`, `notes`, `created_by`.
 - The **first version** of each prompt is a file `packages/db/src/seeds/prompts/<prompt-key>/v1.md`, reviewed in its PR and seeded. Later versions are created in the admin (S42); before launch, a new seed file `v<N>.md` is also fine.
 - An active version is never edited in place: a change is a new version, activated after a golden-set run ([`evaluation.md`](evaluation.md)).
 - Each exercise stores the prompt version that generated it; each attempt stores the prompt version that graded it; each `ai_calls` row stores the prompt used (KB 14 §3.1).

@@ -71,7 +71,7 @@ Written answers and recorded speech are graded asynchronously with the template 
 2. [ ] Voice consent endpoint + check.
 3. [ ] Grading use case + rules (combine, round, clamp, feedback assembly) with table tests from KB 14 §4 examples.
 4. [ ] Error classification with unknown-key drop and logging; `attempt_errors`.
-5. [ ] Retry and rating endpoints; `speaking_minutes` consumption.
+5. [ ] Retry and rating endpoints; `speaking_minutes` consumption; the gateway limit of graded audio minutes per day (KB 14 §6, moved from S04).
 6. [ ] Golden-set run for `WRITE_TASK` and spoken answers with the chosen providers; record MAE.
 7. [ ] Route and job tests (idempotent grading, failure path → `failed` without progress change).
 8. [ ] Close-out.

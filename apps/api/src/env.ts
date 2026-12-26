@@ -4,7 +4,7 @@ const integerFromText = z.string().regex(/^\d+$/).transform(Number);
 
 const postgresUrl = z.url({ protocol: /^postgres(ql)?$/ });
 
-const envSchema = z.object({
+const commonEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']),
   API_PORT: integerFromText.pipe(z.int().min(1).max(65_535)),
   TRUST_PROXY_HOPS: integerFromText.pipe(z.int().max(10)),
@@ -12,11 +12,24 @@ const envSchema = z.object({
   DATABASE_DIRECT_URL: postgresUrl,
 });
 
+// With AI_FAKE=true no provider is called, so its keys are not needed
+const aiEnvSchema = z.discriminatedUnion('AI_FAKE', [
+  z.object({ AI_FAKE: z.literal('true') }),
+  z.object({ AI_FAKE: z.literal('false'), GEMINI_API_KEY: z.string().min(1), GROQ_API_KEY: z.string().min(1) }),
+]);
+
+const envSchema = commonEnvSchema
+  .and(aiEnvSchema)
+  .refine((env) => env.NODE_ENV !== 'production' || env.AI_FAKE === 'false', {
+    path: ['AI_FAKE'],
+    error: 'Invented AI answers must never reach learners',
+  });
+
 export type Env = z.infer<typeof envSchema>;
 
 /** Validates the environment. The error names the invalid keys, never their values. */
 export function parseEnv(source: NodeJS.ProcessEnv): Env {
-  const parsedEnv = envSchema.safeParse(source);
+  const parsedEnv = envSchema.safeParse({ AI_FAKE: 'false', ...source });
 
   if (!parsedEnv.success) {
     const invalidKeys = new Set(parsedEnv.error.issues.map((issue) => issue.path.join('.')));

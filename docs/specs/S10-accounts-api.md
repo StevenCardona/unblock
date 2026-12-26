@@ -66,7 +66,7 @@ Auth tables (§1 of data-model), `user_profiles` (user_id, display_name, ui_lang
 ## Tasks
 
 1. [ ] Read the current Better Auth docs (Express integration, email OTP, two-factor, admin, account linking, rate limits) via context7 and the `better-auth-*` skills; note version and date.
-2. [ ] Choose how UUID v7 ids are generated in the app (moved from S03); generate auth schema; add profile, consents, legal documents tables; migration; seeds (legal placeholders, settings).
+2. [ ] Generate auth schema (UUID v7 ids as in S04); add profile, consents, legal documents tables; migration; seeds (legal placeholders, settings).
 3. [ ] `modules/auth/auth.ts` with plugins and hooks (profile row, consents, OTP at every password sign-in, lockout + notice).
 4. [ ] Env keys `WEB_ORIGIN` and `ADMIN_ORIGIN` (trusted origins, moved from S02); mount + `resolve-actor` + real `access.session()`; blocked account handling; route rate limits counted per user (`rate-limit-policies.ts` counts per IP until then).
 5. [ ] Email sender + templates es/en; console transport prints codes locally.

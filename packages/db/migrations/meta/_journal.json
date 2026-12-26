@@ -8,6 +8,13 @@
       "when": 1798239368053,
       "tag": "0000_s03-database-settings-worker",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798242924128,
+      "tag": "0001_s04-ai-gateway",
+      "breakpoints": true
     }
   ]
 }

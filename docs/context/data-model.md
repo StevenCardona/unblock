@@ -122,9 +122,9 @@ In the MVP every user resolves to plan `free` (no `subscriptions` row needed).
 
 | Table | Key columns |
 | --- | --- |
-| `ai_routes` | capability (PK), provider, model, params jsonb, fallback_provider, fallback_model, enabled |
-| `prompts` | id, key, version, text, output_schema_key, suggested_model, is_active, notes · unique (key, version) |
-| `ai_calls` | id, capability, provider, model, prompt_id, user_id, input_tokens, output_tokens, audio_seconds, cost_usd_estimate, latency_ms, status (`ok`,`invalid_output`,`error`,`fallback`), error_code |
+| `ai_routes` | capability (PK), provider, model, params jsonb, fallback_provider, fallback_model, fallback_params jsonb, is_enabled, updated_by |
+| `prompts` | id, key, version, text, output_schema_key, suggested_model, is_active, notes, created_by · unique (key, version) · one active version per key |
+| `ai_calls` | id, capability, provider, model, prompt_id, user_id (null = system), attempt, is_fallback, input_tokens, output_tokens, audio_seconds (S05), cost_usd_estimate, latency_ms, status (`ok`,`invalid_output`,`error`), error_code · one row per provider call |
 | `ai_evaluations` | id, capability, provider, model, prompt_id, cases_count, mean_abs_error, details jsonb, run_by, run_at |
 | `golden_cases` | id, capability, template_id, input jsonb, human_scores jsonb, source (`team`,`opt_in_user`) |
 | `tts_cache` | hash (PK), text, voice, provider, audio_key |

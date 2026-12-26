@@ -11,6 +11,8 @@ export const settingDefinitions = {
   'rate_limit.reads.max': positiveInteger,
   'rate_limit.admin.max': positiveInteger,
   'rate_limit.default.max': positiveInteger,
+  'ai.generation_calls_per_day': positiveInteger,
+  'ai.evaluation_calls_per_minute': positiveInteger,
 };
 
 export type SettingKey = keyof typeof settingDefinitions;
