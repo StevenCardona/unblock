@@ -21,7 +21,7 @@ export async function seedPrompts(database: DatabaseExecutor): Promise<void> {
     promptSeeds.map(async (seed) => ({
       ...seed,
       text: await readPromptFile(seed),
-      suggestedModel: 'gemini-3.5-flash-lite',
+      suggestedModel: 'openai/gpt-oss-120b',
       isActive: true,
     })),
   );
@@ -31,8 +31,8 @@ export async function seedPrompts(database: DatabaseExecutor): Promise<void> {
     .values(rows)
     .onConflictDoUpdate({
       target: [prompts.key, prompts.version],
-      set: { text: sql`excluded.text` },
-      setWhere: sql`${prompts.createdBy} is null and ${prompts.text} is distinct from excluded.text`,
+      set: { text: sql`excluded.text`, suggestedModel: sql`excluded.suggested_model` },
+      setWhere: sql`${prompts.createdBy} is null and (${prompts.text}, ${prompts.suggestedModel}) is distinct from (excluded.text, excluded.suggested_model)`,
     });
 }
 

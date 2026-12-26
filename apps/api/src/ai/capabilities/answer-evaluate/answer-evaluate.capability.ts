@@ -26,6 +26,8 @@ export const answerEvaluateCapability: Capability<AnswerEvaluateInput, AnswerEva
     errorCategories: input.errorCategories.join(', '),
     feedbackLanguage: languageNames[input.feedbackLanguage],
     learnerAnswer: input.learnerAnswer,
+    // Counted here: models count words badly
+    answerWords: input.learnerAnswer.trim().split(/\s+/).length.toString(),
   }),
   usageLimit: { settingKey: 'ai.evaluation_calls_per_minute', windowMs: 60_000 },
 };

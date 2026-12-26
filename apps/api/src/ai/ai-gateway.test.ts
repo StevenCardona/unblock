@@ -84,13 +84,13 @@ afterAll(async () => {
   await dependencies.closeDatabase();
 });
 
-function createScriptedGateway(geminiScript: ScriptedAnswer[], groqScript: ScriptedAnswer[] = []) {
-  const gemini = new ScriptedAdapter(geminiScript);
-  const groq = new ScriptedAdapter(groqScript);
+function createScriptedGateway(mainScript: ScriptedAnswer[], fallbackScript: ScriptedAnswer[] = []) {
+  const main = new ScriptedAdapter(mainScript);
+  const fallback = new ScriptedAdapter(fallbackScript);
   const { database, clock } = dependencies;
   const settings = new SettingsService({ database, clock });
 
-  return { gateway: new AiGateway({ database, clock, settings, adapters: { gemini, groq } }), gemini, groq };
+  return { gateway: new AiGateway({ database, clock, settings, adapters: { groq: main, gemini: fallback } }), main };
 }
 
 function listCalls() {
@@ -103,7 +103,7 @@ describe('AiGateway with the fake adapter', () => {
 
     expect(Object.keys(output.criteria)).toEqual(['task']);
     expect(await listCalls()).toMatchObject([
-      { capability: 'answer.evaluate', provider: 'gemini', userId: learnerId, promptId, attempt: 1, status: 'ok' },
+      { capability: 'answer.evaluate', provider: 'groq', userId: learnerId, promptId, attempt: 1, status: 'ok' },
     ]);
   });
 
@@ -121,15 +121,15 @@ describe('AiGateway with the fake adapter', () => {
 
 describe('AiGateway retries and fallback', () => {
   it('sends the params of the route and estimates the cost', async () => {
-    const { gateway, gemini } = createScriptedGateway([validOutput]);
+    const { gateway, main } = createScriptedGateway([validOutput]);
 
     const { output } = await gateway.run('answer.evaluate', answerInput, { userId: null });
 
     expect(output.criteria).toEqual({ task: 80 });
-    expect(gemini.requests[0]).toMatchObject({ temperature: 0.2, timeoutMs: 30_000, reasoningEffort: 'low' });
-    expect(gemini.requests[0]?.outputSchema).toMatchObject({ type: 'object', additionalProperties: false });
-    // 1000 × 0.30 + 200 × 2.50, per million tokens
-    expect(await listCalls()).toMatchObject([{ costUsdEstimate: 0.0008, inputTokens: 1000, outputTokens: 200 }]);
+    expect(main.requests[0]).toMatchObject({ temperature: 0.2, timeoutMs: 30_000, reasoningEffort: 'low' });
+    expect(main.requests[0]?.outputSchema).toMatchObject({ type: 'object', additionalProperties: false });
+    // 1000 × 0.33 + 200 × 0.71, per million tokens
+    expect(await listCalls()).toMatchObject([{ costUsdEstimate: 0.000472, inputTokens: 1000, outputTokens: 200 }]);
   });
 
   it('fails as unavailable after two retries and one fallback call, all recorded', async () => {
@@ -143,16 +143,16 @@ describe('AiGateway retries and fallback', () => {
 
     await expect(run).rejects.toMatchObject({ status: 503, code: 'ai.unavailable' });
     expect(await listCalls()).toMatchObject([
-      { attempt: 1, provider: 'gemini', isFallback: false, status: 'invalid_output' },
+      { attempt: 1, provider: 'groq', isFallback: false, status: 'invalid_output' },
       {
         attempt: 2,
-        provider: 'gemini',
+        provider: 'groq',
         isFallback: false,
         status: 'invalid_output',
         errorCode: 'invalid_output:strength',
       },
-      { attempt: 3, provider: 'gemini', isFallback: false, errorCode: 'invalid_output:errors.0.category' },
-      { attempt: 4, provider: 'groq', isFallback: true, status: 'error', errorCode: 'http_503' },
+      { attempt: 3, provider: 'groq', isFallback: false, errorCode: 'invalid_output:errors.0.category' },
+      { attempt: 4, provider: 'gemini', isFallback: true, status: 'error', errorCode: 'http_503' },
     ]);
   });
 
@@ -162,8 +162,8 @@ describe('AiGateway retries and fallback', () => {
     await gateway.run('answer.evaluate', answerInput, { userId: null });
 
     expect(await listCalls()).toMatchObject([
-      { attempt: 1, provider: 'gemini', status: 'error', errorCode: 'http_429' },
-      { attempt: 2, provider: 'groq', isFallback: true, status: 'ok' },
+      { attempt: 1, provider: 'groq', status: 'error', errorCode: 'http_429' },
+      { attempt: 2, provider: 'gemini', isFallback: true, status: 'ok' },
     ]);
   });
 
@@ -174,14 +174,14 @@ describe('AiGateway retries and fallback', () => {
   });
 
   it('is unavailable, without calling a provider, when the route is off', async () => {
-    const { gateway, gemini } = createScriptedGateway([validOutput]);
+    const { gateway, main } = createScriptedGateway([validOutput]);
     const evaluateRoute = eq(aiRoutes.capability, 'answer.evaluate');
     await dependencies.database.update(aiRoutes).set({ isEnabled: false }).where(evaluateRoute);
 
     const run = gateway.run('answer.evaluate', answerInput, { userId: null });
 
     await expect(run).rejects.toMatchObject({ code: 'ai.unavailable' });
-    expect(gemini.requests).toEqual([]);
+    expect(main.requests).toEqual([]);
     await dependencies.database.update(aiRoutes).set({ isEnabled: true }).where(evaluateRoute);
   });
 });

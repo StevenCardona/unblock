@@ -43,11 +43,11 @@ export async function seedAiRoutes(database: DatabaseExecutor): Promise<void> {
 function routeSeed(capability: string, callParams: object): NewAiRouteRow {
   return {
     capability,
-    provider: 'gemini',
-    model: 'gemini-3.5-flash-lite',
-    params: { ...callParams, ...geminiFlashLite },
-    fallbackProvider: 'groq',
-    fallbackModel: 'openai/gpt-oss-120b',
-    fallbackParams: { ...callParams, ...groqGptOss },
+    provider: 'groq',
+    model: 'openai/gpt-oss-120b',
+    params: { ...callParams, ...groqGptOss },
+    fallbackProvider: 'gemini',
+    fallbackModel: 'gemini-3.5-flash-lite',
+    fallbackParams: { ...callParams, ...geminiFlashLite },
   };
 }
