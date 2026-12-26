@@ -14,6 +14,19 @@ export const appSettingSeeds: readonly AppSettingSeed[] = [
   rateLimitSeed('reads', 600, 'Requests that read data, per minute'),
   rateLimitSeed('admin', 300, 'Requests of an admin user, per minute'),
   rateLimitSeed('default', 1200, 'Every API request of one IP address, per minute'),
+  // KB 14 §6: technical limits per learner, against abuse
+  {
+    key: 'ai.generation_calls_per_day',
+    value: 120,
+    group: 'ai',
+    description: 'Exercises that AI generates for one learner in 24 hours',
+  },
+  {
+    key: 'ai.evaluation_calls_per_minute',
+    value: 10,
+    group: 'ai',
+    description: 'Answers that AI grades for one learner in one minute',
+  },
 ];
 
 /** Inserts or refreshes every setting. A row that an admin edited, or that is already equal, is not touched. */
