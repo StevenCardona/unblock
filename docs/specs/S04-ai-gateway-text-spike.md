@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Done |
 | Milestone | M0 — Foundation ([roadmap](../context/project/roadmap.md)) |
 | Areas | ai · db · api |
 | Branch | `spec/s04-ai-gateway-text-spike` |
@@ -97,7 +97,7 @@ None. Answered on 2026-12-25: the agent drafts the golden answers; no paid model
 
 ## Close-out
 
-Verified on 2026-12-26; the PR is still to be opened.
+Closed on 2026-12-26. PR: [#4](https://github.com/StevenCardona/unblock/pull/4). [CI](https://github.com/StevenCardona/unblock/actions/runs/51961224336) green.
 
 | AC | Evidence |
 | --- | --- |
