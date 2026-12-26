@@ -67,7 +67,7 @@ apps/api/
       assert-never.ts
     testing/                    test helpers only (excluded from the build)
       create-route-test-app.ts  an app with only the given routes, to test the HTTP layer
-      create-test-database.ts   PGlite + vector extension + migrations
+      create-test-database.ts   copy of the migrated PGlite that prepare-test-database.ts creates once per run
       create-test-dependencies.ts   real database, fakes for AI, storage, queue, email, push; fixed clock
       create-test-session.ts    signed-in session cookie for route tests (auth.md §6)
       test-users.ts             builders for users and profiles

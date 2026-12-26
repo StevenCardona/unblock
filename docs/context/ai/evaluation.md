@@ -13,10 +13,11 @@ How we know an AI capability is good enough, and how a provider or prompt change
 ## 2. The runner
 
 ```bash
-pnpm --filter @unblock/api ai:evaluate -- --capability answer.evaluate --template WRITE_TASK --provider gemini --model <model> [--prompt-version 3]
+pnpm --filter @unblock/api ai:evaluate -- --model <model> [--prompt-version 3]   # WRITE_TASK golden set
+pnpm --filter @unblock/api ai:sample-exercises -- --model <model>               # 12 exercises for human review
 ```
 
-Prints per template: mean absolute error vs humans, max error, invalid-output rate, latency p50/p95, estimated cost per 1 000 calls. From S42 it also writes a row to `ai_evaluations`. Uses real keys from `apps/api/.env`; **never runs in CI**.
+The models that can be measured, with their pace and prices, are in `golden-set/candidate-models.ts`; the other params come from the current route. Prints each score next to the human one, and the mean absolute error vs humans, max error, invalid-output rate, latency p50/p95, estimated cost per 1 000 calls. From S42 it also writes a row to `ai_evaluations`. It makes one call per case, without retries, so the real failure rate is visible. Uses real keys from `apps/api/.env`; **never runs in CI**.
 
 ## 3. Approval thresholds (initial; in `app_settings` from S42)
 
@@ -26,7 +27,7 @@ A provider, model or prompt change for a grading capability is approved when:
 - **no more than 2 points worse** than the current route (KB 14 §5), and
 - invalid-output rate after retries ≤ 1% `[S04 proposes]`.
 
-Generation capabilities are reviewed by sampling: a human checks N generated exercises per template for level fit, correctness and safety `[S04 sets N]`.
+Generation capabilities are reviewed by sampling: a human checks 4 generated exercises per type, at different levels, for level fit, correctness and safety.
 
 ## 4. Spikes
 

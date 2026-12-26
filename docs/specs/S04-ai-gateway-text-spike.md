@@ -18,7 +18,7 @@ The AI Gateway runs `ai.run(capability, input, context)` end to end with validat
 
 **In:**
 
-- `apps/api/src/ai/`: gateway, capability registry, `defineCapability`, adapter interface and registry, fake adapter, Gemini and Groq adapters (structured), prompts repository + renderer, routes repository, `ai_calls` repository, usage limits.
+- `apps/api/src/ai/`: gateway, capability registry, adapter interface and registry, fake adapter, Gemini and Groq adapters (structured), prompts repository + renderer, routes repository, `ai_calls` repository, usage limits.
 - Capabilities `answer.evaluate` and `exercise.generate`: schemas, v1 prompts, measured.
 - Tables `ai_routes`, `prompts`, `ai_calls`; seeds for routes and v1 prompts.
 - Settings: generation calls per day and evaluation calls per minute (KB 14 §6).
@@ -54,31 +54,32 @@ The AI Gateway runs `ai.run(capability, input, context)` end to end with validat
 
 ## Decisions
 
-- Provider SDK vs plain HTTP per adapter: pick the lighter maintained option; note why.
+- Adapters use plain HTTP (`fetch`), no provider SDK: each one needs a single request.
+- Gemini through its Interactions API with `store: false`; its docs call `generateContent` legacy (checked 2026-12-25).
 - No paid model in the spike; one is compared only if the free ones miss the thresholds, with a budget agreed then.
 
 ## Tasks
 
 1. [x] Free-tier limits, prices and data-use terms of Gemini and Groq, checked and dated in KB 14 §2.1.
-2. [ ] UUID v7 ids generated in the app (first tables with a generated id; moved from S03). Tables + migration + seeds (routes, v1 prompts as seed files under `packages/db/src/seeds/prompts/`).
-3. [ ] Gateway pipeline (validate → limits → route → prompt → adapter → validate output → retry/fallback → log) with unit tests on a scripted fake adapter.
-4. [ ] Fake adapter producing schema-valid outputs; `AI_FAKE` flag.
-5. [ ] Gemini and Groq adapters with recorded-response tests.
-6. [ ] Capability definitions (schemas) for `answer.evaluate` and `exercise.generate`.
-7. [ ] Golden-set runner + `WRITE_TASK` cases (team-made, no personal data) + generation sampling script.
+2. [x] UUID v7 ids generated in the app (first tables with a generated id; moved from S03). Tables + migration + seeds (routes, v1 prompts as seed files under `packages/db/src/seeds/prompts/`).
+3. [x] Gateway pipeline (validate → limits → route → prompt → adapter → validate output → retry/fallback → log) with unit tests on a scripted fake adapter.
+4. [x] Fake adapter producing schema-valid outputs; `AI_FAKE` flag.
+5. [x] Gemini and Groq adapters with recorded-response tests.
+6. [x] Capability definitions (schemas) for `answer.evaluate` and `exercise.generate`.
+7. [x] Golden-set runner + `WRITE_TASK` cases (team-made, no personal data) + generation sampling script.
 8. [ ] Run the spike (`gemini-4-hydrogen` allows 20 requests per day: grading and generation on different days): MAE, invalid rate, latency, cost estimate; human review of generations.
 9. [ ] Close-out with results and a recommendation per capability; user decides initial routes for text (part of P-4).
 
 ## Acceptance criteria
 
-- [ ] AC1 — `ai.run('answer.evaluate', …)` with the fake adapter returns a validated output and writes an `ai_calls` row · *verify:* test.
-- [ ] AC2 — Invalid output → 2 retries → fallback → `ai.unavailable`; each provider call logged with its status · *verify:* scripted-adapter test.
-- [ ] AC3 — Per-user limits refuse with `ai.limit_reached`; system calls skip them but are logged · *verify:* test.
-- [ ] AC4 — A missing prompt variable fails rendering; learner text with a fake closing tag is neutralised · *verify:* tests.
+- [x] AC1 — `ai.run('answer.evaluate', …)` with the fake adapter returns a validated output and writes an `ai_calls` row · *verify:* test.
+- [x] AC2 — Invalid output → 2 retries → fallback → `ai.unavailable`; each provider call logged with its status · *verify:* scripted-adapter test.
+- [x] AC3 — Per-user limits refuse with `ai.limit_reached`; system calls skip them but are logged · *verify:* test.
+- [x] AC4 — A missing prompt variable fails rendering; learner text with a fake closing tag is neutralised · *verify:* tests.
 - [ ] AC5 — The runner prints MAE, max error, invalid rate, p50/p95 and cost · *verify:* run output in close-out.
 - [ ] AC6 — Spike results for `answer.evaluate` and `exercise.generate` recorded with dates; limits and prices dated in KB 14 · *verify:* close-out + KB diff.
-- [ ] AC7 — The API refuses to start with `AI_FAKE=true` in production · *verify:* test.
-- [ ] AC8 — No provider SDK import outside `ai/adapters/` · *verify:* lint rule.
+- [x] AC7 — The API refuses to start with `AI_FAKE=true` in production · *verify:* test.
+- [x] AC8 — No provider SDK import outside `ai/adapters/` · *verify:* lint rule.
 
 ## Docs to update
 
