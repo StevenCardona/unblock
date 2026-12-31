@@ -1,0 +1,22 @@
+# Project — pending items
+
+Work that is on hold because it waits for something outside the code. This file only says what is missing and what it blocks; the detail lives in the linked document. Remove a row when it is solved. Accounts and keys by spec: [`roadmap.md`](roadmap.md) §4.
+
+Updated 2026-12-31.
+
+| Pending | Who provides it | Blocks | Detail |
+| --- | --- | --- | --- |
+| **S05 — Speech spike, whole spec:** Azure Speech resource and region, R2 dev bucket, voice recordings from Chrome and Safari | The user | S16, and through it S17–S37, S39, S41, S42 and S44–S47; closing P-4 and milestone M0 | [S05](../../specs/S05-speech-spike.md) |
+| Choose between Cloudflare R2 and the Neon bucket `uploads` declared in `neon.ts` | The user, with a proposal from the agent | S05 | [S03](../../specs/S03-database-settings-worker.md#follow-ups), D-23 |
+| A person who knows the English levels scores the 20 `WRITE_TASK` reference answers | The user finds the person | Grading real learners with AI | [S04](../../specs/S04-ai-gateway-text-spike.md#follow-ups), D-74 |
+| Paid AI plan, and confirmation of whether Groq trains with the texts it receives | The user | Real learners using AI | [S04](../../specs/S04-ai-gateway-text-spike.md#follow-ups), [KB 14 §2.1](../knowledge-base/14-ia.md) |
+
+## What goes on without AI
+
+S06, S08, S09 and S10–S15, in that order (D-76). None of them calls an AI provider. The API also starts without AI keys when `AI_FAKE=true` ([`../ai/gateway.md`](../ai/gateway.md) §6).
+
+## How to resume S05
+
+1. The user creates the Azure Speech resource and the bucket, and writes the keys in the env file of `apps/api`.
+2. Answer the open questions of S05 (who records the voices, Azure region) and move it to `Ready`.
+3. Do S05 before S16. If it is still blocked when S15 closes, decide the next spec with the user; S38, S40 and S43 (admin) do not need AI.

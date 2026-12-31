@@ -21,6 +21,8 @@ Milestones of the MVP and the specs inside each. The spec list and statuses live
 
 Order is risk first: AI spikes (M0) and brand + wireframes (M1) are validated before the features that depend on them. The order changes only with the user's OK.
 
+S05 is postponed until before S16 (D-76), so M0 stays open while M1 and M2 go on: [`pending.md`](pending.md).
+
 ## 2. MVP exit criteria (from KB, D-29)
 
 The MVP is done when, in production:
@@ -39,7 +41,7 @@ Phase 2 items live in the backlog of [`../../specs/README.md`](../../specs/READM
 
 ## 4. What the user provides, and when
 
-Accounts, keys and decisions only the user can give, by the spec that first needs them. A spec does not start while its rows are open. Updated 2026-12-25.
+Accounts, keys and decisions only the user can give, by the spec that first needs them. A spec does not start while its rows are open. Updated 2026-12-31.
 
 | Needed by | Item | Status |
 | --- | --- | --- |
@@ -49,10 +51,10 @@ Accounts, keys and decisions only the user can give, by the spec that first need
 | **S01** | Review S01 together and move it to `Ready` | Open |
 | S03 | Neon project with a `dev` branch (created 2026-12-25); the user writes the connection strings in the env files of `packages/db` and `apps/api` | Done |
 | S04 | Gemini and Groq API keys in the env file of `apps/api` | Done |
-| S05 | Azure Speech resource (region chosen with the user) and an R2 dev bucket | Open |
+| S05 | Azure Speech resource (region chosen with the user) and an R2 dev bucket | Postponed (D-76) |
 | S06 close | Name availability (domain, handles, SIC classes 41 and 9/42); the 10 guides (P-2); who makes illustrations and Rive animations; budget for domain and trademark | Open |
 | S07 close | Placement full screen and Study sub-routes as drawn (D-63); S07 `Done` | Done |
 | S08 | S06 `Done` (S07 is done); first UI spec | Open |
 | S10 | Google OAuth client for localhost | Open |
 
-M0 (S01–S05) does not depend on S06, so it starts while S06 closes in parallel; S08 waits for S06.
+S08 waits for S06, not for S05.
