@@ -49,8 +49,8 @@ Cada mundo tiene una **guía**: un personaje 2D con nombre, rol de trabajo y per
 
 - Los textos de la guía se generan con el **perfil de comunicación** del usuario (ver [`07-personalizacion.md`](07-personalizacion.md) §6) a partir de **frases base** por momento, editables en el panel. Siempre cortos (máximo 2 frases).
 - La guía habla en el idioma de la interfaz.
-- Roles sugeridos por mundo: 1 HR / Onboarding buddy · 2 Scrum Master · 3 QA Lead · 4 Team Lead · 5 Senior Developer · 6 Client / Product Owner · 7 Product Manager · 8 Engineering Manager · 9 SRE / On-call Lead · 10 Recruiter.
-- **Nombres, ilustraciones y personalidades: pendiente (P-2)**, se definen con la marca en S06. Deben ser diversos (género, origen, acentos en los audios de su mundo).
+- Guía y rol por mundo: 1 Maya, HR / Onboarding buddy · 2 Tom, Scrum Master · 3 Priya, QA Lead · 4 Daniel, Team Lead · 5 Kenji, Senior Developer · 6 Amara, Client / Product Owner · 7 Lena, Product Manager · 8 Marcus, Engineering Manager · 9 Chloe, SRE / On-call Lead · 10 Omar, Recruiter.
+- Cada guía **conserva su nombre en todas las temporadas**. Apariencia y personalidad: [`../../design/guides.md`](../../design/guides.md) (aprobadas el 2026-12-31). Los acentos de los audios de cada mundo deben corresponder con su guía.
 
 ## 4. Anatomía de un paso
 

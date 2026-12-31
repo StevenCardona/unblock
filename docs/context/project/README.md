@@ -47,7 +47,7 @@ Idea ─► KB (product truth, Spanish) ─► spec Draft ─► review together
 | R-2 | Free tiers shrink or disappear | Cost or blocked features | Capabilities + adapters, dated checks, cost dashboard, budget alerts | S04, S44 |
 | R-3 | Safari/iPhone audio and push differences | Broken speaking or reminders on iPhone | Format detection, transcoding decision in S05, iPhone install guide, real-device tests | S05, S20, S34 |
 | R-4 | Scope creep in a large product | Never launching | Golden rule, small specs, phase 2 backlog, MVP exit criteria | All |
-| R-5 | Brand name not available (domain, trademark) | Rework of assets | Decide in S06 before building UI | S06 |
+| R-5 | Brand name not available (domain, trademark) | Rework of assets | Accepted on 2026-12-31: the UI is built with a provisional name, decided before buying a domain or publishing (D-77) | S47 |
 | R-6 | Personal data or voice leak | Legal and trust damage | Security baseline, least data to AI, private bucket, reviews S46 | S46 |
 | R-7 | Content volume (worlds, stages, concepts) | Empty product | AI drafts + admin approval, seeds per world, content plan in S15/S40 | S15, S40, S41 |
 | R-8 | Learner retention | No habit formed | Daily plan, streaks, notifications ladder, metrics in the dashboard | S24, S27, S33, S44 |

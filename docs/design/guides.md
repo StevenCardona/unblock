@@ -1,6 +1,6 @@
-# World guides — provisional proposal
+# World guides
 
-Status: **provisional** — names, looks and personalities are a proposal for review. P-2 stays open until the user approves them in S06 ([KB 06 §3](../context/knowledge-base/06-curriculo-y-mundos.md)).
+Status: **approved by the user** on 2026-12-31 (P-2 closed, D-77). Each guide keeps the same name in every season. Product rules: [KB 06 §3](../context/knowledge-base/06-curriculo-y-mundos.md).
 
 What is fixed by the KB: one guide per world, the role per world, text only (bubbles, no voice), at most 2 sentences, base lines per moment editable in the admin panel, diverse in gender, origin and the accents of the audios of their world.
 
@@ -17,9 +17,6 @@ What is fixed by the KB: one guide per world, the role per world, text only (bub
 | 9 | Incidents | SRE / On-call Lead | Chloe | Woman, auburn hair, pink top | Cool under pressure; facts first, blame never |
 | 10 | Job Interview | Recruiter | Omar | Man, short beard, lime shirt | Friendly but probing; listens for structure (STAR) |
 
-Files: [`assets/guides/`](assets/guides/) (`01-maya.svg` … `10-omar.svg`, 200×200). They are placeholders drawn in the wireframes' flat style. The final art is made from [`prompts.md`](prompts.md) §5.
+Files: [`assets/guides/`](assets/guides/) (`01-maya.svg` … `10-omar.svg`, 200×200). The product is built with them; the final art replaces them later in the same files, from [`prompts.md`](prompts.md) §5.
 
-To decide with the user:
-
-- Approve or change names and looks (gender 5/5 today; origins should cover the accents planned for each world's audio).
-- Whether guides keep the same name across seasons (spiral curriculum: the same 10 worlds repeat per level) — proposal: yes.
+The accents of each world's audio must match the origin of its guide; the voices are chosen with S05.

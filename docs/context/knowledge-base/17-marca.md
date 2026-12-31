@@ -2,7 +2,7 @@
 
 [← Directorio](README.md) · Visual: [`../../design/DESIGN.md`](../../design/DESIGN.md)
 
-Estado: **nombre y logo decididos** por el usuario el 2026-12-25 (D-60): **Unblock**, con el logo de los wireframes. Falta verificar la disponibilidad (dominio, redes, marca ante la SIC) antes del lanzamiento; se hace en S06.
+Estado: el producto se construye como **Unblock**, con el logo de los wireframes (D-60). El nombre sigue siendo **provisional** hasta resolver su disponibilidad (dominio, redes, marca), y eso se decide antes de comprar un dominio o publicar (D-77, P-1).
 
 ## 1. Nombre: **Unblock**
 
@@ -32,15 +32,34 @@ Lema posible: *"Desbloquea tu inglés."* / *"Unblock your English."*
 | Juego y progreso | Level Up English, Questy, Fluency Quest |
 | Trabajo remoto | Remote Ready, Ready to Ship |
 
-Ninguno ha sido verificado legalmente ni en dominios, tampoco Unblock (ver §4).
+Ninguno tiene su disponibilidad resuelta, tampoco Unblock (ver §6).
 
-## 4. Lo que falta definir (en S06)
+## 4. Personalidad
 
-1. ~~Nombre definitivo~~ (Unblock) + **verificación de disponibilidad** (pendiente).
-2. Personalidad de marca (3 adjetivos; propuesta: cercana, retadora, optimista).
-3. ~~Logo (símbolo + wordmark) y favicon~~ (hechos: [`../../design/assets/logo/`](../../design/assets/logo/)) · íconos de la PWA (192, 512, maskable) pendientes.
-4. Paleta, tipografía, radios, sombras y tokens de diseño.
-5. **Estilo de ilustración** del mundo, el avatar y las guías: flat, pixel art, chibi o isométrico 2D.
-6. Diseño de las 10 guías (nombre, rol, apariencia, personalidad).
-7. Estilo de las celebraciones y animaciones (Rive).
-8. Voz de la marca en textos: ejemplos de "así sí / así no" ([`16-interfaz-y-copy.md`](16-interfaz-y-copy.md) §7).
+| Adjetivo | Qué significa | Hasta dónde |
+| --- | --- | --- |
+| **Cercana** | Habla de "tú", como un buen compañero de equipo que ya pasó por ahí | Nunca confianzuda, burlona ni infantil |
+| **Retadora** | Propone el siguiente paso y cree que puedes con él | Nunca regaña, compara ni presiona |
+| **Optimista** | Muestra lo que ya lograste y qué sigue | Nunca exagera ni miente sobre el progreso |
+
+## 5. Voz: así sí / así no
+
+El tono general está en [`01-producto-y-usuarios.md`](01-producto-y-usuarios.md) §6 y los ejemplos de pantallas en [`16-interfaz-y-copy.md`](16-interfaz-y-copy.md) §7. Aquí, uno o más por cada adjetivo:
+
+| Rasgo | ✅ Así | ❌ Así no |
+| --- | --- | --- |
+| Cercana | "¿Listo para tu daily de mañana? Practiquémoslo." | "Estimado usuario, inicie su lección." |
+| Cercana | "Tu micrófono está apagado. Actívalo y seguimos." | "Permiso denegado: NotAllowedError." |
+| Retadora | "Ya dominas el pasado. Ahora cuéntalo sin leer." | "Este ejercicio es muy difícil, ten cuidado." |
+| Retadora | "Te faltan 2 pasos para el reto final." | "Vas atrasado." |
+| Optimista | "Hoy hablaste 4 minutos en inglés." | "¡Ya eres casi nativo!" |
+| Optimista | "Este error salió 3 veces. Vamos por él." | "Sigues fallando en lo mismo." |
+
+En inglés, igual de corto y directo: *"Ready for tomorrow's standup? Let's practice."*
+
+## 6. Lo que falta
+
+1. **Disponibilidad del nombre** (P-1): dominio, usuarios en redes y marca (en Colombia ante la SIC, clases 41 y 9/42). Si el nombre cambia, también cambian el logo, los íconos y los textos.
+2. **Arte final** de guías, mundos y avatar: se construye con los SVG actuales y el arte final los reemplaza después, en los mismos archivos ([`../../design/prompts.md`](../../design/prompts.md)).
+
+Resuelto en S06: logo e íconos, tokens, estilo de ilustración, guías, dirección de celebraciones y solo tema claro en el MVP. Está en [`../../design/DESIGN.md`](../../design/DESIGN.md).
