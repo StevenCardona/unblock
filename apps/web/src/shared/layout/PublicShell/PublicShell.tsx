@@ -25,7 +25,7 @@ export function PublicShell({ children }: PublicShellProps) {
     <>
       <SkipLink />
       <header className="sticky top-0 z-20 flex items-center justify-between gap-4 bg-night px-4 py-3 md:px-8">
-        <Link href={buildPublicPath(locale, '/')}>
+        <Link href={buildPublicPath(locale, '/')} className="inline-flex min-h-tap items-center">
           <Image src="/logo/wordmark-light.svg" alt={siteConfig.brand} width={150} height={43} preload />
         </Link>
         <div className="flex items-center gap-3">

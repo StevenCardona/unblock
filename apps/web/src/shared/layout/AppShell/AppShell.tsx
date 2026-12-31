@@ -20,7 +20,7 @@ export function AppShell({ topBarEnd, children }: AppShellProps) {
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
       <header className="sticky top-0 z-20 flex h-topbar items-center gap-6 bg-night px-4 lg:px-8">
-        <Link href={routes.map()}>
+        <Link href={routes.map()} className="inline-flex min-h-tap items-center">
           <Image src="/logo/wordmark-light.svg" alt={siteConfig.brand} width={126} height={36} preload />
         </Link>
         <MainNavigation placement="topBar" />

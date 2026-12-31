@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import { buildPrivateMetadata } from '@/shared/seo/buildMetadata';
+import { buildMetadata } from '@/shared/seo/buildMetadata';
 
 export function generateMetadata(): Promise<Metadata> {
-  return buildPrivateMetadata('map.metaTitle');
+  return buildMetadata({ titleKey: 'map.metaTitle', indexable: false });
 }
 
 /** Empty page to see the shell while developing; S15 builds the map. */

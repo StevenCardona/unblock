@@ -10,7 +10,7 @@ export function LanguageSwitch() {
   const translate = useTranslations('common.language');
 
   return (
-    <nav aria-label={translate('label')} className="flex gap-0.5 rounded-pill bg-white/10 p-1">
+    <nav aria-label={translate('label')} className="flex gap-0.5 rounded-pill bg-white/10 px-1">
       {routing.locales.map((locale) => {
         const isCurrent = locale === currentLocale;
 
@@ -23,7 +23,7 @@ export function LanguageSwitch() {
             aria-label={translate(locale)}
             aria-current={isCurrent ? 'page' : undefined}
             className={cn(
-              'inline-flex min-h-9 min-w-tap items-center justify-center rounded-pill text-small font-semibold uppercase',
+              'inline-flex min-h-tap min-w-tap items-center justify-center rounded-pill text-small font-semibold uppercase',
               isCurrent ? 'bg-card text-ink' : 'text-night-text hover:bg-white/10',
             )}
           >

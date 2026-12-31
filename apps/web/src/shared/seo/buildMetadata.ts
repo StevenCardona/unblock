@@ -9,7 +9,8 @@ import { siteConfig } from './siteConfig';
 
 type MessageKey = MessageKeys<Messages, NestedKeyOf<Messages>>;
 
-type PublicPageSeo = {
+type PublicPage = {
+  indexable?: true;
   locale: AppLocale;
   titleKey: MessageKey;
   descriptionKey: MessageKey;
@@ -17,10 +18,21 @@ type PublicPageSeo = {
   path: string;
 };
 
-/** Metadata of an indexable page (seo.md §3). */
-export async function buildPublicMetadata(page: PublicPageSeo): Promise<Metadata> {
+type PrivatePage = {
+  indexable: false;
+  titleKey: MessageKey;
+};
+
+/** The only builder of page metadata (seo.md §3). */
+export async function buildMetadata(page: PublicPage | PrivatePage): Promise<Metadata> {
+  if (page.indexable === false) {
+    const translate = await getTranslations();
+
+    return { title: buildTitle(translate(page.titleKey)), robots: { index: false, follow: false } };
+  }
+
   const translate = await getTranslations({ locale: page.locale });
-  const title = `${translate(page.titleKey)} · ${siteConfig.brand}`;
+  const title = buildTitle(translate(page.titleKey));
   const description = translate(page.descriptionKey);
   const languages = buildLanguageAlternates(page.path);
   const canonical = languages[page.locale] ?? siteConfig.url.href;
@@ -42,12 +54,6 @@ export async function buildPublicMetadata(page: PublicPageSeo): Promise<Metadata
   };
 }
 
-/** Metadata of a page that search engines must not show. */
-export async function buildPrivateMetadata(titleKey: MessageKey): Promise<Metadata> {
-  const translate = await getTranslations();
-
-  return {
-    title: `${translate(titleKey)} · ${siteConfig.brand}`,
-    robots: { index: false, follow: false },
-  };
+function buildTitle(pageTitle: string): string {
+  return `${pageTitle} · ${siteConfig.brand}`;
 }

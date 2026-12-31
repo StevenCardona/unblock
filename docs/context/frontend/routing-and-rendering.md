@@ -36,9 +36,9 @@ src/app/
       play/stage/[stageId]/page.tsx  play/review/page.tsx  placement/page.tsx
 ```
 
-- `[locale]` accepts only `es` and `en` (`generateStaticParams` + `dynamicParams = false`; anything else → 404). Spanish has no prefix (`/`), English is `/en` ([`i18n.md`](i18n.md) §2). Static product paths (`/map`) always win over the dynamic `[locale]` segment.
+- `[locale]` accepts only `es` and `en`. Cache Components does not allow `dynamicParams = false`, so every page and `generateMetadata` under `[locale]` reads the language with `getPublicLocale()`, which answers `notFound()` for anything else (`/foo` → `[locale]/not-found.tsx`, in Spanish). Spanish has no prefix (`/`), English is `/en` ([`i18n.md`](i18n.md) §2). Static product paths (`/map`) always win over the dynamic `[locale]` segment.
 - Moving between the two root layouts is a full page load (Next.js rule). It happens only at sign-in/sign-out and when opening a legal page, which is acceptable.
-- `global-not-found.tsx` covers unknown URLs across both root layouts; its exact API is checked in S08 against the Next.js version.
+- `global-not-found.tsx` covers the URLs that match no route (`/en/foo`). It has no root layout, so it draws the whole document and imports its own styles and fonts. Still an experimental flag in Next.js 16.5 (`experimental.globalNotFound`).
 - Links and redirects use the builders of `shared/constants/routes.ts` (`routes.world(worldKey)`), never hand-written paths; `typedRoutes` catches broken paths at build time.
 
 ## 2. What a `page.tsx` contains
@@ -60,7 +60,7 @@ Product page — prefetch + hydrate a client screen:
 export async function generateMetadata({ params }: WorldPageProps): Promise<Metadata> {
   const { worldKey } = worldParamsSchema.parse(await params);
 
-  return buildMetadata({ titleKey: 'map.world.metaTitle', titleValues: { worldKey }, path: routes.world(worldKey), indexable: false });
+  return buildMetadata({ titleKey: 'map.world.metaTitle', titleValues: { worldKey }, indexable: false });
 }
 
 export default async function WorldPage({ params }: WorldPageProps) {
@@ -86,22 +86,24 @@ Public page — server-rendered, cached, composed of server sections:
 
 ```tsx
 // src/app/[locale]/page.tsx
-export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
-  const { locale } = await params;
-
-  return buildMetadata({ locale, titleKey: 'marketing.welcome.metaTitle', descriptionKey: 'marketing.welcome.metaDescription', path: '/' });
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata({
+    locale: await getPublicLocale(),
+    titleKey: 'marketing.welcome.metaTitle',
+    descriptionKey: 'marketing.welcome.metaDescription',
+    path: '/',
+  });
 }
 
-export default async function WelcomePage({ params }: LocalePageProps) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+export default async function WelcomePage() {
+  await getPublicLocale();
 
   return (
     <>
       <WelcomeHero />
       <WelcomeHighlights />
       <WelcomeFaq />
-      <JsonLd value={buildWelcomeStructuredData(locale)} />
+      <WelcomeStructuredData />
     </>
   );
 }
@@ -122,7 +124,10 @@ What to prefetch: only the queries needed **above the fold** of the screen (the 
 - `cacheComponents: true` in `next.config.ts` (D-54). Public pages and their data are cached with `'use cache'` + `cacheLife` (e.g. legal documents: `days`); product pages are dynamic per user (cookies) and wrapped in `Suspense`.
 - Server prefetch of private data is never cached across users.
 - React Query on the client keeps its own cache (`staleTime` 30 s defaults, [`data-and-state.md`](data-and-state.md) §3).
-- S08 verifies Cache Components with next-intl and Serwist; if one of them blocks it, S08 records the gap and the decision row is updated.
+- `partialPrefetching: true` goes with it, as Next.js 16.5 recommends for new apps.
+- The product root layout and `global-not-found.tsx` read the language from the visitor's cookie, so they export `instant = false`: they render per request and cannot be prerendered (D-78).
+- Next.js sends the shell of a product page before the page runs, so a `notFound()` there shows the right screen and `noindex` but answers 200, not 404. Unknown URLs do answer 404.
+- Cache Components with Serwist is checked in S09.
 
 ## 5. Loading, errors and not found
 

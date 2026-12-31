@@ -23,7 +23,7 @@ Unblock runs in production: a host chosen against the written requirements, prod
 - Domains: web, admin, API host; HTTPS; same-origin `/api` rewrites.
 - Secrets in the host's secret store per service; none in the repo.
 - Deploy workflow (GitHub Actions on tag or `main`): build once → migrations with the direct URL → api + worker → web + admin → smoke check (`/health`, sign-in page, a public page); rollback by redeploying the previous build.
-- Sentry in the API and the worker (moved from S02, D-68): init after the env, off without `SENTRY_DSN`, `beforeSend` scrubs personal data, flushed on shutdown.
+- Sentry in the API, the worker (moved from S02, D-68) and the web (moved from S08, D-79): init after the env, off without `SENTRY_DSN`, `beforeSend` scrubs personal data, flushed on shutdown.
 - Monitoring: uptime check on `/health` and the web home, Sentry alerts, AI cost alert (daily cost over a threshold from `ai_calls`), worker job failure alert, log retention 30 days.
 - Restore drill: Neon point-in-time restore to a temporary branch, verify, delete; documented in `operations.md`.
 - Release `v0.1.0`: release PR `dev → main`, tag, CHANGELOG section, release notes (`writing-changelogs` skill).
@@ -51,7 +51,7 @@ No product changes. Files: deploy workflow in `.github/workflows/`, host config 
 2. [ ] Production resources created with the user's OK; secrets stored; `production` password different from `dev`; the migration guard accepts the production host only from the deploy workflow (D-70).
 3. [ ] Domains, HTTPS, rewrites, email DNS.
 4. [ ] Deploy workflow + rollback rehearsal.
-5. [ ] Sentry in api and worker; monitoring and alerts.
+5. [ ] Sentry in api, worker and web; monitoring and alerts.
 6. [ ] Restore drill.
 7. [ ] Release `v0.1.0` (PR, tag, notes) with the user's approval.
 8. [ ] Close-out.

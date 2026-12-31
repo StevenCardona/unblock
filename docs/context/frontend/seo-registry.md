@@ -8,7 +8,7 @@ Columns: **Index** = indexable · **Locales** = URL locales (public) or `profile
 
 | Route | Index | Locales | Title key | Description key | OG | JSON-LD | Sitemap | Spec | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` · `/en` | yes | es, en | `marketing.welcome.metaTitle` | `marketing.welcome.metaDescription` | generated | `Organization`, `WebSite` | yes · 1.0 | S08 (base), S11 (final copy) | planned |
+| `/` · `/en` | yes | es, en | `marketing.welcome.metaTitle` | `marketing.welcome.metaDescription` | generated | `Organization`, `WebSite` | yes · 1.0 | S08 (base), S11 (final copy) | built |
 | `/terms` · `/en/terms` | yes | es, en | `marketing.legal.termsTitle` | `marketing.legal.termsDescription` | default | `WebPage` | yes · 0.3 | S11 | planned |
 | `/privacy` · `/en/privacy` | yes | es, en | `marketing.legal.privacyTitle` | `marketing.legal.privacyDescription` | default | `WebPage` | yes · 0.3 | S11 | planned |
 

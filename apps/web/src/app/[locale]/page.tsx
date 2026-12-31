@@ -8,10 +8,10 @@ import { WelcomeHighlights } from '@/modules/marketing/components/WelcomeHighlig
 import { WelcomeHowItWorks } from '@/modules/marketing/components/WelcomeHowItWorks';
 import { WelcomeStructuredData } from '@/modules/marketing/components/WelcomeStructuredData';
 import { WelcomeWorlds } from '@/modules/marketing/components/WelcomeWorlds';
-import { buildPublicMetadata } from '@/shared/seo/buildMetadata';
+import { buildMetadata } from '@/shared/seo/buildMetadata';
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildPublicMetadata({
+  return buildMetadata({
     locale: await getPublicLocale(),
     titleKey: 'marketing.welcome.metaTitle',
     descriptionKey: 'marketing.welcome.metaDescription',

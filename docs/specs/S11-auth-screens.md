@@ -18,6 +18,7 @@ A visitor lands on the welcome page, continues with Google (the most visible opt
 
 **In:**
 
+- User menu in the slot of the app's top bar (`AppShell`, built in S08) with the sign-out action; the small banner on `/` that suggests `/en` to an English browser (i18n.md §1).
 - Final welcome copy and CTAs ("Continuar con Google" first, "Crear cuenta con correo", "Ya tengo cuenta").
 - Screens: sign-up, verify email, sign-in, second factor (email code; TOTP and recovery-code links shown only when the account has TOTP), forgot password (email → code → new password), sign-out action.
 - Legal pages `/terms`, `/privacy` (and `/en/...`) rendering the current legal documents from the API, cached.
