@@ -25,6 +25,13 @@
       "description": "The link may have changed. Your path is still on the map.",
       "goToMap": "Go to the map",
       "goToHome": "Go to the home page"
+    },
+    "offline": {
+      "metaTitle": "No connection",
+      "title": "No connection",
+      "description": "You need internet to practise. Your progress is saved up to your last exercise.",
+      "retry": "Try again",
+      "note": "We'll come back on our own when you're online."
     }
   },
   "errors": {
@@ -173,6 +180,28 @@
         "title": "Unblock your English.",
         "description": "Your first stage takes less than 5 minutes.",
         "start": "Start for free"
+      }
+    }
+  },
+  "notifications": {
+    "install": {
+      "title": "Install {brand}",
+      "description": "Open it in one tap, like any app, and get your reminders.",
+      "dismiss": "Not now",
+      "install": "Install"
+    },
+    "iosInstall": {
+      "share": {
+        "title": "Tap Share",
+        "description": "In the Safari bar"
+      },
+      "add": {
+        "title": "\"Add to Home Screen\"",
+        "description": "Scroll down the menu"
+      },
+      "open": {
+        "title": "Open {brand}",
+        "description": "From the new icon"
       }
     }
   }

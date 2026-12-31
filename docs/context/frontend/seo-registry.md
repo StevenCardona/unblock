@@ -45,7 +45,7 @@ Columns: **Index** = indexable · **Locales** = URL locales (public) or `profile
 | `/profile` | `profile.metaTitle` | S35 | planned |
 | `/profile/settings` | `settings.metaTitle` | S34–S36 | planned |
 | `/profile/achievements` | `gamification.achievements.metaTitle` | S28 | planned |
-| `/offline` | `common.offline.metaTitle` | S09 | planned |
+| `/offline` | `common.offline.metaTitle` | S09 | built |
 
 ## Candidates (phase 2, need the user's OK)
 

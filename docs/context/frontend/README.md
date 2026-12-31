@@ -43,7 +43,7 @@ Also: code rules [`../engineering/`](../engineering/README.md) · visual system 
 | i18n | **next-intl** | App Router native, server + client, typed messages, locale routing for public pages | i18next (more setup for RSC) |
 | UI | Tailwind CSS v4 + **shadcn/ui** + lucide-react | Owned component code themed with our tokens; accessible Radix primitives | MUI/Chakra (fight the brand, heavier) |
 | Animation | Motion (Framer Motion) · Rive (avatar, guides, celebrations) | Declarative UI motion; Rive for game-like interactive art | Lottie (no interactivity state machines) |
-| PWA | **Serwist** (`@serwist/next`) | Maintained successor of next-pwa; precaching, push handlers | next-pwa (unmaintained) |
+| PWA | **Own service worker** (`public/sw.js`) | Without offline data it is a short file, and it works with any bundler (D-80) | Serwist (its Turbopack route fixes options that Cache Components rejects), next-pwa (unmaintained) |
 | Auth client | Better Auth React client | Same library as the API | — |
 | Analytics / errors | posthog-js (masked) · @sentry/nextjs | D-25 | — |
 | Tests | Vitest + Testing Library · Playwright | [`../engineering/testing.md`](../engineering/testing.md) | Jest (slower, ESM friction) |

@@ -1,10 +1,11 @@
 import { env } from '@/env';
+import { brandName } from '@/shared/constants/brandName';
 
 const siteUrl = new URL(env.NEXT_PUBLIC_SITE_URL);
 
-/** The only place that names the product, whose name is still provisional (D-77). */
+/** Server only: it reads the environment. Browser code takes the name from `brandName`. */
 export const siteConfig = {
-  brand: 'Unblock',
+  brand: brandName,
   url: siteUrl,
   // Crawlers may only enter the published site
   isPublished: siteUrl.hostname !== 'localhost',
