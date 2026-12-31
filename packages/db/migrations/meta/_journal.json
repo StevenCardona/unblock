@@ -15,6 +15,13 @@
       "when": 1798242924128,
       "tag": "0001_s04-ai-gateway",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798746925721,
+      "tag": "0002_s10-accounts-api",
+      "breakpoints": true
     }
   ]
 }

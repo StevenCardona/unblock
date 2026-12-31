@@ -27,6 +27,16 @@ export const appSettingSeeds: readonly AppSettingSeed[] = [
     group: 'ai',
     description: 'Answers that AI grades for one learner in one minute',
   },
+  // KB 02 §2.2, §3 and §6
+  authSeed('password_min_length', 10, 'Characters a password needs at least'),
+  authSeed('code_length', 6, 'Digits of the codes sent by email'),
+  authSeed('code_expiry_minutes', 10, 'Minutes a code sent by email is valid'),
+  authSeed('code_max_attempts', 5, 'Wrong tries before a code stops working'),
+  authSeed('code_resend_seconds', 60, 'Seconds before another code can be sent to the same person'),
+  authSeed('lockout_max_failures', 5, 'Wrong passwords or codes in a row that lock an email'),
+  authSeed('lockout_minutes', 15, 'Minutes an email stays locked'),
+  authSeed('session_days', 30, 'Days a session lasts without being used'),
+  authSeed('trusted_device_days', 30, 'Days a remembered device signs in without a code'),
 ];
 
 /** Inserts or refreshes every setting. A row that an admin edited, or that is already equal, is not touched. */
@@ -46,6 +56,10 @@ export async function seedAppSettings(database: DatabaseExecutor): Promise<void>
         and (${appSettings.value}, ${appSettings.group}, ${appSettings.description})
           is distinct from (excluded.value, excluded."group", excluded.description)`,
     });
+}
+
+function authSeed(name: string, value: number, description: string): AppSettingSeed {
+  return { key: `auth.${name}`, value, group: 'auth', description };
 }
 
 function rateLimitSeed(policy: string, max: number, description: string): AppSettingSeed {
