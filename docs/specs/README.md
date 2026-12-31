@@ -33,6 +33,8 @@ M9 Launch            S45 ─► S46 ─► S47
 
 Risk first: AI spikes (S04, S05) and brand + wireframes (S06, S07) are validated before the features that depend on them.
 
+**S05 is postponed** (D-76): work goes on with S06, S08, S09 and S10–S15, and S05 is done before S16. What it waits for: [`pending.md`](../context/project/pending.md).
+
 ## Status
 
 Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`packages/contracts`) · **web** (`apps/web`) · **admin** (`apps/admin`) · **ai** (AI Gateway) · **repo** (tooling, CI, e2e) · **design** · **docs**.

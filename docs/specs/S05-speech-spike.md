@@ -10,6 +10,8 @@
 | Product (KB) | KB 14 §2, §4; KB 05 §2, §5; KB 13 §3–§4 |
 | Read first | [`ai/speech.md`](../context/ai/speech.md), [`ai/evaluation.md`](../context/ai/evaluation.md), [`backend/integrations.md`](../context/backend/integrations.md) §1 |
 
+> Postponed on 2026-12-31 (D-76); done before S16. What it waits for: [`pending.md`](../context/project/pending.md).
+
 ## Goal
 
 The speech operations work through the gateway — transcribe, assess pronunciation, synthesize — and are measured with real recordings from Chrome and Safari. We know the formats each provider accepts, the latency, the real free limits and the quality, and the initial providers per capability are decided (closes P-4).

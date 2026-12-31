@@ -6,6 +6,7 @@ The non-code side: how work is planned, decided, tracked and taken to launch. Co
 | --- | --- |
 | This file | Roles, the work cycle, cadence, risks |
 | [`roadmap.md`](roadmap.md) | Milestones, which specs belong to each, MVP exit criteria |
+| [`pending.md`](pending.md) | Work on hold: what it waits for, what it blocks, how to resume it |
 | [`saas-readiness.md`](saas-readiness.md) | Everything a real SaaS needs (billing, legal, support, monitoring…), its status and the spec that covers it |
 | [`operations.md`](operations.md) | Runbooks: incidents, backups, provider outages, cost spikes, secret rotation |
 | [`diagrams.md`](diagrams.md) | System diagrams (Mermaid): context, containers, request flow, grading, spec cycle |
