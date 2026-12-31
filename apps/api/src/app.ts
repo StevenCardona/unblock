@@ -5,6 +5,9 @@ import helmet, { type HelmetOptions } from 'helmet';
 import type { AppDependencies } from '@/dependencies';
 import type { Env } from '@/env';
 import { createHealthRouter } from '@/health.routes';
+import { createAuthRouter } from '@/modules/auth/auth.routes';
+import { createPrivacyRouter } from '@/modules/privacy/privacy.routes';
+import { createProfileRouter } from '@/modules/profile/profile.routes';
 import { generateOpenApiDocument } from '@/openapi';
 import { errorHandler } from '@/shared/http/error-handler';
 import { rejectWhileDraining } from '@/shared/http/graceful-shutdown';
@@ -29,9 +32,13 @@ export function buildApp(dependencies: AppDependencies, env: Env): Express {
   app.use(helmet(helmetOptions));
   app.use(rejectWhileDraining(dependencies.serverState));
   app.use(createHealthRouter(dependencies, packageJson.version));
-  // S10 mounts Better Auth here, before express.json(): it reads the raw body itself
   app.use(express.json({ limit: '256kb' }));
   app.use('/api', dependencies.rateLimitPolicies.default);
+
+  app.locals.readActor = (request, response) => dependencies.auth.readActor(request, response);
+  app.use(createAuthRouter(dependencies));
+  app.use(createProfileRouter(dependencies));
+  app.use(createPrivacyRouter(dependencies));
 
   if (env.NODE_ENV === 'development') {
     mountApiReference(app);

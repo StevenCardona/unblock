@@ -12,6 +12,10 @@ const dbElement = { type: 'db', pattern: 'packages/db' };
 // Layers of the API and what each one may import (backend/architecture.md §1)
 const apiLayers = [
   { category: 'routes', pattern: 'apps/api/src/**/*.{routes,admin-routes,job}.ts' },
+  {
+    category: 'auth',
+    pattern: 'apps/api/src/modules/auth/{auth,auth.service,auth-hooks,auth-settings,sign-in-lockout}.ts',
+  },
   { category: 'use-case', pattern: 'apps/api/src/modules/**/*.use-case.ts' },
   { category: 'repository', pattern: 'apps/api/src/modules/**/repositories/*.ts' },
   { category: 'rule', pattern: 'apps/api/src/modules/**/rules/*.ts' },
@@ -22,7 +26,7 @@ const apiLayers = [
 ];
 
 // Only these layers know the database package
-const layersWithDatabase = ['repository', 'infrastructure', 'shared', 'app'];
+const layersWithDatabase = ['auth', 'repository', 'infrastructure', 'shared', 'app'];
 
 function allowLayer(category, importedLayers, externalModules) {
   const from = { file: { categories: category } };
@@ -166,13 +170,15 @@ export default defineConfig(
           checkAllOrigins: true,
           policies: [
             ...allowLayer('routes', ['use-case', 'shared', 'app'], ['express']),
+            // Better Auth runs our rules in its hooks, so its setup reaches use cases and repositories (auth.md §1)
+            ...allowLayer('auth', ['auth', 'use-case', 'repository', 'shared', 'app'], ['**']),
             ...allowLayer('use-case', ['use-case', 'repository', 'rule', 'mapper', 'shared', 'app'], ['!express']),
             ...allowLayer('repository', [], ['drizzle-orm']),
             ...allowLayer('rule', ['rule'], []),
             ...allowLayer('mapper', [], []),
             ...allowLayer('infrastructure', ['infrastructure', 'shared', 'app'], ['**']),
             ...allowLayer('shared', ['shared', 'app'], ['**']),
-            ...allowLayer('app', ['app', 'routes', 'infrastructure', 'shared'], ['**']),
+            ...allowLayer('app', ['app', 'routes', 'auth', 'infrastructure', 'shared'], ['**']),
           ],
         },
       ],

@@ -6,6 +6,7 @@ What shipped in Unblock, newest first. Format: [Keep a Changelog](https://keepac
 
 ### Added
 
+- The API has accounts with email and password: a 6-digit code confirms the email and is asked again at every sign-in, unless the device is remembered for 30 days. Five wrong passwords or codes lock the email for 15 minutes, leaked passwords are refused, and a password reset closes every session. The sign-up records the legal consents. The API now needs the keys `WEB_ORIGIN`, `ADMIN_ORIGIN`, `BETTER_AUTH_SECRET` and `EMAIL_TRANSPORT` in its env file (S10).
 - The web can be installed as an app on a computer, and shows a friendly screen when there is no internet. From the second visit it suggests installing, with the steps for iPhone and iPad (S09).
 - The web app runs on port 3002 with a public welcome page in Spanish (`/`) and English (`/en`), ready for search engines and link previews. The sign-up and sign-in buttons lead to a "not found" page until those screens exist (S08).
 - The product has its visual system ready for the first screens: app icons, link-preview background, the 10 world guides, brand voice, and rules for motion and colour (S06).

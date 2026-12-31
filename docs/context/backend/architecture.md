@@ -27,6 +27,8 @@ Layers, folders and the shape of the main building blocks. Overview and stack: [
 | Data (repositories) | `@unblock/db` (schema, client types), `drizzle-orm` | business decisions, `AppError`, other repositories |
 | Infrastructure (`ai/`, `infrastructure/`) | external SDKs, `env` | `modules/` |
 
+`modules/auth/` has one more layer, its Better Auth setup (`auth.ts`, hooks, service), which may import use cases, repositories and the database because the library runs our rules from its hooks ([`auth.md`](auth.md) §1).
+
 ESLint boundaries enforce the table ([`../engineering/code-quality.md`](../engineering/code-quality.md) §3).
 
 **Cross-module rule:** a use case **writes** another module's tables only by calling that module's use case (passing the transaction), so its rules always run. Example: `CompleteStageUseCase` (progress) calls `AwardXpUseCase` (gamification), which updates the XP ledger, daily goal, quests and streak. Reading another module's repository is allowed (no rules run on reads).
@@ -51,7 +53,7 @@ apps/api/
     ai/                         AI Gateway (../ai/gateway.md)
     infrastructure/
       storage/object-storage.ts     R2: presign PUT/GET, head, delete
-      email/email-sender.ts         Resend; console transport in development
+      email/                        email-sender.ts (Resend; console transport in development) · email texts and rendering
       push/push-sender.ts           web-push with VAPID keys
       queue/job-queue.ts            pg-boss: start, send, work, schedule — typed by JobDefinition
     shared/
@@ -69,8 +71,9 @@ apps/api/
       create-route-test-app.ts  an app with only the given routes, to test the HTTP layer
       create-test-database.ts   copy of the migrated PGlite that prepare-test-database.ts creates once per run
       create-test-dependencies.ts   real database, fakes for AI, storage, queue, email, push; fixed clock
-      create-test-session.ts    signed-in session cookie for route tests (auth.md §6)
-      test-users.ts             builders for users and profiles
+      create-test-session.ts    a browser with a session for route tests (auth.md §6)
+      fake-email-sender.ts      keeps the emails so a test can read their codes
+      test-env.ts               environment for buildApp in tests
 ```
 
 ## 3. Inside a module
@@ -114,6 +117,7 @@ export type AppDependencies = {
   storage: ObjectStorage;
   jobQueue: JobQueue;
   emailSender: EmailSender;
+  auth: AuthService;
   pushSender: PushSender;
   logger: Logger;
 };

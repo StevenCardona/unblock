@@ -103,6 +103,58 @@ describe('defineRoute', () => {
     expect(response.body).toMatchObject({ status: 401, code: 'auth.unauthenticated' });
   });
 
+  it('keeps admin routes closed for a signed-in person', async () => {
+    const app = createRouteTestApp(
+      (router) => {
+        defineRoute(router, {
+          method: 'get',
+          path: '/api/admin/notes',
+          summary: 'Test route',
+          tags: ['test'],
+          access: access.admin(['super_admin']),
+          rateLimit: 'none',
+          responses: { 204: null },
+          handler: () => ({ status: 204 }),
+        });
+      },
+      undefined,
+      () => Promise.resolve({ userId: 'user-1', role: 'super_admin', sessionId: 'session-1' }),
+    );
+
+    const response = await supertest(app).get('/api/admin/notes');
+
+    expect(response.status).toBe(403);
+    expect(response.body).toMatchObject({ code: 'auth.forbidden' });
+  });
+
+  it('counts the limit per user when there is a session', async () => {
+    const app = createRouteTestApp(
+      (router) => {
+        defineRoute(router, {
+          method: 'get',
+          path: '/api/notes',
+          summary: 'Test route',
+          tags: ['test'],
+          access: access.session(),
+          rateLimit: createRateLimiter({ limit: () => Promise.resolve(1), windowSeconds: 60 }),
+          responses: { 204: null },
+          handler: () => ({ status: 204 }),
+        });
+      },
+      undefined,
+      (request) => Promise.resolve({ userId: request.get('x-user') ?? '', role: 'user', sessionId: 'session-1' }),
+    );
+    const readAs = async (userId: string) => {
+      const response = await supertest(app).get('/api/notes').set('x-user', userId);
+
+      return response.status;
+    };
+
+    expect(await readAs('ana')).toBe(204);
+    expect(await readAs('luis')).toBe(204);
+    expect(await readAs('ana')).toBe(429);
+  });
+
   it('removes response fields the contract does not declare', async () => {
     const storedNote = { noteId, text: 'hi', status: 'sent' as const, internalCost: 42 };
     const app = createRouteTestApp((router) => {

@@ -3,6 +3,7 @@ import supertest from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { createTestDependencies } from '@/testing/create-test-dependencies';
+import { testEnv } from '@/testing/test-env';
 
 import { buildApp } from './app.ts';
 import type { AppDependencies } from './dependencies.ts';
@@ -19,16 +20,7 @@ afterAll(async () => {
 });
 
 function createClient(nodeEnv: Env['NODE_ENV'] = 'test') {
-  const databaseUrl = 'postgresql://unused.invalid/unused';
-  const env: Env = {
-    NODE_ENV: nodeEnv,
-    API_PORT: 5446,
-    TRUST_PROXY_HOPS: 0,
-    DATABASE_URL: databaseUrl,
-    DATABASE_DIRECT_URL: databaseUrl,
-    AI_FAKE: 'true',
-  };
-  const app = buildApp(dependencies, env);
+  const app = buildApp(dependencies, { ...testEnv, NODE_ENV: nodeEnv });
 
   return supertest(app);
 }
@@ -52,6 +44,22 @@ describe('buildApp', () => {
       requestId: response.headers['x-request-id'],
     });
     expect(response.headers['ratelimit-policy']).toContain('q=1200; w=60');
+  });
+
+  it('limits the account endpoints per address and email', async () => {
+    const client = createClient();
+    const askForReset = async (email: string) => {
+      const response = await client.post('/api/auth/email-otp/request-password-reset').send({ email });
+
+      return response.status;
+    };
+
+    for (let attempt = 1; attempt <= 10; attempt += 1) {
+      expect(await askForReset('ana@example.com')).toBe(200);
+    }
+
+    expect(await askForReset('ANA@example.com')).toBe(429);
+    expect(await askForReset('luis@example.com')).toBe(200);
   });
 
   it('sends security headers and does not name the framework', async () => {

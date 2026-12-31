@@ -9,6 +9,10 @@ const validEnv = {
   TRUST_PROXY_HOPS: '0',
   DATABASE_URL: databaseUrl,
   DATABASE_DIRECT_URL: databaseUrl,
+  WEB_ORIGIN: 'http://localhost:3002',
+  ADMIN_ORIGIN: 'http://localhost:3003',
+  BETTER_AUTH_SECRET: 'a-secret-only-for-tests-of-32-characters',
+  EMAIL_TRANSPORT: 'console',
   GEMINI_API_KEY: 'gemini-key',
   GROQ_API_KEY: 'groq-key',
 };
@@ -36,5 +40,15 @@ describe('parseEnv', () => {
 
   it('refuses fake AI in production', () => {
     expect(() => parseEnv({ ...validEnv, NODE_ENV: 'production', AI_FAKE: 'true' })).toThrow('AI_FAKE');
+  });
+
+  it('refuses emails printed in the log in production', () => {
+    const readEnv = () => parseEnv({ ...validEnv, NODE_ENV: 'production' });
+
+    expect(readEnv).toThrow('EMAIL_TRANSPORT');
+  });
+
+  it('needs the Resend keys only when emails are delivered', () => {
+    expect(() => parseEnv({ ...validEnv, EMAIL_TRANSPORT: 'resend' })).toThrow('RESEND_API_KEY, EMAIL_FROM');
   });
 });

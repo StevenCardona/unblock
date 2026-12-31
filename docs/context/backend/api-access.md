@@ -54,7 +54,7 @@ Planned groups; exact paths and schemas live in `packages/contracts` and OpenAPI
 | Group (prefix) | Module | Access | Prerequisites | Entitlement | Rate policy | Spec |
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET /health` | app | public | — | — | none | S02 |
-| `/api/auth/*` | auth | public (Better Auth) | — | — | `auth` | S10 |
+| `/api/auth/*` (only the endpoints of `auth.routes.ts`) | auth | public (Better Auth) | — | — | `auth` · `/two-factor/*`, `/sign-out`: `writes` · `/get-session`: `reads` | S10, S11 (Google) |
 | `GET /api/legal-documents/:kind/current` | privacy | public | — | — | `reads` | S10 |
 | `GET /api/me` · `PATCH /api/me/profile` | profile | session | — | — | `reads` / `writes` | S10, S35 |
 | `GET /api/me/entitlements` | entitlements | session | — | — | `reads` | S12 |

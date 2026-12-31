@@ -25,7 +25,7 @@ No hay SMS en el MVP: cuesta dinero en cualquier proveedor. La app autenticadora
 ### 2.2 Con correo y contraseña
 
 1. Formulario: correo, contraseña y confirmación, casillas de términos y "Soy mayor de 18 años".
-2. Contraseña: mínimo 10 caracteres. Se rechazan contraseñas filtradas conocidas si la librería lo permite `[por confirmar en S10]`. Indicador de fortaleza.
+2. Contraseña: mínimo 10 caracteres. Se rechazan las contraseñas filtradas conocidas (consulta a Have I Been Pwned con 5 caracteres de la huella de la contraseña, nunca la contraseña). Indicador de fortaleza.
 3. Se envía un **código de 6 dígitos** al correo (vence en 10 minutos, máximo 5 intentos; se puede reenviar después de 60 s).
 4. Código correcto → correo verificado → se ofrece (no se obliga) configurar la app autenticadora → onboarding.
 
