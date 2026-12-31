@@ -40,7 +40,7 @@ Elements are matched by path and file suffix; the allowed edges are those of the
 
 | App | Elements | Rules from |
 | --- | --- | --- |
-| `apps/api` | `routes` (`*.routes.ts`, `*.admin-routes.ts`), `use-case`, `repository`, `rule`, `mapper`, `job`, `ai`, `infrastructure`, `shared`, `testing` | [`../backend/architecture.md`](../backend/architecture.md) §3 |
+| `apps/api` | `routes` (`*.routes.ts`, `*.admin-routes.ts`), `auth` (Better Auth setup), `use-case`, `repository`, `rule`, `mapper`, `job`, `ai`, `infrastructure`, `shared`, `testing` | [`../backend/architecture.md`](../backend/architecture.md) §3 |
 | `apps/web`, `apps/admin` | `app` (routes), `screen`, `component`, `hook`, `api`, `store`, `schema`, `constant`, `util`, `model` per module; `shared`, `ui`, `providers`, `lib` | [`../frontend/architecture.md`](../frontend/architecture.md) §4 |
 | Packages | `contracts` imports only `zod`; `db` imports `drizzle-orm`, `pg` and its own files | [`../backend/data.md`](../backend/data.md) |
 

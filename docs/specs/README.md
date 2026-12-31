@@ -50,8 +50,8 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 | [S07](S07-ux-wireframes.md) | UX wireframes | design | Wireframes of every MVP screen with states, desktop and mobile | Done |
 | [S08](S08-web-foundation.md) | Web foundation | web | Next.js app: two root layouts, i18n (`/` es, `/en`), tokens + shadcn, data layer, SEO base, welcome page, global states | Done |
 | [S09](S09-pwa-shell.md) | PWA shell | web | Manifest, service worker, offline page, install prompt | Done |
-| [S10](S10-accounts-api.md) | Accounts API | api · db · contracts | Better Auth: Google, email + password with code, OTP at every login, reset, lockout, consents, `GET /api/me` | Draft |
-| [S11](S11-auth-screens.md) | Sign-up and sign-in screens | web | Welcome CTAs, sign-up, verify, sign-in, second factor, reset, legal pages, session guards | Draft |
+| [S10](S10-accounts-api.md) | Accounts API | api · db · contracts | Better Auth: email + password with code, code at every sign-in, reset, lockout, consents, `GET /api/me` | Done |
+| [S11](S11-auth-screens.md) | Sign-up and sign-in screens | web · api | Google sign-in, welcome CTAs, sign-up, verify, sign-in, second factor, reset, legal pages, session guards | Draft |
 | [S12](S12-entitlements.md) | Entitlements | api · db · contracts · web | Features, plans, usage counters, `EntitlementsService`, `GET /api/me/entitlements`, `FeatureGate` | Draft |
 | [S13](S13-onboarding.md) | Onboarding | api · db · contracts · web | Question wizard with resume, projection to profile, age rule, initial hypothesis | Draft |
 | [S14](S14-avatar-builder.md) | Avatar builder | api · db · contracts · web | Avatar parts, builder screen, `AvatarFigure` | Draft |

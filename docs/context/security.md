@@ -28,10 +28,10 @@ Security is a priority from day one: the app stores personal data and voice reco
 
 | Policy | Key | Default |
 | --- | --- | --- |
-| `auth` (sign-in, sign-up, OTP, reset) | IP + email | 10 / 15 min |
+| `auth` (sign-in, sign-up, codes of sign-up and reset) | IP + email | 10 / 15 min |
 | `ai` (generate, grade) | user | 10 / 60 s, plus the daily technical limits |
 | `uploads` (presigned URLs) | user | 30 / 60 s |
-| `writes` (any POST/PUT/PATCH/DELETE) | user | 120 / 60 s |
+| `writes` (any POST/PUT/PATCH/DELETE; also the sign-in code, protected by the lockout) | user, or IP without a session | 120 / 60 s |
 | `reads` | user | 600 / 60 s |
 | `admin` | admin user | 300 / 60 s |
 | `default` | IP | 1,200 / 60 s, floor for every `/api` route (above `reads`, so several people behind one office IP fit) |

@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Draft |
 | Milestone | M2 — First visit ([roadmap](../context/project/roadmap.md)) |
-| Areas | web |
+| Areas | web · api |
 | Branch | `spec/s11-auth-screens` |
 | Depends on | S08, S10 |
 | Product (KB) | KB 02 §1–§4; KB 16 §4 screens 1–6; KB 13 §2; KB 16 §8 (legal pages) |
@@ -18,6 +18,7 @@ A visitor lands on the welcome page, continues with Google (the most visible opt
 
 **In:**
 
+- Google in the API, moved from S10 (D-83): social provider and its endpoints in `auth.routes.ts`, env keys, linking with an email account of the same verified address, and the consents that Google cannot carry: a mandatory step after it returns (KB 02 §2.1).
 - User menu in the slot of the app's top bar (`AppShell`, built in S08) with the sign-out action; the small banner on `/` that suggests `/en` to an English browser (i18n.md §1).
 - Final welcome copy and CTAs ("Continuar con Google" first, "Crear cuenta con correo", "Ya tengo cuenta").
 - Screens: sign-up, verify email, sign-in, second factor (email code; TOTP and recovery-code links shown only when the account has TOTP), forgot password (email → code → new password), sign-out action.
@@ -61,6 +62,7 @@ Legal documents are rendered as a restricted markdown subset with a safe rendere
 ## Tasks
 
 1. [ ] Confirm legal paths and welcome copy with the user.
+   - API: Google provider, account linking and the consent step, with tests (`registerLearner` expects the sign-up details, which Google does not send).
 2. [ ] Better Auth React client (`lib/authClient.ts`); `useMe`.
 3. [ ] Auth screens with react-hook-form + contract-compatible validation; error mapping.
 4. [ ] Legal pages with cached data, metadata, sitemap entries, OG default.
@@ -73,7 +75,7 @@ Legal documents are rendered as a restricted markdown subset with a safe rendere
 ## Acceptance criteria
 
 - [ ] AC1 — Sign-up with email → code → signed in, end to end in the browser · *verify:* manual + screenshots.
-- [ ] AC2 — Google sign-in works from the welcome page and the sign-in page · *verify:* manual.
+- [ ] AC2 — Google sign-in works from the welcome page and the sign-in page, asks for no extra code, does not continue without the consents, and links to the account that already has that email · *verify:* tests + manual with a test Google account.
 - [ ] AC3 — Password sign-in asks for the email code; wrong code shows the friendly message; lockout message after 5 tries · *verify:* manual.
 - [ ] AC4 — Forgot password flow completes and shows the same message for unknown emails · *verify:* manual.
 - [ ] AC5 — Visiting `/map` without a session lands on `/sign-in`; visiting `/sign-in` with a session lands on `/map` · *verify:* manual.
@@ -87,6 +89,7 @@ Legal documents are rendered as a restricted markdown subset with a safe rendere
 ## Open questions
 
 - Final welcome copy approval; legal page paths.
+- Google OAuth client, which the user creates ([`pending.md`](../context/project/pending.md)).
 
 ## Follow-ups
 

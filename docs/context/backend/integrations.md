@@ -13,8 +13,8 @@ The code that talks to the outside world lives in `src/infrastructure/` (and `sr
 
 ## 2. Email
 
-- `EmailSender.send({ to, template, variables, locale })`. Templates are code-side React-free HTML/text builders per email kind, with copy from the KB in es and en.
-- Transports: `console` (development: prints the email, including OTP codes, in the API log) and `resend` (production, or locally to test real delivery). The API refuses `console` in production.
+- `EmailSender.send({ to, locale, content: { template, variables } })`. The copy of every email, es and en, is in `infrastructure/email/email-texts.ts`; `render-email.ts` builds text and HTML.
+- Transports: `console` (development: prints the email, including its codes, in the terminal of the API) and `resend` (production, or locally to test real delivery). The API refuses `console` in production.
 - Sender domain authentication (SPF, DKIM, DMARC) is a production task in S47 ([`../project/saas-readiness.md`](../project/saas-readiness.md)).
 
 ## 3. Web push
@@ -41,7 +41,7 @@ Each project owns its credentials; nothing is shared through a root `.env` (D-47
 
 | File | Read by | Keys (names fixed in the spec that adds them) |
 | --- | --- | --- |
-| `apps/api/.env` | api, worker | `NODE_ENV` · `API_PORT` · `TRUST_PROXY_HOPS` · `DATABASE_URL` · `DATABASE_DIRECT_URL` · `BETTER_AUTH_SECRET` · `BETTER_AUTH_URL` · `GOOGLE_CLIENT_ID` · `GOOGLE_CLIENT_SECRET` · `WEB_ORIGIN` · `ADMIN_ORIGIN` · `R2_*` · `EMAIL_TRANSPORT` · `RESEND_API_KEY` · `EMAIL_FROM` · `VAPID_PUBLIC_KEY` · `VAPID_PRIVATE_KEY` · `VAPID_SUBJECT` · `AI_FAKE` · provider keys (`GEMINI_API_KEY`, `GROQ_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`) · `SENTRY_DSN` |
+| `apps/api/.env` | api, worker | `NODE_ENV` · `API_PORT` · `TRUST_PROXY_HOPS` · `DATABASE_URL` · `DATABASE_DIRECT_URL` · `WEB_ORIGIN` (also the base address of Better Auth) · `ADMIN_ORIGIN` · `BETTER_AUTH_SECRET` · `GOOGLE_CLIENT_ID` · `GOOGLE_CLIENT_SECRET` · `R2_*` · `EMAIL_TRANSPORT` · `RESEND_API_KEY` · `EMAIL_FROM` · `VAPID_PUBLIC_KEY` · `VAPID_PRIVATE_KEY` · `VAPID_SUBJECT` · `AI_FAKE` · provider keys (`GEMINI_API_KEY`, `GROQ_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`) · `SENTRY_DSN` |
 | `packages/db/.env` | migrations, seeds | `DATABASE_DIRECT_URL` (dev branch) |
 | `apps/web/.env.local` | web | [`../frontend/README.md`](../frontend/README.md) §5 |
 | `apps/admin/.env.local` | admin | [`../frontend/admin.md`](../frontend/admin.md) |

@@ -10,11 +10,12 @@ Conventions: snake_case; `id uuid` primary keys (v7); `created_at` / `updated_at
 
 | Table | Key columns | Notes |
 | --- | --- | --- |
-| `user` | id, email, email_verified, name, image, role (`user`, `super_admin`, `content_editor`, `support`, `analyst`), banned, ban_reason, two_factor_enabled | Better Auth core + admin and two-factor plugins |
-| `session` | id, user_id, token, expires_at, ip_address, user_agent | |
+| `user` | id, email, email_verified, name, image, role (`user`, `super_admin`, `content_editor`, `support`, `analyst`), banned, ban_reason, ban_expires, two_factor_enabled (true for everyone: the code by email) | Better Auth core + admin and two-factor plugins |
+| `session` | id, user_id, token, expires_at, ip_address, user_agent, impersonated_by | |
 | `account` | id, user_id, provider_id (`credential`, `google`), account_id, password (hash) | One row per sign-in method |
-| `verification` | id, identifier, value, expires_at | Email OTP and reset codes |
-| `two_factor` | id, user_id, secret, backup_codes | TOTP secret and recovery codes (stored as the library does) |
+| `verification` | id, identifier, value, expires_at | Hashed codes, pending second factors and trusted devices |
+| `two_factor` | id, user_id, secret, backup_codes, verified, failed_verification_count, locked_until | TOTP secret and recovery codes (stored as the library does) |
+| `sign_in_lockouts` | email_hash (PK), failed_attempts, last_failed_at, locked_until | Ours: wrong passwords and codes per email (KB 02 §3), as a hash because it also counts emails without an account |
 
 ## 2. Profile and onboarding
 
@@ -135,8 +136,8 @@ In the MVP every user resolves to plan `free` (no `subscriptions` row needed).
 | --- | --- |
 | `app_settings` | key (PK), value jsonb, group, description, updated_by (uuid, null until an admin edits it) |
 | `audit_log` | id, actor_id, action, entity, entity_id, before jsonb, after jsonb, reason, ip |
-| `consents` | id, user_id, type, version, granted bool, ip, user_agent, granted_at |
-| `legal_documents` | id, type (`terms`,`privacy`), version, body_es, body_en, published_at |
+| `consents` | id, user_id, type (`terms`, `privacy`, `adult_declaration`; more with their specs), version (null for the age declaration, which has no document), granted bool, ip, user_agent, granted_at |
+| `legal_documents` | id, kind (`terms`,`privacy`), version, body_es, body_en, published_at · unique (kind, version) · the current one is the last published |
 | `data_requests` | id, user_id, type (`export`,`delete`), status, requested_at, completed_at, file_key |
 
 ## 12. Future (mapped, not created in the MVP)
