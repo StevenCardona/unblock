@@ -15,7 +15,7 @@ let jobQueue: JobQueue;
 beforeEach(async () => {
   const testDatabase = await createTestDatabase();
 
-  dependencies = await createTestDependencies(testDatabase);
+  dependencies = await createTestDependencies({ testDatabase });
   jobQueue = new JobQueue({ db: fromPglite(testDatabase.pglite) }, dependencies.logger);
   await jobQueue.start();
 });

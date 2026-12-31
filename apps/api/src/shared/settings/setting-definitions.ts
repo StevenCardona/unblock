@@ -13,6 +13,15 @@ export const settingDefinitions = {
   'rate_limit.default.max': positiveInteger,
   'ai.generation_calls_per_day': positiveInteger,
   'ai.evaluation_calls_per_minute': positiveInteger,
+  'auth.password_min_length': positiveInteger,
+  'auth.code_length': positiveInteger,
+  'auth.code_expiry_minutes': positiveInteger,
+  'auth.code_max_attempts': positiveInteger,
+  'auth.code_resend_seconds': positiveInteger,
+  'auth.lockout_max_failures': positiveInteger,
+  'auth.lockout_minutes': positiveInteger,
+  'auth.session_days': positiveInteger,
+  'auth.trusted_device_days': positiveInteger,
 };
 
 export type SettingKey = keyof typeof settingDefinitions;

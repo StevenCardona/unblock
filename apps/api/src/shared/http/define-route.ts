@@ -4,9 +4,10 @@ import type { z } from 'zod';
 import { registerOpenApiRoute } from '@/openapi';
 import { validationFailed } from '@/shared/errors/app-error';
 
-import { resolveActor, type ActorOf, type RouteAccess } from './access.ts';
+import type { ActorOf, RouteAccess } from './access.ts';
 import { applyRateLimit } from './rate-limit-policies.ts';
 import { readRequestId } from './request-id.ts';
+import { resolveActor } from './resolve-actor.ts';
 
 type SuccessStatus = 200 | 201 | 202 | 204;
 
@@ -60,7 +61,7 @@ export function defineRoute<
   registerOpenApiRoute(route);
 
   router[route.method](route.path, async (request, response) => {
-    const actor = resolveActor(route.access);
+    const actor = await resolveActor(route.access, request, response);
 
     if (route.rateLimit !== 'none') {
       await applyRateLimit(route.rateLimit, request, response);
