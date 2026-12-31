@@ -48,7 +48,7 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 | [S05](S05-speech-spike.md) | Speech spike | ai · db · api | STT, pronunciation and TTS adapters with TTS cache; measured with real recordings; P-4 closed | Draft |
 | [S06](S06-brand-visual-system.md) | Brand and visual system | design · docs | Guides (P-2), DESIGN.md tokens, logo, PWA icons, brand voice, illustration and motion direction; the name stays provisional (P-1) | Done |
 | [S07](S07-ux-wireframes.md) | UX wireframes | design | Wireframes of every MVP screen with states, desktop and mobile | Done |
-| [S08](S08-web-foundation.md) | Web foundation | web | Next.js app: two root layouts, i18n (`/` es, `/en`), tokens + shadcn, data layer, SEO base, welcome page, global states | Draft |
+| [S08](S08-web-foundation.md) | Web foundation | web | Next.js app: two root layouts, i18n (`/` es, `/en`), tokens + shadcn, data layer, SEO base, welcome page, global states | Done |
 | [S09](S09-pwa-shell.md) | PWA shell | web | Manifest, Serwist service worker, offline page, install prompt | Draft |
 | [S10](S10-accounts-api.md) | Accounts API | api · db · contracts | Better Auth: Google, email + password with code, OTP at every login, reset, lockout, consents, `GET /api/me` | Draft |
 | [S11](S11-auth-screens.md) | Sign-up and sign-in screens | web | Welcome CTAs, sign-up, verify, sign-in, second factor, reset, legal pages, session guards | Draft |

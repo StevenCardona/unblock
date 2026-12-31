@@ -92,9 +92,9 @@ Only the folders a module needs exist. **Grow by feature:** a module past ~25 fi
 
 | From | May import | Never imports |
 | --- | --- | --- |
-| `app/` (pages, layouts) | modules' `screens/`, `hooks/` (query options for prefetch), `components/` (server components); `shared/`, `providers/`, `lib/` | `apis/`, `stores/` directly |
+| `app/` (pages, layouts), `proxy.ts` | modules' `screens/`, `hooks/` (query options for prefetch), `components/` (server components); `shared/`, `providers/`, `components/ui/`, `lib/`, `i18n/` | `apis/`, `stores/` directly |
 | A module | its own files; **another module's `components/`, `hooks/` and `models/`** (its public face); `shared/`, `components/ui/`, `lib/` | another module's `apis/`, `stores/`, `utils/`, `schemas/`, `constants/`, `screens/` |
-| `shared/` | `components/ui/`, `lib/`, `@unblock/contracts` | any module |
+| `shared/` | `components/ui/`, `lib/`, `i18n/`, `env.ts`, `@unblock/contracts` | any module |
 | `components/ui/` | `lib/` | everything else |
 
 - Cross-module composition happens in screens and pages: `MapScreen` renders `TodayPlanCard` (plan) and `AvatarFigure` (avatar).

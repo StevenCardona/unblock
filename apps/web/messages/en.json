@@ -1,0 +1,179 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "language": {
+      "label": "Language",
+      "es": "Español",
+      "en": "English"
+    },
+    "navigation": {
+      "label": "Main navigation",
+      "map": "Map",
+      "study": "Study"
+    },
+    "error": {
+      "metaTitle": "Something got disconnected",
+      "title": "Something got disconnected",
+      "description": "It's not your fault. Try again in a moment.",
+      "retry": "Try again",
+      "goToMap": "Go to the map",
+      "supportCode": "Support code: {code}"
+    },
+    "notFound": {
+      "metaTitle": "Page not found",
+      "title": "This page doesn't exist",
+      "description": "The link may have changed. Your path is still on the map.",
+      "goToMap": "Go to the map",
+      "goToHome": "Go to the home page"
+    }
+  },
+  "errors": {
+    "request": {
+      "invalid": "Check the details and try again.",
+      "too_large": "The file or text is too big.",
+      "rate_limited": "You're going very fast. Wait a moment and try again."
+    },
+    "auth": {
+      "unauthenticated": "Your session ended. Sign in again.",
+      "forbidden": "You don't have access to this."
+    },
+    "account": {
+      "blocked": "Your account is blocked. If you think it's a mistake, write to us."
+    },
+    "route": {
+      "not_found": "We couldn't find what you're looking for."
+    },
+    "server": {
+      "unexpected": "Something went wrong. Try again in a moment.",
+      "unavailable": "We couldn't connect. Check your internet and try again."
+    },
+    "ai": {
+      "unavailable": "We couldn't grade this answer. It doesn't affect your progress.",
+      "limit_reached": "You've reached the practice limit for now. Come back in a while."
+    }
+  },
+  "map": {
+    "metaTitle": "Map",
+    "title": "Map"
+  },
+  "marketing": {
+    "header": {
+      "signIn": "I have an account"
+    },
+    "footer": {
+      "copyright": "© {brand}"
+    },
+    "welcome": {
+      "metaTitle": "English for tech people",
+      "metaDescription": "Practise the English of your tech job: dailies, Slack, emails, tickets and interviews. A few minutes a day, like a game and always at your level.",
+      "hero": {
+        "audience": "English for tech people",
+        "title": "Speak up in your daily without <highlight>freezing</highlight>.",
+        "description": "A few minutes a day to practise the English of your job: dailies, Slack, emails, tickets and interviews. Like a game, at your level.",
+        "continueWithGoogle": "Continue with Google",
+        "signUpWithEmail": "Sign up with email",
+        "signIn": "I have an account",
+        "conditions": "For people over 18. In Spanish or English. Install it on your computer or phone."
+      },
+      "preview": {
+        "plan": "Today's plan · 10 min",
+        "guide": "Tom · Scrum Master",
+        "guideLine": "Today we practise saying you're blocked.",
+        "doneStage": "Stage 2 · Yesterday I did, today I'll do",
+        "nextReview": "Short review · 3 cards",
+        "feedback": "Good! Your idea is clear.",
+        "levelUp": "You reached Writing A2.3!"
+      },
+      "highlights": {
+        "eyebrow": "Why it works",
+        "title": "The English of your job, not of your holidays.",
+        "scenarios": {
+          "title": "Scenarios from your role",
+          "description": "QA, frontend, support, data… you practise what you really have to say."
+        },
+        "levels": {
+          "title": "One level per skill",
+          "description": "Listening, speaking, reading and writing apart. Your path focuses on the weak ones."
+        },
+        "personal": {
+          "title": "Made for you with AI",
+          "description": "Every exercise is built from your level, your mistakes and your goals."
+        },
+        "game": {
+          "title": "It feels like a game",
+          "description": "Worlds, guides, streaks, gems and quests. No lives: mistakes cost nothing."
+        },
+        "speaking": {
+          "title": "No fear of speaking",
+          "description": "Practise out loud with no audience and get clear corrections."
+        },
+        "theory": {
+          "title": "Theory at hand",
+          "description": "Concepts, notes from each stage, a glossary with audio and what you saved."
+        }
+      },
+      "howItWorks": {
+        "eyebrow": "How it starts",
+        "title": "Three steps and you have your path.",
+        "tellUs": {
+          "title": "Tell us about you",
+          "description": "Your role, your goals and how much time you have. About 3 minutes."
+        },
+        "placement": {
+          "title": "Take your placement test",
+          "description": "10–12 minutes. We measure each skill on its own."
+        },
+        "play": {
+          "title": "Play your path",
+          "description": "Stages of 5–10 minutes through worlds of work, each with a guide."
+        },
+        "radarLabel": "Example of levels: Listening B1.2, Speaking A2.3, Reading B2.1, Writing A2.1",
+        "radarCaption": "Example: reads well, but finds writing hard. The path adds more writing practice."
+      },
+      "worlds": {
+        "eyebrow": "10 worlds of work",
+        "title": "From day one to the interview.",
+        "names": {
+          "firstDay": "First Day",
+          "dailyStandup": "Daily Standup",
+          "ticketsBugs": "Tickets & Bugs",
+          "slackEmail": "Slack & Email",
+          "feedbackReview": "Feedback & Code Review",
+          "clientMeeting": "Client Meeting",
+          "demoPresentation": "Demo & Presentation",
+          "oneOnOne": "1:1 & Career",
+          "incidents": "Incidents",
+          "jobInterview": "Job Interview"
+        }
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "price": {
+          "question": "How much does it cost?",
+          "answer": "It's free for now. If there are paid plans later, we'll tell you first."
+        },
+        "programming": {
+          "question": "Do I need to know how to code?",
+          "answer": "No. The technical part is only the setting. We never test technical knowledge."
+        },
+        "certificate": {
+          "question": "Do I get an official certificate?",
+          "answer": "No. Levels are the app's own estimate, based on the CEFR."
+        },
+        "mobile": {
+          "question": "Does it work on my phone?",
+          "answer": "Yes. You install it as an app from the browser, on your computer and your phone."
+        },
+        "voice": {
+          "question": "What happens with my voice?",
+          "answer": "We only use it to grade your answers. Practice recordings are deleted after 90 days."
+        }
+      },
+      "closing": {
+        "title": "Unblock your English.",
+        "description": "Your first stage takes less than 5 minutes.",
+        "start": "Start for free"
+      }
+    }
+  }
+}

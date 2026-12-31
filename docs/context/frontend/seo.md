@@ -31,11 +31,10 @@ The product root layout sets `robots: { index: false, follow: false }`; the publ
 ```ts
 buildMetadata({
   locale,                          // public pages; product pages use the profile language
-  titleKey, titleValues,           // message key → "<Page title> · <Brand>"
+  titleKey,                        // message key → "<Page title> · <Brand>"; titleValues with the first title that needs them
   descriptionKey,                  // 140–160 characters, unique per page
   path,                            // without locale prefix: '/', '/terms'
-  indexable = true,                // false → robots noindex
-  image,                           // optional; defaults to the route's opengraph-image
+  indexable = true,                // false → robots noindex; then only titleKey is needed
 })
 ```
 

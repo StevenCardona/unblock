@@ -7,14 +7,18 @@
     },
     "build": {
       "dependsOn": ["^build"],
+      "env": ["API_URL", "NEXT_PUBLIC_SITE_URL"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
+    "typegen": {
+      "outputs": [".next/types/**", "next-env.d.ts"]
+    },
     "lint": {
-      "dependsOn": ["transit"],
+      "dependsOn": ["transit", "typegen"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/eslint.config.mjs"]
     },
     "typecheck": {
-      "dependsOn": ["transit"]
+      "dependsOn": ["transit", "typegen"]
     },
     "test": {
       "dependsOn": ["transit"]

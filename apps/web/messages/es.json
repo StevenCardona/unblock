@@ -1,0 +1,179 @@
+{
+  "common": {
+    "skipToContent": "Saltar al contenido",
+    "language": {
+      "label": "Idioma",
+      "es": "Español",
+      "en": "English"
+    },
+    "navigation": {
+      "label": "Navegación principal",
+      "map": "Mapa",
+      "study": "Estudio"
+    },
+    "error": {
+      "metaTitle": "Algo se desconectó",
+      "title": "Algo se desconectó",
+      "description": "No es tu culpa. Intenta de nuevo en un momento.",
+      "retry": "Reintentar",
+      "goToMap": "Ir al mapa",
+      "supportCode": "Código de soporte: {code}"
+    },
+    "notFound": {
+      "metaTitle": "Página no encontrada",
+      "title": "Esta página no existe",
+      "description": "Quizá el enlace cambió. Tu camino sigue en el mapa.",
+      "goToMap": "Ir al mapa",
+      "goToHome": "Ir al inicio"
+    }
+  },
+  "errors": {
+    "request": {
+      "invalid": "Revisa los datos e intenta de nuevo.",
+      "too_large": "El archivo o texto es muy grande.",
+      "rate_limited": "Vas muy rápido. Espera un momento e intenta de nuevo."
+    },
+    "auth": {
+      "unauthenticated": "Tu sesión terminó. Entra de nuevo.",
+      "forbidden": "No tienes acceso a esto."
+    },
+    "account": {
+      "blocked": "Tu cuenta está bloqueada. Si crees que es un error, escríbenos."
+    },
+    "route": {
+      "not_found": "No encontramos lo que buscas."
+    },
+    "server": {
+      "unexpected": "Algo salió mal. Intenta de nuevo en un momento.",
+      "unavailable": "No pudimos conectarnos. Revisa tu internet e intenta de nuevo."
+    },
+    "ai": {
+      "unavailable": "No pudimos calificar esta respuesta. No afecta tu progreso.",
+      "limit_reached": "Llegaste al límite de práctica por ahora. Vuelve en un rato."
+    }
+  },
+  "map": {
+    "metaTitle": "Mapa",
+    "title": "Mapa"
+  },
+  "marketing": {
+    "header": {
+      "signIn": "Ya tengo cuenta"
+    },
+    "footer": {
+      "copyright": "© {brand}"
+    },
+    "welcome": {
+      "metaTitle": "Inglés para gente de tecnología",
+      "metaDescription": "Practica el inglés de tu trabajo en tecnología: dailies, Slack, correos, tickets y entrevistas. Pocos minutos al día, como un juego y a tu nivel.",
+      "hero": {
+        "audience": "Inglés para gente de tecnología",
+        "title": "Habla en tu daily sin <highlight>bloquearte</highlight>.",
+        "description": "En pocos minutos al día practicas el inglés de tu trabajo: dailies, Slack, correos, tickets y entrevistas. Como un juego, a tu nivel.",
+        "continueWithGoogle": "Continuar con Google",
+        "signUpWithEmail": "Crear cuenta con correo",
+        "signIn": "Ya tengo cuenta",
+        "conditions": "Para mayores de 18 años. En español o inglés. Instálala en tu computador o celular."
+      },
+      "preview": {
+        "plan": "Plan de hoy · 10 min",
+        "guide": "Tom · Scrum Master",
+        "guideLine": "Hoy practicamos cómo decir que estás bloqueado.",
+        "doneStage": "Paso 2 · Ayer hice, hoy haré",
+        "nextReview": "Repaso corto · 3 tarjetas",
+        "feedback": "¡Bien! Se entiende tu idea.",
+        "levelUp": "¡Subiste a Writing A2.3!"
+      },
+      "highlights": {
+        "eyebrow": "Por qué funciona",
+        "title": "El inglés de tu trabajo, no el de turista.",
+        "scenarios": {
+          "title": "Escenarios de tu rol",
+          "description": "QA, frontend, soporte, data… practicas lo que de verdad te toca decir."
+        },
+        "levels": {
+          "title": "Un nivel por habilidad",
+          "description": "Escuchar, hablar, leer y escribir por separado. El camino se enfoca en lo débil."
+        },
+        "personal": {
+          "title": "Hecho para ti con IA",
+          "description": "Cada ejercicio se crea con tu nivel, tus errores y tus metas."
+        },
+        "game": {
+          "title": "Se siente como un juego",
+          "description": "Mundos, guías, rachas, gemas y misiones. Sin vidas: equivocarte no cuesta."
+        },
+        "speaking": {
+          "title": "Sin miedo a hablar",
+          "description": "Practica en voz alta sin público y recibe correcciones claras."
+        },
+        "theory": {
+          "title": "Teoría a la mano",
+          "description": "Conceptos, apuntes de cada paso, glosario con audio y tus guardados."
+        }
+      },
+      "howItWorks": {
+        "eyebrow": "Cómo empieza",
+        "title": "Tres pasos y tienes tu camino.",
+        "tellUs": {
+          "title": "Cuéntanos de ti",
+          "description": "Tu rol, tus metas y cuánto tiempo tienes. Unos 3 minutos."
+        },
+        "placement": {
+          "title": "Haz tu prueba de nivel",
+          "description": "10–12 minutos. Medimos cada habilidad por separado."
+        },
+        "play": {
+          "title": "Juega tu camino",
+          "description": "Pasos de 5–10 minutos por mundos de trabajo, con una guía en cada uno."
+        },
+        "radarLabel": "Ejemplo de niveles: Escuchar B1.2, Hablar A2.3, Leer B2.1, Escribir A2.1",
+        "radarCaption": "Ejemplo: lee bien, pero le cuesta escribir. Su camino pone más práctica de escritura."
+      },
+      "worlds": {
+        "eyebrow": "10 mundos de trabajo",
+        "title": "Del primer día a la entrevista.",
+        "names": {
+          "firstDay": "First Day",
+          "dailyStandup": "Daily Standup",
+          "ticketsBugs": "Tickets & Bugs",
+          "slackEmail": "Slack & Email",
+          "feedbackReview": "Feedback & Code Review",
+          "clientMeeting": "Client Meeting",
+          "demoPresentation": "Demo & Presentation",
+          "oneOnOne": "1:1 & Career",
+          "incidents": "Incidents",
+          "jobInterview": "Job Interview"
+        }
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "price": {
+          "question": "¿Cuánto cuesta?",
+          "answer": "Por ahora es gratis. Si más adelante hay planes de pago, te lo diremos antes."
+        },
+        "programming": {
+          "question": "¿Necesito saber programar?",
+          "answer": "No. Lo técnico es solo el escenario. Nunca evaluamos conocimientos técnicos."
+        },
+        "certificate": {
+          "question": "¿Me da un certificado oficial?",
+          "answer": "No. Los niveles son una estimación de la app basada en el MCER."
+        },
+        "mobile": {
+          "question": "¿Funciona en el celular?",
+          "answer": "Sí. Se instala como app desde el navegador, en computador y en celular."
+        },
+        "voice": {
+          "question": "¿Qué pasa con mi voz?",
+          "answer": "Solo la usamos para calificar tus respuestas. Los audios de práctica se borran a los 90 días."
+        }
+      },
+      "closing": {
+        "title": "Desbloquea tu inglés.",
+        "description": "Tu primer paso toma menos de 5 minutos.",
+        "start": "Empezar gratis"
+      }
+    }
+  }
+}
