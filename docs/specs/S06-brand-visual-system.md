@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Done |
 | Milestone | M1 — Look and shell ([roadmap](../context/project/roadmap.md)) |
 | Areas | design · docs |
 | Branch | `spec/s06-brand-visual-system` |
@@ -49,13 +49,13 @@ Deliverables live in `docs/design/` (`DESIGN.md`, `assets/`, `guides.md`). Token
 ## Tasks
 
 1. [x] Name: goes on as Unblock, provisional (D-77).
-2. [ ] Personality + voice examples (KB 17 §4–§5) — the user approves the texts.
+2. [x] Personality + voice examples (KB 17 §4–§5), approved by the user on 2026-12-31.
 3. [x] Visual direction, tokens and components: approved with the wireframes on 2026-12-25.
 4. [x] Contrast recomputed from `tokens.css`; skill colours checked for colour blindness.
 5. [x] PWA icons (incl. maskable safe zone) and Open Graph background. Logo and favicon were done.
 6. [x] Illustration style; the 10 guides approved (P-2).
 7. [x] Motion and celebration direction with reduced-motion fallbacks.
-8. [ ] Close-out.
+8. [x] Close-out.
 
 ## Acceptance criteria
 
@@ -79,6 +79,8 @@ None. Answered on 2026-12-31 (D-77).
 - The 512 px icons weigh about 270 KB each because of the gradient; S09 can compress them if the install audit asks for it.
 
 ## Close-out
+
+Closed on 2026-12-31.
 
 | AC | Evidence (2026-12-31) |
 | --- | --- |

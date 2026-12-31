@@ -55,7 +55,7 @@ Accounts, keys and decisions only the user can give, by the spec that first need
 | S06 close | The 10 guides (P-2) and the illustration approach (D-77) | Done |
 | S47 | Name availability or a new name (P-1); budget for domain and trademark | Open |
 | S07 close | Placement full screen and Study sub-routes as drawn (D-63); S07 `Done` | Done |
-| S08 | S06 `Done` (S07 is done); first UI spec | Open |
+| S08 | S06 `Done` (S07 is done); first UI spec | Done |
 | S10 | Google OAuth client for localhost | Open |
 
 S08 waits for S06, not for S05.
