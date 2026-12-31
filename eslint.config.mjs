@@ -1,5 +1,8 @@
 import js from '@eslint/js';
+import nextPlugin from '@next/eslint-plugin-next';
 import boundaries from 'eslint-plugin-boundaries';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
@@ -32,6 +35,23 @@ function allowLayer(category, importedLayers, externalModules) {
   ];
 }
 
+// Folders of the web and what each one may import (frontend/architecture.md §4)
+const webModuleElement = { type: 'web-module', pattern: 'apps/web/src/modules/*', capture: ['moduleName'] };
+const webLayers = [
+  { category: 'web-app', pattern: 'apps/web/src/{app/**,proxy.ts}' },
+  { category: 'module-face', pattern: 'apps/web/src/modules/*/{components,hooks,models}/**' },
+  { category: 'module-screen', pattern: 'apps/web/src/modules/*/screens/**' },
+  { category: 'module-inside', pattern: 'apps/web/src/modules/*/{apis,stores,schemas,constants,utils}/**' },
+  { category: 'web-shared', pattern: 'apps/web/src/shared/**' },
+  { category: 'web-providers', pattern: 'apps/web/src/providers/**' },
+  { category: 'web-ui', pattern: 'apps/web/src/components/ui/**' },
+  { category: 'web-base', pattern: 'apps/web/{messages/**,src/{lib,i18n}/**,src/env.ts}' },
+];
+
+function allowWebLayer(category, importedLayers) {
+  return { from: { file: { categories: category } }, allow: { to: { file: { categories: importedLayers } } } };
+}
+
 const deepRelativeImports = {
   group: ['../../*'],
   message: 'Use the @/ alias or the package name (typescript.md §3).',
@@ -40,7 +60,7 @@ const deepRelativeImports = {
 export default defineConfig(
   { ignores: ['**/dist/**', '**/.next/**', '**/coverage/**', '**/.claude/**'] },
   {
-    files: ['**/*.ts'],
+    files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
     languageOptions: {
       parserOptions: { projectService: true },
@@ -180,6 +200,95 @@ export default defineConfig(
         },
       ],
     },
+  },
+  {
+    files: ['apps/web/**/*.{ts,tsx}'],
+    extends: [reactHooks.configs.flat.recommended, nextPlugin.configs['core-web-vitals'], jsxA11y.flatConfigs.strict],
+    settings: { next: { rootDir: `${import.meta.dirname}/apps/web` } },
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [{ name: 'axios', message: 'Call the API with httpClient or serverApi (data-and-state.md §1).' }],
+          patterns: [
+            deepRelativeImports,
+            { group: ['@unblock/db', '@unblock/db/*'], message: 'Only the API talks to the database.' },
+          ],
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: 'Only shared/seo/JsonLd.tsx writes raw HTML (D-55).',
+        },
+      ],
+    },
+  },
+  {
+    // next/og draws the preview image from plain tags
+    files: ['apps/web/src/shared/seo/buildOpenGraphImage.tsx'],
+    rules: { '@next/next/no-img-element': 'off' },
+  },
+  {
+    files: ['apps/web/src/shared/api/httpClient.ts'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [deepRelativeImports] }] },
+  },
+  {
+    files: ['apps/web/src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}', '**/*.d.ts'],
+    plugins: { boundaries },
+    settings: {
+      'boundaries/root-path': import.meta.dirname,
+      'boundaries/elements': [webModuleElement],
+      'boundaries/files': webLayers,
+      'import/resolver': { typescript: { project: 'apps/web/tsconfig.json' } },
+    },
+    rules: {
+      'boundaries/no-unknown-files': 'error',
+      'boundaries/dependencies': [
+        'error',
+        {
+          default: 'disallow',
+          policies: [
+            allowWebLayer('web-app', [
+              'web-app',
+              'module-face',
+              'module-screen',
+              'web-shared',
+              'web-providers',
+              'web-ui',
+              'web-base',
+            ]),
+            // A module uses all its own files, and only the public face of another one
+            {
+              from: { element: { type: 'web-module' } },
+              allow: {
+                to: {
+                  element: { type: 'web-module', captured: { moduleName: '{{ from.element.captured.moduleName }}' } },
+                },
+              },
+            },
+            allowWebLayer(
+              ['module-face', 'module-screen', 'module-inside'],
+              ['module-face', 'web-shared', 'web-ui', 'web-base'],
+            ),
+            allowWebLayer('web-shared', ['web-shared', 'web-ui', 'web-base']),
+            allowWebLayer('web-providers', ['web-providers', 'web-shared', 'web-base']),
+            allowWebLayer('web-ui', ['web-ui', 'web-base']),
+            allowWebLayer('web-base', ['web-base']),
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // Next.js reads the default export of these files
+    files: [
+      'apps/web/src/app/**/{page,layout,not-found,error,global-error,global-not-found,opengraph-image,sitemap,robots}.{ts,tsx}',
+      'apps/web/src/i18n/request.ts',
+    ],
+    rules: { 'no-restricted-exports': 'off' },
   },
   {
     files: ['**/*.config.ts'],

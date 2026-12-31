@@ -9,6 +9,7 @@ pnpm-lock.yaml
 packages/db/migrations/
 dist/
 .next/
+next-env.d.ts
 .turbo/
 coverage/
 playwright-report/
