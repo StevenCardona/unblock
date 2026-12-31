@@ -50,9 +50,9 @@ Endpoints: S33 subscriptions and preferences. Env: `NEXT_PUBLIC_VAPID_PUBLIC_KEY
 
 1. [ ] Push subscription hook + service worker handlers.
 2. [ ] Onboarding step 16 + "Ahora no".
-3. [ ] iOS install guide (detection + illustrated steps from S06).
+3. [ ] iOS install guide in the push flow (`IosInstallGuide` and `isIosBrowser` exist since S09).
 4. [ ] Settings notifications section + denied banner.
-5. [ ] Real-device check: Chrome Android, Chrome desktop, iPhone installed PWA (iOS ≥ 16.4).
+5. [ ] Real-device check, including the installation left from S09: Chrome Android, Chrome desktop, iPhone installed PWA (iOS ≥ 16.4).
 6. [ ] SEO row, feature-access row; close-out.
 
 ## Acceptance criteria

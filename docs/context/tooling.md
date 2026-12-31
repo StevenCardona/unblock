@@ -54,7 +54,7 @@ No tokens in the file; OAuth on first use with `/mcp`.
 
 | Server | Use |
 | --- | --- |
-| `context7` | Up-to-date docs of any library (Express, Drizzle, Better Auth, pg-boss, Next.js, Serwist, next-intl, TanStack Query…) |
+| `context7` | Up-to-date docs of any library (Express, Drizzle, Better Auth, pg-boss, Next.js, next-intl, TanStack Query…) |
 | `neon` | Inspect branches and schema, run checks — **`dev` branch only**; never writes to production without the user's OK |
 | `shadcn` | Browse and add components |
 | `next-devtools` | Next.js 16 dev server insight (routes, errors, cache) while `next dev` runs; used by `next-dev-loop` |

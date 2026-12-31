@@ -25,6 +25,13 @@
       "description": "Quizá el enlace cambió. Tu camino sigue en el mapa.",
       "goToMap": "Ir al mapa",
       "goToHome": "Ir al inicio"
+    },
+    "offline": {
+      "metaTitle": "Sin conexión",
+      "title": "Sin conexión",
+      "description": "Para practicar necesitas internet. Tu progreso está guardado hasta el último ejercicio.",
+      "retry": "Reintentar",
+      "note": "Volvemos solos cuando regrese la conexión."
     }
   },
   "errors": {
@@ -173,6 +180,28 @@
         "title": "Desbloquea tu inglés.",
         "description": "Tu primer paso toma menos de 5 minutos.",
         "start": "Empezar gratis"
+      }
+    }
+  },
+  "notifications": {
+    "install": {
+      "title": "Instala {brand}",
+      "description": "Ábrela en un toque, como cualquier app, y recibe tus recordatorios.",
+      "dismiss": "Ahora no",
+      "install": "Instalar"
+    },
+    "iosInstall": {
+      "share": {
+        "title": "Toca Compartir",
+        "description": "En la barra de Safari"
+      },
+      "add": {
+        "title": "\"Añadir a pantalla de inicio\"",
+        "description": "Baja en el menú"
+      },
+      "open": {
+        "title": "Abre {brand}",
+        "description": "Desde el ícono nuevo"
       }
     }
   }

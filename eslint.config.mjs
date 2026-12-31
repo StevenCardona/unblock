@@ -283,9 +283,18 @@ export default defineConfig(
     },
   },
   {
+    // The browser runs this file as it is, so it is JavaScript
+    files: ['apps/web/public/sw.js'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      globals: { self: 'readonly', caches: 'readonly', fetch: 'readonly', URL: 'readonly', Response: 'readonly' },
+    },
+    rules: { curly: ['error', 'all'], eqeqeq: 'error', 'no-console': 'error' },
+  },
+  {
     // Next.js reads the default export of these files
     files: [
-      'apps/web/src/app/**/{page,layout,not-found,error,global-error,global-not-found,opengraph-image,sitemap,robots}.{ts,tsx}',
+      'apps/web/src/app/**/{page,layout,not-found,error,global-error,global-not-found,opengraph-image,sitemap,robots,manifest}.{ts,tsx}',
       'apps/web/src/i18n/request.ts',
     ],
     rules: { 'no-restricted-exports': 'off' },

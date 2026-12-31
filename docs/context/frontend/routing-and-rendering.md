@@ -10,7 +10,7 @@ Two root layouts: one for **public, indexable pages** (locale in the URL) and on
 
 ```text
 src/app/
-  sitemap.ts  robots.ts  manifest.ts  sw.ts  global-error.tsx  global-not-found.tsx
+  sitemap.ts  robots.ts  manifest.ts  apple-icon.png  global-error.tsx  global-not-found.tsx
   [locale]/                                PUBLIC — root layout #1, <html lang={locale}>, indexable
     layout.tsx                             PublicShell, metadata defaults, hreflang
     page.tsx                               /  (es)  ·  /en  (en)            Welcome
@@ -127,7 +127,6 @@ What to prefetch: only the queries needed **above the fold** of the screen (the 
 - `partialPrefetching: true` goes with it, as Next.js 16.5 recommends for new apps.
 - The product root layout and `global-not-found.tsx` read the language from the visitor's cookie, so they export `instant = false`: they render per request and cannot be prerendered (D-78).
 - Next.js sends the shell of a product page before the page runs, so a `notFound()` there shows the right screen and `noindex` but answers 200, not 404. Unknown URLs do answer 404.
-- Cache Components with Serwist is checked in S09.
 
 ## 5. Loading, errors and not found
 

@@ -10,7 +10,7 @@ How `apps/web` is organised: folders, modules, module anatomy and import rules. 
 apps/web/
   next.config.ts               rewrites /api/* → API_URL; transpilePackages @unblock/contracts; typedRoutes; cacheComponents
   messages/es.json  en.json    all visible text, top-level key per module
-  public/                      icons, illustrations, rive/*.riv
+  public/                      icons, illustrations, rive/*.riv, sw.js (service worker, pwa.md)
   e2e/                         Playwright flows
   src/
     env.ts                     env validated with Zod (server / client parts)
