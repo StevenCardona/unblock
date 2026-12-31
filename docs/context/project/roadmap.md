@@ -9,7 +9,7 @@ Milestones of the MVP and the specs inside each. The spec list and statuses live
 | Milestone | Specs | Outcome a person can check | Release |
 | --- | --- | --- | --- |
 | **M0 — Foundation** | S01–S05 | Repo with CI; API, database and worker running locally; AI providers measured for text and speech (P-4 closed) | `v0.1.0` |
-| **M1 — Look and shell** | S06–S09 | Brand and visual system decided (P-1, P-2); wireframes of every MVP screen; web shell with public welcome page (SEO base) and installable PWA | `v0.2.0` |
+| **M1 — Look and shell** | S06–S09 | Brand and visual system decided (P-2; the name stays provisional, P-1); wireframes of every MVP screen; web shell with public welcome page (SEO base) and installable PWA | `v0.2.0` |
 | **M2 — First visit** | S10–S15 | A person signs up (Google or email), confirms, does onboarding, builds an avatar and explores the map with locks | `v0.3.0` |
 | **M3 — Exercises and placement** | S16–S21 | All 10 MVP exercise types play and get graded (text, audio, pronunciation); the placement test sets a level per skill | `v0.4.0` |
 | **M4 — The path** | S22–S26 | Stages unlock and complete with stars and mastery; daily plan, error bank, spaced review; communication profile and memories | `v0.5.0` |
@@ -52,7 +52,8 @@ Accounts, keys and decisions only the user can give, by the spec that first need
 | S03 | Neon project with a `dev` branch (created 2026-12-25); the user writes the connection strings in the env files of `packages/db` and `apps/api` | Done |
 | S04 | Gemini and Groq API keys in the env file of `apps/api` | Done |
 | S05 | Azure Speech resource (region chosen with the user) and an R2 dev bucket | Postponed (D-76) |
-| S06 close | Name availability (domain, handles, SIC classes 41 and 9/42); the 10 guides (P-2); who makes illustrations and Rive animations; budget for domain and trademark | Open |
+| S06 close | The 10 guides (P-2) and the illustration approach (D-77) | Done |
+| S47 | Name availability or a new name (P-1); budget for domain and trademark | Open |
 | S07 close | Placement full screen and Study sub-routes as drawn (D-63); S07 `Done` | Done |
 | S08 | S06 `Done` (S07 is done); first UI spec | Open |
 | S10 | Google OAuth client for localhost | Open |

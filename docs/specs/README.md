@@ -46,7 +46,7 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 | [S03](S03-database-settings-worker.md) | Database, settings and worker | db · api | `packages/db` on Neon `dev` with pgvector, migrations, seeds runner, PGlite tests, `app_settings` + settings service, pg-boss worker | Done |
 | [S04](S04-ai-gateway-text-spike.md) | AI gateway and text spike | ai · db · api | Gateway pipeline, routes/prompts/calls tables, fake + Gemini + Groq adapters, golden-set runner; grading and generation measured | Done |
 | [S05](S05-speech-spike.md) | Speech spike | ai · db · api | STT, pronunciation and TTS adapters with TTS cache; measured with real recordings; P-4 closed | Draft |
-| [S06](S06-brand-visual-system.md) | Brand and visual system | design · docs | Name (P-1), guides (P-2), DESIGN.md tokens, logo, PWA icons, illustration and motion direction | Draft |
+| [S06](S06-brand-visual-system.md) | Brand and visual system | design · docs | Guides (P-2), DESIGN.md tokens, logo, PWA icons, brand voice, illustration and motion direction; the name stays provisional (P-1) | In progress |
 | [S07](S07-ux-wireframes.md) | UX wireframes | design | Wireframes of every MVP screen with states, desktop and mobile | Done |
 | [S08](S08-web-foundation.md) | Web foundation | web | Next.js app: two root layouts, i18n (`/` es, `/en`), tokens + shadcn, data layer, SEO base, welcome page, global states | Draft |
 | [S09](S09-pwa-shell.md) | PWA shell | web | Manifest, Serwist service worker, offline page, install prompt | Draft |
@@ -117,6 +117,7 @@ Ideas agreed for after the MVP (D-29, D-38). Nothing here is planned until the u
 | 20 | Community correction of written answers (Busuu style) | Social | L | Idea |
 | 21 | SMS as second factor | Auth | S | Not planned (cost) |
 | 22 | Store: map themes, seasonal and limited items | Gamification | S | Phase 2 |
+| 23 | Dark theme | Design | M | Phase 2 (D-77) |
 
 ## Sizing rule
 

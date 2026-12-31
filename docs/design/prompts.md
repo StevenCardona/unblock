@@ -43,22 +43,17 @@ Show it at 16, 32, 64 and 256 px to prove it still reads small. Flat, no gradien
 
 ## 2. Favicon and PWA icons
 
-Save: `assets/icons/favicon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon-180.png`.
+Done in S06 from `assets/logo/mark.svg`: `assets/icons/` has `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `apple-touch-icon-180.png`. The favicon is `assets/logo/favicon.ico` and `mark.svg`. If the logo changes, make them again:
 
-```text
-Using the approved Unblock symbol (attached), produce app icons:
-- favicon: symbol only, transparent background, optimised for 16 and 32 px (thicker strokes if needed).
-- PWA 192 and 512: symbol centred on a night indigo #1C1846 rounded square, symbol in violet #5B4BE6 + lime accent.
-- Maskable 512: same, but the symbol must fit inside the central 80% safe zone (circle of 409 px diameter);
-  the background fills the whole canvas edge to edge.
-- Apple touch 180: no transparency, background #1C1846.
-```
+- 192 and 512: the logo as it is, transparent corners.
+- Maskable 512: the violet gradient fills the whole canvas and the symbol stays inside the central circle of 409 px.
+- Apple touch 180: the violet gradient fills the whole canvas, no transparency.
 
 ## 3. Link preview (Open Graph) background
 
 The OG image text is rendered in code with `next/og` ([`frontend/seo.md`](../context/frontend/seo.md)); only the background art is needed.
 
-Save: `assets/og/og-background.png` (1200×630).
+Done in S06: `assets/og/og-background.png` (1200×630), with three worlds of `assets/worlds/`. Prompt for a final version:
 
 ```text
 A 1200x630 background for link previews. Night indigo #1C1846 to #120F33, a soft 2D path of small rounded
@@ -72,7 +67,7 @@ Not needed now. Use real screenshots of the built app, never mockups presented a
 
 ## 5. The 10 world guides — character sheets
 
-Save: `assets/guides/NN-name.svg` (portrait 200×200, head and shoulders, coloured round background) and `assets/guides/NN-name-full.svg` (full body, transparent background). Names and looks: [`guides.md`](guides.md) (provisional, P-2).
+Save: `assets/guides/NN-name.svg` (portrait 200×200, head and shoulders, coloured round background) and `assets/guides/NN-name-full.svg` (full body, transparent background). Names and looks: [`guides.md`](guides.md).
 
 Base prompt (repeat for each row of `guides.md`, replacing the brackets):
 

@@ -21,7 +21,7 @@ Visual system: [`../../design/DESIGN.md`](../../design/DESIGN.md) (produced in S
 
 ## 3. Motion
 
-- Motion (Framer Motion) for UI transitions and the map; Rive for avatar, guides and celebrations.
+- Motion (Framer Motion) for UI transitions and the map; Rive for avatar, guides and celebrations once the final art exists; until then, the current SVGs with Motion (DESIGN.md, *Motion and celebrations*).
 - `MotionConfig reducedMotion="user"` plus the profile's "Animaciones reducidas"; with reduced motion, celebrations become a static badge.
 - Celebrations never block more than 3 s and can be skipped (KB 09 §9).
 - Rive files and the map canvas load with `next/dynamic`.

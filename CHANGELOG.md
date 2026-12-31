@@ -6,6 +6,7 @@ What shipped in Unblock, newest first. Format: [Keep a Changelog](https://keepac
 
 ### Added
 
+- The product has its visual system ready for the first screens: app icons, link-preview background, the 10 world guides, brand voice, and rules for motion and colour (S06).
 - The API can grade written answers and generate exercises with AI. Groq answers first and Gemini takes over when it fails; every call is recorded with its cost, and each learner has a usage limit. No screen or endpoint uses it yet (S04).
 - `pnpm --filter @unblock/api ai:evaluate` and `ai:sample-exercises` measure a model before it is chosen (S04).
 - The API reads its configurable numbers from the database, starting with the rate-limit maximums; a change applies within 60 seconds and needs no deploy (S03).

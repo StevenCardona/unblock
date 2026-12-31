@@ -10,6 +10,8 @@ Updated 2026-12-31.
 | Choose between Cloudflare R2 and the Neon bucket `uploads` declared in `neon.ts` | The user, with a proposal from the agent | S05 | [S03](../../specs/S03-database-settings-worker.md#follow-ups), D-23 |
 | A person who knows the English levels scores the 20 `WRITE_TASK` reference answers | The user finds the person | Grading real learners with AI | [S04](../../specs/S04-ai-gateway-text-spike.md#follow-ups), D-74 |
 | Paid AI plan, and confirmation of whether Groq trains with the texts it receives | The user | Real learners using AI | [S04](../../specs/S04-ai-gateway-text-spike.md#follow-ups), [KB 14 §2.1](../knowledge-base/14-ia.md) |
+| **Product name:** settle the availability of Unblock (domain, social handles, trademark) or choose another name, and the budget for domain and registration | The user decides; the agent helps with candidates | Buying a domain, publishing, S47 | P-1, D-77, [KB 17 §6](../knowledge-base/17-marca.md) |
+| Final art of guides, worlds and avatar, and Rive animations | The user | Nothing: the product is built with the current SVGs | D-77, [`prompts.md`](../../design/prompts.md) |
 
 ## What goes on without AI
 

@@ -85,8 +85,8 @@ Documentos técnicos (en inglés, fuera de esta carpeta):
 
 | # | Tema | Dónde |
 | --- | --- | --- |
-| P-1 | ~~Nombre y logo~~ (Unblock, decidido 2026-12-25). Falta: verificar disponibilidad (dominio, redes, SIC) | [`17-marca.md`](17-marca.md) |
-| P-2 | Nombres, ilustración y personalidad de las 10 guías | [`06-curriculo-y-mundos.md`](06-curriculo-y-mundos.md) §3 |
+| P-1 | Nombre: se construye como Unblock, provisional hasta resolver su disponibilidad (dominio, redes, marca). Se decide antes de comprar un dominio o publicar (D-77) | [`17-marca.md`](17-marca.md) §6 |
+| P-2 | ~~Nombres, ilustración y personalidad de las 10 guías~~ (aprobadas el 2026-12-31) | [`06-curriculo-y-mundos.md`](06-curriculo-y-mundos.md) §3 |
 | P-3 | Flujo para menores con consentimiento de los padres (fuera del MVP) | [`02-cuenta-y-acceso.md`](02-cuenta-y-acceso.md) §7 |
 | P-4 | Proveedores de IA definitivos por capacidad, tras los spikes S04 y S05 | [`14-ia.md`](14-ia.md) |
 | P-5 | Planes y precios | [`12-monetizacion.md`](12-monetizacion.md) |
