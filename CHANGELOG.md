@@ -6,6 +6,7 @@ What shipped in Unblock, newest first. Format: [Keep a Changelog](https://keepac
 
 ### Added
 
+- People create their character as the last question after signing up, and change it later from the user menu (`/avatar`): face, hair, clothes, accessories and background, or a random one (S14).
 - After signing up, people answer 14 short questions about their work and their English before reaching the map, in Spanish or English. Closing halfway loses nothing: they continue at the same question. The app is only for people over 18; a younger person sees a friendly message and the account is blocked (S13).
 - The API knows what each person's plan includes and how much they have used: `GET /api/me/entitlements`. Today everyone has the plan `free`, with everything included (S12).
 - People can create an account, confirm it with the code that arrives by email, sign in, recover their password and sign out, in Spanish and English. The terms (`/terms`) and the privacy policy (`/privacy`) have public pages, still with draft texts. The map now asks for a session (S11).

@@ -54,7 +54,7 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 | [S11](S11-auth-screens.md) | Sign-up and sign-in screens | web · api | Sign-up, email code, sign-in with second step, password recovery, sign-out, legal pages, session guards | Done |
 | [S12](S12-entitlements.md) | Entitlements | api · db · contracts | Features, the `free` plan, usage counters, `EntitlementsService`, `GET /api/me/entitlements` | Done |
 | [S13](S13-onboarding.md) | Onboarding | api · db · contracts · web | Question wizard with resume, projection to profile, age rule, initial hypothesis | Done |
-| [S14](S14-avatar-builder.md) | Avatar builder | api · db · contracts · web | Avatar parts, builder screen, `AvatarFigure` | Draft |
+| [S14](S14-avatar-builder.md) | Avatar builder | api · db · contracts · web | Avatar parts, builder screen, `AvatarFigure` | Done |
 | [S15](S15-curriculum-explore-map.md) | Curriculum and explore map | api · db · contracts · web · repo (e2e) | Seasons, worlds, stages, guides seeded; map and world screens in explore mode; e2e flow 1 | Draft |
 | [S16](S16-exercise-engine.md) | Exercise engine | api · db · contracts · ai | Templates, generation, shared pool, attempts, automatic grading, integrity events | Draft |
 | [S17](S17-open-and-spoken-grading.md) | Open and spoken grading | api · db · contracts · ai | Audio upload, grading job (STT, pronunciation, evaluation), feedback, error classification, ratings | Draft |

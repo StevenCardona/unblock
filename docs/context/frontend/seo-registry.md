@@ -27,7 +27,7 @@ Columns: **Index** = indexable · **Locales** = URL locales (public) or `profile
 | Route | Title key | Spec | Status |
 | --- | --- | --- | --- |
 | `/onboarding` | `onboarding.metaTitle` | S13 | built |
-| `/avatar` | `avatar.metaTitle` | S14 | planned |
+| `/avatar` | `avatar.metaTitle` | S14 | built |
 | `/map` | `map.metaTitle` | S15 | planned |
 | `/map/worlds/[worldKey]` | `map.world.metaTitle` (with world name) | S15, S23 | planned |
 | `/placement` | `placement.metaTitle` | S21 | planned |
