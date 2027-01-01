@@ -65,7 +65,8 @@ Better Auth React client (`lib/authClient.ts`) for sign-up, sign-in, OTP, TOTP, 
 | --- | --- | --- |
 | Server data | React Query | plan, profile, worlds, attempts |
 | URL | nuqs | study filters, glossary search, tabs, admin pagination |
-| Form | react-hook-form | sign-up, settings, onboarding answer |
+| Form | react-hook-form | sign-up, settings |
+| Form whose questions come from the API | local state + the check of `packages/contracts` | onboarding step |
 | Local UI | `useState` in the component | dialog open, selected chip |
 | Shared client flow | Zustand store in the module's `stores/` | `playerStore` (current exercise, timers, local answer buffer), `recorderStore`, `celebrationStore` (queue of celebrations) |
 
