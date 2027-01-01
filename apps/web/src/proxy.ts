@@ -7,7 +7,7 @@ import { routes } from '@/shared/constants/routes';
 import { sessionCookiePrefix } from '@/shared/constants/sessionCookiePrefix';
 
 const handlePublicLocale = createMiddleware(routing);
-const productPaths = [routes.map(), routes.onboarding()];
+const productPaths = [routes.map(), routes.onboarding(), routes.avatar()];
 
 /**
  * Locale of the public pages, and a quick exit for visitors without a session cookie on the product ones. The cookie may
@@ -28,5 +28,5 @@ export function proxy(request: NextRequest): NextResponse {
 
 // Next.js reads the matcher at build time, so every public path and every product path is written here
 export const config = {
-  matcher: ['/', '/es', '/en', '/(terms|privacy)', '/(es|en)/(terms|privacy)', '/map/:path*', '/onboarding'],
+  matcher: ['/', '/es', '/en', '/(terms|privacy)', '/(es|en)/(terms|privacy)', '/map/:path*', '/onboarding', '/avatar'],
 };

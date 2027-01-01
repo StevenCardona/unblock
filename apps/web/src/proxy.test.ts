@@ -8,7 +8,7 @@ function visit(path: string, cookie = '') {
 }
 
 describe('proxy', () => {
-  it.each(['/map', '/onboarding'])('sends a visitor without a session from %s to the sign-in', (path) => {
+  it.each(['/map', '/onboarding', '/avatar'])('sends a visitor without a session from %s to the sign-in', (path) => {
     expect(visit(path).headers.get('location')).toBe('http://localhost:3002/sign-in');
   });
 
