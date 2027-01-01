@@ -38,6 +38,11 @@ Prerequisites are **never** redirects in the API: it answers with the code; the 
 
 All are included in plan `free` in the MVP, but the check runs from day 1 (D-20).
 
+- `consume(userId, feature, amount, tx)` counts a use, whole or not at all, and is safe when two requests arrive together. Call it inside the transaction of the action it pays for; do not `check` first.
+- `assert(userId, feature)` is for what is not counted, such as `advanced_stats`. `check(userId, feature, amount)` answers without throwing.
+- A feature without a period is a maximum to hold: `check(userId, 'streak_freezes_max', held + 1)`.
+- Days and months follow the learner's timezone. Unlimited uses are counted too, so a future limit can be chosen with real numbers.
+
 | Feature | Kind | Checked by | Spec |
 | --- | --- | --- | --- |
 | `daily_stages` | quota/day | Start stage session (`consume` 1) | S22 |

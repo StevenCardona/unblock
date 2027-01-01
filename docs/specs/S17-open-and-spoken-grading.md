@@ -24,7 +24,7 @@ Written answers and recorded speech are graded asynchronously with the template 
 - Rules: combine criteria into skill scores with template weights, round AI scores to multiples of 5, clamp 0–100; feedback assembly with max 3 corrections (`gentle` style = 2, used once S26 exists).
 - Table `attempt_errors` (category keys validated against `error_categories`); `exercise_ratings` (👍/👎 + optional reason).
 - Retry once for production types (`is_retry`, does not change the stage score).
-- Entitlement `speaking_minutes` consumed per graded audio minute; technical audio limit (60 min/day).
+- Entitlement `speaking_minutes` consumed per graded audio minute (`usage_counters` keeps whole numbers: decide how answers shorter than a minute add up); technical audio limit (60 min/day).
 - Prompt versions stored on the attempt.
 
 **Out (and where it goes):**

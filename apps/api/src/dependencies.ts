@@ -5,6 +5,7 @@ import { AiGateway } from '@/ai/ai-gateway';
 import type { Env } from '@/env';
 import { createEmailSender, type EmailSender } from '@/infrastructure/email/email-sender';
 import { AuthService } from '@/modules/auth/auth.service';
+import { EntitlementsService } from '@/modules/entitlements/entitlements.service';
 import type { ServerState } from '@/shared/http/graceful-shutdown';
 import { createRateLimitPolicies, type RateLimitPolicies } from '@/shared/http/rate-limit-policies';
 import { createLogger, type Logger } from '@/shared/logger';
@@ -19,6 +20,7 @@ export type AppDependencies = {
   closeDatabase: () => Promise<void>;
   clock: Clock;
   settings: SettingsService;
+  entitlements: EntitlementsService;
   rateLimitPolicies: RateLimitPolicies;
   ai: AiGateway;
   emailSender: EmailSender;
@@ -47,6 +49,7 @@ export function createAppDependencies(env: Env): AppDependencies {
     closeDatabase,
     clock: systemClock,
     settings,
+    entitlements: new EntitlementsService({ database, clock: systemClock }),
     rateLimitPolicies: createRateLimitPolicies(settings),
     ai: new AiGateway({ database, settings, clock: systemClock, adapters: createAdapterRegistry(env) }),
     emailSender,

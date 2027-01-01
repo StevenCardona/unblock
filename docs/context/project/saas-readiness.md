@@ -11,7 +11,7 @@ Everything a real software-as-a-service product needs beyond features, with its 
 | **Accounts** | Sign-up, sign-in, 2FA, recovery, sessions | planned | S10, S11, S35 |
 | | Roles and admin access | planned | S38 |
 | | Organisation / team accounts (B2B) | mapped | Phase 2+ idea |
-| **Monetisation** | Entitlements checked from day 1 | planned | S12 |
+| **Monetisation** | Entitlements checked from day 1 | done (API) | S12; locked states in S20 |
 | | Plans and prices (P-5) | mapped | KB 12 |
 | | Payment provider adapter, webhooks, invoices, taxes | mapped | Backlog #14 |
 | | Free trial, coupons, refunds policy | mapped | With billing |

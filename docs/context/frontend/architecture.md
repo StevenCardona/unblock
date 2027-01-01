@@ -51,7 +51,7 @@ apps/web/
 | `study` | For you, concepts, notes, glossary, saved, mistakes (split by feature) | `StudyScreen`, `ConceptScreen` | S30–S32 |
 | `settings` | Account, goals, reminder, language, notifications, security, privacy, vacation, reduced motion | `SettingsScreen` | S34–S36 |
 | `notifications` | Push permission flow, subscription, iPhone install guide | — (flows used by onboarding and settings) | S34 |
-| `entitlements` | `useEntitlements`, `FeatureGate`, locked states | — ([`feature-access.md`](feature-access.md)) | S12 |
+| `entitlements` | `useEntitlements`, `FeatureGate`, locked states | — ([`feature-access.md`](feature-access.md)) | S20 |
 | `analytics` | App-session heartbeat, typed product events (KB 10 §6) | — | S37 |
 
 ## 3. Inside a module

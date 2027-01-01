@@ -38,4 +38,13 @@ export class UserProfilesRepository {
 
     return profile?.uiLanguage;
   }
+
+  async findTimezone(userId: string): Promise<string | undefined> {
+    const [profile] = await this.executor
+      .select({ timezone: userProfiles.timezone })
+      .from(userProfiles)
+      .where(eq(userProfiles.userId, userId));
+
+    return profile?.timezone;
+  }
 }

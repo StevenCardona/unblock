@@ -109,15 +109,15 @@ Conventions: snake_case; `id uuid` primary keys (v7); `created_at` / `updated_at
 
 | Table | Key columns |
 | --- | --- |
-| `features` | key (PK), type (`boolean`,`quota`), description |
-| `plans` | id, key (`free`, …), name, status |
-| `plan_features` | plan_id, feature_key, enabled, limit_value, period (`day`,`month`,`lifetime`) · PK |
-| `subscriptions` | id, user_id, plan_id, status, provider, provider_ref, current_period_end, trial_ends_at |
-| `credit_ledger` | id, user_id, amount (±), reason, ref_id |
-| `usage_counters` | user_id, feature_key, period_start, used · PK |
-| `products` / `purchases` | id, key, price, currency / id, user_id, product_id, provider_ref, status |
+| `features` | key (PK, enum `feature_key`), type (`boolean`,`quota`), description |
+| `plans` | key (PK: `free`, …), name |
+| `plan_features` | plan_key, feature_key, enabled, limit_value (null = unlimited), period (`day`,`month`,`lifetime`; null = not counted), updated_by · PK (plan_key, feature_key) |
+| `subscriptions` (billing) | id, user_id, plan_key, status, provider, provider_ref, current_period_end, trial_ends_at |
+| `credit_ledger` (billing) | id, user_id, amount (±), reason, ref_id |
+| `usage_counters` | user_id, feature_key, period_start (date in the learner's timezone), used · PK (user_id, feature_key, period_start) |
+| `products` / `purchases` (billing) | id, key, price, currency / id, user_id, product_id, provider_ref, status |
 
-In the MVP every user resolves to plan `free` (no `subscriptions` row needed).
+In the MVP every user resolves to plan `free`. The tables marked "billing" are created with the billing spec (D-86).
 
 ## 10. AI
 

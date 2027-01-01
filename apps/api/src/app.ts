@@ -6,6 +6,7 @@ import type { AppDependencies } from '@/dependencies';
 import type { Env } from '@/env';
 import { createHealthRouter } from '@/health.routes';
 import { createAuthRouter } from '@/modules/auth/auth.routes';
+import { createEntitlementsRouter } from '@/modules/entitlements/entitlements.routes';
 import { createPrivacyRouter } from '@/modules/privacy/privacy.routes';
 import { createProfileRouter } from '@/modules/profile/profile.routes';
 import { generateOpenApiDocument } from '@/openapi';
@@ -38,6 +39,7 @@ export function buildApp(dependencies: AppDependencies, env: Env): Express {
   app.locals.readActor = (request, response) => dependencies.auth.readActor(request, response);
   app.use(createAuthRouter(dependencies));
   app.use(createProfileRouter(dependencies));
+  app.use(createEntitlementsRouter(dependencies));
   app.use(createPrivacyRouter(dependencies));
 
   if (env.NODE_ENV === 'development') {
