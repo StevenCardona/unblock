@@ -2,13 +2,20 @@ import type { UiLanguage } from '@unblock/contracts/profile/ui-language';
 import type { DatabaseExecutor } from '@unblock/db/client';
 import { users, type User } from '@unblock/db/schema/auth/users';
 import { userProfiles, type NewUserProfile, type UserProfile } from '@unblock/db/schema/profile/user-profiles';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 
 export class UserProfilesRepository {
   constructor(private readonly executor: DatabaseExecutor) {}
 
   async insert(profile: NewUserProfile): Promise<void> {
     await this.executor.insert(userProfiles).values(profile);
+  }
+
+  async update(userId: string, change: Partial<NewUserProfile>): Promise<void> {
+    await this.executor
+      .update(userProfiles)
+      .set({ ...change, updatedAt: sql`now()` })
+      .where(eq(userProfiles.userId, userId));
   }
 
   async findWithUser(userId: string): Promise<{ user: User; profile: UserProfile } | undefined> {
