@@ -1,3 +1,5 @@
+import { defaultAvatarConfig } from '@unblock/contracts/avatar/avatar';
+import { toAvatarAnswer } from '@unblock/contracts/avatar/avatar-answer';
 import type {
   OnboardingOptionResponse,
   OnboardingQuestionResponse,
@@ -81,6 +83,10 @@ function suggestAnswer(
   options: OnboardingOptionResponse[],
   { name, timezone }: { name: string; timezone: string },
 ): string[] {
+  if (questionKey === 'avatar') {
+    return toAvatarAnswer(defaultAvatarConfig);
+  }
+
   const suggestions: Record<string, string | undefined> = {
     display_name: name,
     country: suggestCountry(

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { readAvatarAnswer } from '../avatar/avatar-answer.ts';
 import type { OnboardingAnswers, OnboardingQuestionResponse } from './onboarding.ts';
 
 type AnswerProblem = { path: string; code: string };
@@ -61,5 +62,7 @@ function createAnswerSchema({ type, config, options }: AnsweredQuestion): z.ZodT
     case 'time':
       // Hours and minutes, without seconds
       return z.array(z.iso.time({ precision: -1 })).max(1);
+    case 'avatar':
+      return z.array(z.string()).refine((values) => readAvatarAnswer(values) !== undefined);
   }
 }

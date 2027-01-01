@@ -1,3 +1,5 @@
+import { defaultAvatarConfig } from '@unblock/contracts/avatar/avatar';
+import { toAvatarAnswer } from '@unblock/contracts/avatar/avatar-answer';
 import { onboardingSchema, type OnboardingAnswers } from '@unblock/contracts/onboarding/onboarding';
 import { users } from '@unblock/db/schema/auth/users';
 import { onboardingAnswers } from '@unblock/db/schema/onboarding/onboarding-answers';
@@ -34,6 +36,7 @@ const answersByStep: Record<number, OnboardingAnswers> = {
   12: { target_reason: ['interview'], target_date: ['2026-02-01'] },
   13: { daily_minutes: ['10'], reminder_time: ['19:30'] },
   14: { about_me: ["Hi! I'm Camila, a frontend developer."] },
+  15: { avatar: toAvatarAnswer({ ...defaultAvatarConfig, hairStyle: 'curly' }) },
 };
 
 let dependencies: TestDependencies;
@@ -91,7 +94,7 @@ describe('/api/onboarding', () => {
   it('starts at the first step, with the name and the country suggested', async () => {
     const { steps, currentStep } = await readOnboarding();
 
-    expect(steps).toHaveLength(14);
+    expect(steps).toHaveLength(15);
     expect(currentStep).toBe(1);
     expect(steps[0]?.title).toBe('¿Cómo quieres que te llamemos?');
     expect(steps[0]?.questions[0]).toMatchObject({ key: 'display_name', answer: null, suggestion: ['Ana'] });
@@ -164,6 +167,7 @@ describe('/api/onboarding', () => {
       'reminder_time',
       'invalid_format',
     ],
+    ['a character without all its pieces', 15, { avatar: ['hairStyle:curly'] }, 'avatar', 'custom'],
     ['the answer of another step', 1, { display_name: ['Cami'], role: ['qa'] }, 'role', 'unrecognized_keys'],
   ])('refuses %s', async (_case, step, answers, path, code) => {
     const response = await saveStep(step, answers);
@@ -231,7 +235,9 @@ describe('/api/onboarding', () => {
       reminderTime: '19:30:00',
       onboardingCompletedAt: now,
     });
-    expect(answers).toHaveLength(19);
+    expect(answers).toHaveLength(20);
+    const avatar = await browser.get('/api/me/avatar').expect(200);
+    expect(avatar.body).toEqual({ config: { ...defaultAvatarConfig, hairStyle: 'curly' } });
     const response = await saveStep(1);
     expect(response.status).toBe(409);
     expect(response.body).toMatchObject({ code: 'onboarding.completed' });

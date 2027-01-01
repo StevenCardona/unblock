@@ -1,3 +1,4 @@
+import { readAvatarAnswer } from '@unblock/contracts/avatar/avatar-answer';
 import { findAnswerProblems } from '@unblock/contracts/onboarding/find-answer-problems';
 import type { OnboardingAnswers, OnboardingResponse } from '@unblock/contracts/onboarding/onboarding';
 
@@ -8,6 +9,7 @@ import { isUnderage } from '@/modules/onboarding/rules/is-underage';
 import { projectAnswers } from '@/modules/onboarding/rules/project-answers';
 import { GetOnboardingUseCase } from '@/modules/onboarding/use-cases/get-onboarding/get-onboarding.use-case';
 import { UserProfilesRepository } from '@/modules/profile/repositories/user-profiles.repository';
+import { SaveAvatarUseCase } from '@/modules/profile/use-cases/save-avatar/save-avatar.use-case';
 import { UpdateProfileUseCase } from '@/modules/profile/use-cases/update-profile/update-profile.use-case';
 import { conflict, forbidden, notFound, validationFailed } from '@/shared/errors/app-error';
 import type { Actor } from '@/shared/http/access';
@@ -19,6 +21,7 @@ type StepAnswers = { step: number; answers: OnboardingAnswers };
 export class SaveOnboardingStepUseCase {
   private readonly getOnboarding: GetOnboardingUseCase;
   private readonly updateProfile = new UpdateProfileUseCase();
+  private readonly saveAvatar = new SaveAvatarUseCase();
 
   constructor(private readonly dependencies: Pick<AppDependencies, 'database' | 'clock'>) {
     this.getOnboarding = new GetOnboardingUseCase(dependencies);
@@ -87,6 +90,11 @@ export class SaveOnboardingStepUseCase {
       Object.entries(answers).map(([questionKey, values]) => ({ userId, questionKey, values, answeredAt })),
     );
     await this.updateProfile.execute(userId, projectAnswers(answers), tx);
+
+    const avatar = readAvatarAnswer(answers['avatar'] ?? []);
+    if (avatar) {
+      await this.saveAvatar.execute(userId, avatar, tx);
+    }
 
     // The tools depend on the role, so another role asks for them again
     if (newRole !== undefined && previousRole && previousRole.values[0] !== newRole) {
