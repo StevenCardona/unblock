@@ -20,7 +20,7 @@ The learner builds a 2D character from parts — face shape, skin tone, hair and
 
 - Table `avatars` (config jsonb, source `builder`); a parts catalog as typed seed data (part kind, option key, asset key, colourable) — store-only parts are marked but locked until S29.
 - API: get my avatar + catalog; save my avatar (validated against the catalog).
-- Web `modules/avatar`: `AvatarScreen` (`/avatar`), builder components, `AvatarFigure` (public face of the module), onboarding step activation (question 15 → `active`).
+- Web `modules/avatar`: `AvatarScreen` (`/avatar`), builder components, `AvatarFigure` (public face of the module), onboarding question 15, added to the seeds with its type `avatar` (S13 did not seed it).
 - Asset pipeline for parts (SVG/PNG layers from S06), loaded lazily.
 
 **Out (and where it goes):**
@@ -62,7 +62,7 @@ The learner builds a 2D character from parts — face shape, skin tone, hair and
 1. [ ] Parts catalog seed (from S06 art) + `avatars` table + migration.
 2. [ ] Use cases + routes + tests (unknown part → 400, locked part → `avatar.part_locked`).
 3. [ ] `AvatarFigure` renderer + builder components; random/default config.
-4. [ ] Activate onboarding question 15 using the builder; `/avatar` screen.
+4. [ ] Add onboarding question 15 (seed, type and component) using the builder; `/avatar` screen.
 5. [ ] Messages, SEO row, accessibility (part pickers keyboard-usable, labels for colours).
 6. [ ] Manual check desktop + mobile; close-out.
 

@@ -18,7 +18,7 @@ The learner turns notifications on from the onboarding (question 16) or the sett
 
 **In:**
 
-- Onboarding question 16 activated (seed status `active`): explanation card → browser permission → subscribe (S33 endpoint); "Ahora no" allowed.
+- Onboarding question 16, added to the seeds with its type `permission` (S13 did not seed it): explanation card → browser permission → subscribe (S33 endpoint); "Ahora no" allowed.
 - `modules/notifications`: `usePushSubscription` (permission state, subscribe/unsubscribe, VAPID public key from env), `IosInstallGuide` (detects iOS Safari not installed), `NotificationSettingsSection` (types × push/email toggles, reminder time).
 - Service worker: `push` event shows the notification (title, body, icon, deep link), `notificationclick` focuses/opens the app at the link and calls the open endpoint.
 - Settings: temporary `/profile/settings` page with the notifications section (S35 adds the other sections around it).

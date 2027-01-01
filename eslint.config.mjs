@@ -302,7 +302,7 @@ export default defineConfig(
   {
     // Next.js reads the default export of these files
     files: [
-      'apps/web/src/app/**/{page,layout,not-found,error,global-error,global-not-found,opengraph-image,sitemap,robots,manifest}.{ts,tsx}',
+      'apps/web/src/app/**/{page,layout,loading,not-found,error,global-error,global-not-found,opengraph-image,sitemap,robots,manifest}.{ts,tsx}',
       'apps/web/src/i18n/request.ts',
     ],
     rules: { 'no-restricted-exports': 'off' },

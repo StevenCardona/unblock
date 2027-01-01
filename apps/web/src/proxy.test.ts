@@ -8,8 +8,8 @@ function visit(path: string, cookie = '') {
 }
 
 describe('proxy', () => {
-  it('sends a visitor without a session from a product page to the sign-in', () => {
-    expect(visit('/map').headers.get('location')).toBe('http://localhost:3002/sign-in');
+  it.each(['/map', '/onboarding'])('sends a visitor without a session from %s to the sign-in', (path) => {
+    expect(visit(path).headers.get('location')).toBe('http://localhost:3002/sign-in');
   });
 
   it.each(['unblock.session_token=abc', '__Secure-unblock.session_token=abc'])('lets %s through', (cookie) => {

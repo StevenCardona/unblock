@@ -11,11 +11,13 @@ import { routes } from '@/shared/constants/routes';
 import { BlockedAccount } from './BlockedAccount';
 
 type SessionGateProps = {
+  /** What these pages are for; who is on the other side is sent there */
+  onboarding: 'completed' | 'pending';
   children: ReactNode;
 };
 
 /** Lets only signed-in learners through, and leaves who they are ready for `useMe`. */
-export async function SessionGate({ children }: SessionGateProps) {
+export async function SessionGate({ onboarding, children }: SessionGateProps) {
   const session = await readSession();
 
   if (session.status === 'guest') {
@@ -23,6 +25,14 @@ export async function SessionGate({ children }: SessionGateProps) {
   }
   if (session.status === 'blocked') {
     return <BlockedAccount />;
+  }
+
+  const { onboardingCompleted } = session.me.profile;
+  if (onboarding === 'completed' && !onboardingCompleted) {
+    redirect(routes.onboarding());
+  }
+  if (onboarding === 'pending' && onboardingCompleted) {
+    redirect(routes.map());
   }
 
   const queryClient = getQueryClient();

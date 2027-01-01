@@ -21,10 +21,10 @@ Conventions: snake_case; `id uuid` primary keys (v7); `created_at` / `updated_at
 
 | Table | Key columns |
 | --- | --- |
-| `user_profiles` | user_id (PK), display_name, birth_date, country, timezone, ui_language (`es`,`en`), role, seniority, stack text[], goals text[], contexts text[], struggles text[], speaking_feeling, self_level jsonb (per skill), target_date, target_reason, daily_minutes, reminder_time, onboarding_completed_at, placement_completed_at, explore_tutorial_completed_at, reduced_motion, vacation_until, account_status (`active`,`blocked`,`deletion_pending`), deletion_requested_at |
-| `onboarding_questions` | id, key, step, type (`single`,`multi`,`open`,`slider`,`date`,`time`,`avatar`,`permission`), text_es, text_en, config jsonb (min/max, limits), editable_later, sort_order, status |
-| `onboarding_options` | id, question_id, value, label_es, label_en, icon, depends_on jsonb (e.g. stack chips by role), sort_order |
-| `onboarding_answers` | user_id, question_id, option_values text[], open_text, answered_at · unique (user_id, question_id) |
+| `user_profiles` | user_id (PK), display_name, birth_date, country, timezone, ui_language (`es`,`en`), role, seniority, stack text[], goals text[], contexts text[], struggles text[], speaking_feeling, self_level jsonb (per skill, 1–5), initial_sublevels jsonb (per skill, 1–15), target_date, target_reason, daily_minutes, reminder_time, onboarding_completed_at, placement_completed_at, explore_tutorial_completed_at, reduced_motion, vacation_until, account_status (`active`,`blocked`,`deletion_pending`), deletion_requested_at |
+| `onboarding_questions` | key (PK), step (one screen), sort_order, type (`single`,`multi`,`open`,`slider`,`date`,`time`; S14 adds `avatar` and S34 `permission`), title_es, title_en, description_es, description_en (only the first question of a step), label_es, label_en, config jsonb (optional, min, max, past or future dates), updated_by |
+| `onboarding_options` | (question_key, value) PK, label_es, label_en, description_es, description_en, icon, roles text[] (null = every role), sort_order, updated_by |
+| `onboarding_answers` | (user_id, question_key) PK, values text[] (empty = skipped), answered_at |
 | `avatars` | user_id (PK), config jsonb (parts and colors), source (`builder`,`ai_photo`), image_key |
 | `communication_profiles` | user_id (PK), formality, regionalisms text[], emoji_level, humor, english_ratio, correction_style, motivators text[], last_analyzed_at, texts_since_analysis |
 | `user_memories` | id, user_id, type (`fact`,`event`,`preference`,`session_summary`), content, event_date, importance (1–5), embedding vector, source_ref, archived_at |

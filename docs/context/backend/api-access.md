@@ -63,7 +63,7 @@ Planned groups; exact paths and schemas live in `packages/contracts` and OpenAPI
 | `GET /api/legal-documents/:kind/current` | privacy | public | — | — | `reads` | S10 |
 | `GET /api/me` · `PATCH /api/me/profile` | profile | session | — | — | `reads` / `writes` | S10, S35 |
 | `GET /api/me/entitlements` | entitlements | session | — | — | `reads` | S12 |
-| `/api/onboarding/*` | onboarding | session | writes refused once completed (`onboarding.completed`) | — | `writes` | S13 |
+| `/api/onboarding/*` | onboarding | session | writes refused once completed (`onboarding.completed`); ending needs every step (`onboarding.incomplete`) | — | `reads` / `writes` | S13 |
 | `/api/me/avatar` · `/api/avatar-parts` | profile | session | `onboarding_completed` to save | — | `writes` | S14 |
 | `GET /api/map` · `GET /api/worlds/:worldKey` | curriculum + progress | session | — (explore mode returns locks) | — | `reads` | S15 |
 | `/api/placement/*` | assessment | session | `onboarding_completed` | `placement_retake` on retake | `writes` | S18 |

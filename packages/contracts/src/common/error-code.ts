@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import type { AiErrorCode } from '../ai/errors.ts';
 import type { EntitlementErrorCode } from '../entitlements/errors.ts';
+import type { OnboardingErrorCode } from '../onboarding/errors.ts';
 import type { PrivacyErrorCode } from '../privacy/errors.ts';
 
 /** Error codes any endpoint can return. Each module adds its own codes in its `errors.ts`. */
@@ -20,4 +21,4 @@ export const globalErrorCodeSchema = z.enum([
 export type GlobalErrorCode = z.infer<typeof globalErrorCodeSchema>;
 
 /** Every code the API can answer with. A module adds the type of its own codes here. */
-export type ErrorCode = GlobalErrorCode | AiErrorCode | EntitlementErrorCode | PrivacyErrorCode;
+export type ErrorCode = GlobalErrorCode | AiErrorCode | EntitlementErrorCode | OnboardingErrorCode | PrivacyErrorCode;

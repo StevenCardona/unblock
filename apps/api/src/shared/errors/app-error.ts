@@ -31,6 +31,10 @@ export function forbidden(code: ErrorCode): AppError {
   return new AppError(403, code);
 }
 
+export function conflict(code: ErrorCode): AppError {
+  return new AppError(409, code);
+}
+
 export function entitlementRequired(feature: FeatureKey): AppError {
   return new AppError(403, 'entitlement.required', { meta: { feature } });
 }

@@ -71,7 +71,11 @@
     "PASSWORD_TOO_SHORT": "La contraseña es muy corta.",
     "PASSWORD_TOO_LONG": "La contraseña es muy larga.",
     "EMAIL_NOT_VERIFIED": "Falta confirmar tu correo. Te enviamos un código.",
-    "CONSENTS_REQUIRED": "Actualizamos los textos legales. Recarga la página, léelos y acéptalos de nuevo."
+    "CONSENTS_REQUIRED": "Actualizamos los textos legales. Recarga la página, léelos y acéptalos de nuevo.",
+    "onboarding": {
+      "completed": "Ya respondiste estas preguntas. Ve al mapa para seguir.",
+      "incomplete": "Falta alguna respuesta. Recarga la página para verla."
+    }
   },
   "map": {
     "metaTitle": "Mapa",
@@ -353,6 +357,63 @@
     "userMenu": {
       "label": "Tu cuenta",
       "signOut": "Cerrar sesión"
+    }
+  },
+  "onboarding": {
+    "metaTitle": "Cuéntanos de ti",
+    "progress": "Pregunta {current} de {total}",
+    "back": "Atrás",
+    "skip": "Saltar",
+    "continue": "Continuar",
+    "saving": "Guardando…",
+    "retry": "Reintentar",
+    "saveError": "No pudimos guardar tu respuesta. Tu selección sigue aquí.",
+    "textLength": "Entre {min} y {max} caracteres.",
+    "timezone": "Tu zona horaria: {name} ({offset}).",
+    "date": {
+      "day": "Día",
+      "month": "Mes",
+      "year": "Año",
+      "choose": "Elige"
+    },
+    "problems": {
+      "required": {
+        "single": "Elige una opción para continuar.",
+        "multi": "Elige al menos una opción para continuar.",
+        "slider": "Elige un punto de 1 a 5.",
+        "open": "Escribe tu respuesta para continuar.",
+        "date": "Completa la fecha para continuar.",
+        "time": "Elige una hora para continuar."
+      },
+      "too_small": {
+        "open": "Escribe al menos {min} caracteres.",
+        "date": "Esa fecha ya pasó. Elige una de hoy en adelante."
+      },
+      "too_big": {
+        "open": "Escribe máximo {max} caracteres.",
+        "multi": "Elige máximo {max} opciones.",
+        "date": "Esa fecha todavía no llega. Revísala."
+      },
+      "invalid_format": {
+        "date": "Esa fecha no existe. Revísala."
+      },
+      "unknown": "Revisa esta respuesta."
+    },
+    "resume": {
+      "title": "¡Volviste, {name}!",
+      "description": "Seguimos donde quedaste: pregunta {current} de {total}. Ya guardamos lo anterior.",
+      "continue": "Seguir"
+    },
+    "done": {
+      "title": "¡Listo, {name}!",
+      "description": "Ya sabemos cómo acompañarte.",
+      "guide": "Gracias por contarnos de ti. Recorre todo con calma.",
+      "goToMap": "Ir al mapa"
+    },
+    "underage": {
+      "title": "Por ahora la app es solo para mayores de 18",
+      "description": "Gracias por tu interés. Borraremos tus datos en 7 días. Esperamos verte más adelante.",
+      "leave": "Salir"
     }
   }
 }

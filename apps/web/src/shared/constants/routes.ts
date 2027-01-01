@@ -3,6 +3,7 @@ import type { Route } from 'next';
 /** Address of every product screen. `as Route` marks the ones whose page arrives with a later spec. */
 export const routes = {
   map: (): Route => '/map',
+  onboarding: (): Route => '/onboarding',
   offline: (): Route => '/offline',
   study: () => '/study' as Route, // S32
   signUp: (): Route => '/sign-up',
