@@ -11,16 +11,22 @@ export function useEnterApp(): () => Promise<void> {
   const queryClient = useQueryClient();
 
   return async () => {
+    let destination = routes.map();
+
     clearPendingEmail();
 
     try {
       const me = await queryClient.query(meQueryOptions(httpClient));
       saveLocaleCookie(me.profile.uiLanguage);
+
+      if (!me.profile.onboardingCompleted) {
+        destination = routes.onboarding();
+      }
     } catch {
       // The session is open: the app itself shows what is wrong, for example a blocked account
     }
 
     // A full page load, so no screen of the visitor stays in memory
-    window.location.assign(routes.map());
+    window.location.assign(destination);
   };
 }

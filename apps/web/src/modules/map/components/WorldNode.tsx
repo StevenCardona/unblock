@@ -27,6 +27,7 @@ export function WorldNode({ world }: WorldNodeProps) {
           alt=""
           width={84}
           height={84}
+          loading="eager"
           className={cn(isLocked && 'opacity-45 grayscale')}
         />
         {isLocked && (
