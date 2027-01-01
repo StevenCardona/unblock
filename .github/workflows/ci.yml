@@ -34,6 +34,44 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: unblock
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    # Nothing here is secret: the database lives as long as the job
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/unblock
+      DATABASE_DIRECT_URL: postgresql://postgres:postgres@localhost:5432/unblock
+      BETTER_AUTH_SECRET: only-for-the-throwaway-database-of-ci
+      ADMIN_ORIGIN: http://localhost:3803
+      TRUST_PROXY_HOPS: '0'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          install: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate
+      - run: pnpm db:seed
+      - run: pnpm --filter @unblock/web e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright
+          path: |
+            apps/web/playwright-report/
+            apps/web/test-results/
+            apps/web/e2e/api.log
+          retention-days: 7
+
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 5

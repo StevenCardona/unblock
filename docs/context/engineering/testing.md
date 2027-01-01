@@ -41,7 +41,7 @@ What every spec tests, with which tool, and where the tests live. Goal: confiden
 
 ## 4. Critical flows (Playwright)
 
-Added by the spec that makes the flow exist; never removed. Run against the running API with `AI_FAKE=true` and console email, on a throwaway Postgres in CI.
+Added by the spec that makes the flow exist; never removed. `pnpm --filter @unblock/web e2e` builds and starts its own API (port 5456, `AI_FAKE=true`, console email) and web (port 3802), so the apps of `pnpm dev` stay as they are. Locally it uses the database of `apps/api/.env` (Neon `dev`, where it leaves an `e2e-…@example.com` account); in CI, a throwaway Postgres.
 
 | # | Flow | Added in |
 | --- | --- | --- |

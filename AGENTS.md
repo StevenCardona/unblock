@@ -140,9 +140,9 @@ pnpm db:generate --name s<nn>-<slug>               # Drizzle migration from sche
 pnpm db:migrate     # apply migrations · Neon dev server only
 pnpm db:seed        # refresh the seeds · Neon dev server only
 pnpm --filter @unblock/contracts test              # one workspace
+pnpm --filter @unblock/web e2e                     # Playwright: builds and starts its own API and web
 
 # With their specs
-pnpm --filter @unblock/web e2e                     # Playwright (from S15)
 pnpm --filter @unblock/api ai:evaluate -- …        # golden-set run (from S04)
 ```
 

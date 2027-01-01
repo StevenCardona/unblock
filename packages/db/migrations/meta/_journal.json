@@ -43,6 +43,13 @@
       "when": 1798831720104,
       "tag": "0005_s14-avatar-builder",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798833908103,
+      "tag": "0006_s15-curriculum",
+      "breakpoints": true
     }
   ]
 }

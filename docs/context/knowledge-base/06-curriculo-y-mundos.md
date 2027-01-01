@@ -13,7 +13,20 @@ Temporada (= nivel del mapa: A1, A2, B1, B2, C1)
 ```
 
 - **Currículo en espiral:** los mismos 10 contextos se repiten en cada temporada con más complejidad. En A2 el daily es "ayer hice, hoy haré"; en B2 es "explicar un trade-off y proponer alternativas".
-- El orden de los mundos dentro de una temporada se **personaliza** con las metas y contextos del onboarding. Si su meta es entrevistas, "Job Interview" sube de posición. "First Day" siempre es el primero de A1 y A2.
+- El orden de los mundos dentro de una temporada se **personaliza** con las metas y contextos del onboarding. Si su meta es entrevistas, "Job Interview" sube de posición. "First Day" siempre es el primero de A1 y A2. Cada mundo suma **2 puntos por cada situación** elegida y **1 por cada meta**; los empates siguen el orden de §2 (aprobado el 2027-01-01):
+
+  | Mundo | Situaciones (2 puntos) | Metas (1 punto) |
+  | --- | --- | --- |
+  | Daily Standup | Dailies y reuniones | Trabajo actual |
+  | Tickets & Bugs | Documentación | Trabajo actual, leer documentación |
+  | Slack & Email | Chat, correos | Trabajo remoto |
+  | Feedback & Code Review | Code review | — |
+  | Client Meeting | Reuniones con clientes | Hablar con clientes |
+  | Demo & Presentation | Presentaciones y demos | Hablar con clientes, ascender |
+  | 1:1 & Career | — | Ascender |
+  | Job Interview | Entrevistas | Entrevistas, trabajo remoto |
+
+- **Antes de la prueba de nivel** se muestra la temporada más alta que alcancen al menos 2 habilidades según las respuestas del onboarding, con tope en **B1** (aprobado el 2027-01-01).
 - Cada mundo tiene **5 pasos + reto final** en el MVP (configurable por mundo).
 - El contenido de los pasos (los ejercicios) se genera por IA; la **estructura** (mundos, pasos, objetivos can-do de cada paso, guías) es contenido fijo que se edita en el panel.
 
@@ -32,7 +45,7 @@ Temporada (= nivel del mapa: A1, A2, B1, B2, C1)
 | 9 | Incidents (`incidents`) | Algo falló en producción | Comunicar un incidente; escribir un resumen post-incidente | Pasado continuo, causa y efecto |
 | 10 | Job Interview (`job-interview`) | Entrevista técnica y de comportamiento | Contar una experiencia con el método STAR; hablar de su experiencia | Mezcla de tiempos, presente perfecto continuo |
 
-Los objetivos can-do exactos por temporada y paso se cargan como datos semilla en `can_do_statements` (spec S15). En el MVP se cargan las temporadas **A1, A2 y B1** completas; B2 y C1 se agregan después desde el panel.
+Los objetivos can-do exactos por temporada y paso se cargan como datos semilla en `can_do_statements` (spec S15). Son textos propios guiados por el MCER: uno por mundo, subnivel y habilidad. En el MVP se cargan las temporadas **A1, A2 y B1** completas; B2 y C1 se agregan después desde el panel.
 
 ## 3. Guías de los mundos
 

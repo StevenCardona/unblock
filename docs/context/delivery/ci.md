@@ -12,7 +12,7 @@ Runs on every pull request into `dev` or `main` and on push to them. Concurrency
 | --- | --- | --- |
 | `quality` | checkout → `pnpm/setup` (pnpm from `packageManager`, Node from `.nvmrc`, store cached) → `pnpm install --frozen-lockfile` → `pnpm lint` → `pnpm typecheck` → `pnpm test` → `pnpm build` (Turborepo runs only what changed, with its cache) | yes |
 | `audit` | `pnpm audit --audit-level=high` | yes |
-| `e2e` (from S15) | Postgres service with pgvector → migrations and seeds → API (`AI_FAKE=true`, console email) and web (production build) → Playwright; HTML report and traces uploaded as artifacts | yes |
+| `e2e` | Postgres service with pgvector → migrations and seeds → API (`AI_FAKE=true`, console email) and web (production build) → Playwright, which builds and starts both apps; on a failure, the HTML report, the traces and the API log are uploaded as artifacts | yes |
 
 **CI needs no secrets:** tests use PGlite and the fake AI adapter; e2e uses a throwaway Postgres container. Production secrets never exist in CI until a deploy workflow is added (S47).
 

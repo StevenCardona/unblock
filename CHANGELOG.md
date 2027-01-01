@@ -6,6 +6,8 @@ What shipped in Unblock, newest first. Format: [Keep a Changelog](https://keepac
 
 ### Added
 
+- After the questions, people see their map: the 10 work worlds of their season, ordered by their goals, with their character next to the first one. Each world has a page with its guide, its 5 stages and its final challenge. Everything stays locked until the placement test, which is not available yet (S15).
+- Every pull request runs an end-to-end test from the welcome page to the map, and `pnpm --filter @unblock/web e2e` runs it locally (S15).
 - People create their character as the last question after signing up, and change it later from the user menu (`/avatar`): face, hair, clothes, accessories and background, or a random one (S14).
 - After signing up, people answer 14 short questions about their work and their English before reaching the map, in Spanish or English. Closing halfway loses nothing: they continue at the same question. The app is only for people over 18; a younger person sees a friendly message and the account is blocked (S13).
 - The API knows what each person's plan includes and how much they have used: `GET /api/me/entitlements`. Today everyone has the plan `free`, with everything included (S12).

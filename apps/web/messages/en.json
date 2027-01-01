@@ -73,13 +73,40 @@
     "EMAIL_NOT_VERIFIED": "Your email is not confirmed yet. We sent you a code.",
     "CONSENTS_REQUIRED": "We updated the legal texts. Reload the page, read them and accept them again.",
     "onboarding": {
+      "required": "First answer a few short questions.",
       "completed": "You already answered these questions. Go to the map to continue.",
       "incomplete": "An answer is missing. Reload the page to see it."
+    },
+    "curriculum": {
+      "world_not_found": "We could not find that world."
     }
   },
   "map": {
-    "metaTitle": "Map",
-    "title": "Map"
+    "metaTitle": "Your map",
+    "title": "Your map",
+    "season": "Season {level} · Work English",
+    "levelPending": "Level: no test yet",
+    "worlds": "Worlds of the season",
+    "locked": "Locked",
+    "character": "Your character",
+    "editCharacter": "Change your character",
+    "nextSteps": "What you can do",
+    "placement": {
+      "title": "You're exploring",
+      "description": "Take your placement test and we build your path from your level in each skill.",
+      "short": "Take your placement test to start your path",
+      "action": "Take the test",
+      "comingSoon": "The test is coming soon. For now, explore the worlds."
+    },
+    "world": {
+      "metaTitle": "{world}",
+      "back": "Map",
+      "position": "World {position} of {total} · {level}",
+      "stages": "What you will practise",
+      "exploreMode": "Take your placement test to open these steps.",
+      "stage": "{number} · {title}",
+      "finalChallenge": "Final challenge · {title}"
+    }
   },
   "marketing": {
     "header": {

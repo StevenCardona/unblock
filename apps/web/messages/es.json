@@ -73,13 +73,40 @@
     "EMAIL_NOT_VERIFIED": "Falta confirmar tu correo. Te enviamos un código.",
     "CONSENTS_REQUIRED": "Actualizamos los textos legales. Recarga la página, léelos y acéptalos de nuevo.",
     "onboarding": {
+      "required": "Primero responde unas preguntas cortas.",
       "completed": "Ya respondiste estas preguntas. Ve al mapa para seguir.",
       "incomplete": "Falta alguna respuesta. Recarga la página para verla."
+    },
+    "curriculum": {
+      "world_not_found": "No encontramos ese mundo."
     }
   },
   "map": {
-    "metaTitle": "Mapa",
-    "title": "Mapa"
+    "metaTitle": "Tu mapa",
+    "title": "Tu mapa",
+    "season": "Temporada {level} · Inglés de trabajo",
+    "levelPending": "Nivel: sin prueba",
+    "worlds": "Mundos de la temporada",
+    "locked": "Bloqueado",
+    "character": "Tu personaje",
+    "editCharacter": "Cambiar tu personaje",
+    "nextSteps": "Qué puedes hacer",
+    "placement": {
+      "title": "Estás explorando",
+      "description": "Haz tu prueba de nivel y armamos tu camino según tu nivel en cada habilidad.",
+      "short": "Haz tu prueba de nivel para empezar tu camino",
+      "action": "Hacer la prueba",
+      "comingSoon": "La prueba llega pronto. Por ahora, explora los mundos."
+    },
+    "world": {
+      "metaTitle": "{world}",
+      "back": "Mapa",
+      "position": "Mundo {position} de {total} · {level}",
+      "stages": "Lo que vas a practicar",
+      "exploreMode": "Haz tu prueba de nivel para abrir estos pasos.",
+      "stage": "{number} · {title}",
+      "finalChallenge": "Reto final · {title}"
+    }
   },
   "marketing": {
     "header": {
