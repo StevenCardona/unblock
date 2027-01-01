@@ -11,6 +11,7 @@ const emails: EmailContent[] = [
   { template: 'password-changed' },
   { template: 'already-registered' },
   { template: 'sign-in-locked', variables: { lockoutMinutes: 15 } },
+  { template: 'admin-invitation', variables: { setPasswordUrl: 'http://localhost:3003/forgot-password' } },
 ];
 
 describe('renderEmail', () => {

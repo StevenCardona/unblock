@@ -5,6 +5,8 @@ import helmet, { type HelmetOptions } from 'helmet';
 import type { AppDependencies } from '@/dependencies';
 import type { Env } from '@/env';
 import { createHealthRouter } from '@/health.routes';
+import { createAdminRouter } from '@/modules/admin/admin.admin-routes';
+import { createAuthAdminRouter } from '@/modules/auth/auth.admin-routes';
 import { createAuthRouter } from '@/modules/auth/auth.routes';
 import { createCurriculumRouter } from '@/modules/curriculum/curriculum.routes';
 import { createEntitlementsRouter } from '@/modules/entitlements/entitlements.routes';
@@ -39,7 +41,10 @@ export function buildApp(dependencies: AppDependencies, env: Env): Express {
   app.use('/api', dependencies.rateLimitPolicies.default);
 
   app.locals.readActor = (request, response) => dependencies.auth.readActor(request, response);
+  app.locals.readAdminActor = (request, response) => dependencies.auth.readAdminActor(request, response);
   app.use(createAuthRouter(dependencies));
+  app.use(createAuthAdminRouter(dependencies));
+  app.use(createAdminRouter(dependencies));
   app.use(createProfileRouter(dependencies));
   app.use(createEntitlementsRouter(dependencies));
   app.use(createOnboardingRouter(dependencies));

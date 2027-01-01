@@ -103,7 +103,10 @@ describe('defineRoute', () => {
     expect(response.body).toMatchObject({ status: 401, code: 'auth.unauthenticated' });
   });
 
-  it('keeps admin routes closed for a signed-in person', async () => {
+  it.each([
+    { role: 'super_admin', status: 204 },
+    { role: 'analyst', status: 403 },
+  ] as const)('answers $status to a $role on a route for super admins', async ({ role, status }) => {
     const app = createRouteTestApp(
       (router) => {
         defineRoute(router, {
@@ -118,13 +121,14 @@ describe('defineRoute', () => {
         });
       },
       undefined,
-      () => Promise.resolve({ userId: 'user-1', role: 'super_admin', sessionId: 'session-1' }),
+      undefined,
+      () => Promise.resolve({ userId: 'user-1', role, sessionId: 'session-1' }),
     );
 
     const response = await supertest(app).get('/api/admin/notes');
 
-    expect(response.status).toBe(403);
-    expect(response.body).toMatchObject({ code: 'auth.forbidden' });
+    expect(response.status).toBe(status);
+    expect(response.body).toMatchObject(status === 403 ? { code: 'auth.forbidden' } : {});
   });
 
   it('counts the limit per user when there is a session', async () => {

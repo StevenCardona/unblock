@@ -14,7 +14,8 @@ const apiLayers = [
   { category: 'routes', pattern: 'apps/api/src/**/*.{routes,admin-routes,job}.ts' },
   {
     category: 'auth',
-    pattern: 'apps/api/src/modules/auth/{auth,auth.service,auth-hooks,auth-settings,sign-in-lockout}.ts',
+    pattern:
+      'apps/api/src/modules/auth/{auth,admin-auth,auth-options,auth.service,auth-hooks,auth-settings,sign-in-lockout}.ts',
   },
   { category: 'service', pattern: 'apps/api/src/modules/entitlements/entitlements.service.ts' },
   { category: 'use-case', pattern: 'apps/api/src/modules/**/*.use-case.ts' },
@@ -23,6 +24,7 @@ const apiLayers = [
   { category: 'mapper', pattern: 'apps/api/src/modules/**/mappers/*.ts' },
   { category: 'infrastructure', pattern: 'apps/api/src/{ai,infrastructure}/**/*.ts' },
   { category: 'shared', pattern: 'apps/api/src/shared/**/*.ts' },
+  { category: 'script', pattern: 'apps/api/src/scripts/*.ts' },
   { category: 'app', pattern: 'apps/api/src/{main,worker,app,dependencies,env,jobs,openapi}.ts' },
 ];
 
@@ -180,6 +182,7 @@ export default defineConfig(
             ...allowLayer('mapper', [], []),
             ...allowLayer('infrastructure', ['infrastructure', 'shared', 'app'], ['**']),
             ...allowLayer('shared', ['shared', 'app'], ['**']),
+            ...allowLayer('script', ['use-case', 'repository', 'shared', 'app'], ['core']),
             ...allowLayer('app', ['app', 'routes', 'auth', 'service', 'infrastructure', 'shared'], ['**']),
           ],
         },

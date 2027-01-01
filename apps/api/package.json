@@ -12,6 +12,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "admin:create-first": "tsx --env-file-if-exists=.env src/scripts/create-super-admin.ts",
     "ai:evaluate": "tsx --env-file-if-exists=.env src/ai/golden-set/run-golden-set.ts",
     "ai:sample-exercises": "tsx --env-file-if-exists=.env src/ai/golden-set/generate-exercise-samples.ts"
   },

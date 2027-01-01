@@ -9,6 +9,10 @@ export class UsersRepository {
     await this.executor.delete(users).where(and(eq(users.email, email), eq(users.emailVerified, false)));
   }
 
+  async recordSignIn(userId: string, signedInAt: Date): Promise<void> {
+    await this.executor.update(users).set({ lastSignInAt: signedInAt }).where(eq(users.id, userId));
+  }
+
   async delete(userId: string): Promise<void> {
     await this.executor.delete(users).where(eq(users.id, userId));
   }

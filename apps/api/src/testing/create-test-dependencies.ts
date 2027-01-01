@@ -18,6 +18,7 @@ export type TestDependencies = AppDependencies & { emailSender: FakeEmailSender 
 type TestDependenciesOptions = { testDatabase?: TestDatabase; clock?: Clock; refusesLeakedPasswords?: boolean };
 
 export const testOrigin = 'http://localhost:3002';
+export const testAdminOrigin = 'http://localhost:3003';
 
 const fixedClock: Clock = { now: () => new Date('2026-01-15T12:00:00Z') };
 
@@ -35,7 +36,7 @@ export async function createTestDependencies({
   const authConfig = {
     secret: 'a-secret-only-for-tests-of-32-characters',
     webOrigin: testOrigin,
-    adminOrigin: 'http://localhost:3003',
+    adminOrigin: testAdminOrigin,
     isProduction: false,
     refusesLeakedPasswords,
   };
@@ -57,6 +58,7 @@ export async function createTestDependencies({
     }),
     emailSender,
     auth: new AuthService({ database, clock, settings, emailSender, logger }, authConfig),
+    adminOrigin: testAdminOrigin,
     logger,
     serverState: { isDraining: false },
   };

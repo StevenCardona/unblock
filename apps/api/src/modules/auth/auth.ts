@@ -1,56 +1,31 @@
-import { randomUUIDv7 } from 'node:crypto';
-
-import { accounts } from '@unblock/db/schema/auth/accounts';
-import { sessions } from '@unblock/db/schema/auth/sessions';
-import { twoFactors } from '@unblock/db/schema/auth/two-factors';
-import { users } from '@unblock/db/schema/auth/users';
-import { verifications } from '@unblock/db/schema/auth/verifications';
-import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { betterAuth } from 'better-auth';
-import { admin, emailOTP, haveIBeenPwned, twoFactor } from 'better-auth/plugins';
+import { admin, haveIBeenPwned, twoFactor } from 'better-auth/plugins';
 
-import type { AppDependencies } from '@/dependencies';
-
-import { createAuthHooks } from './auth-hooks.ts';
+import {
+  buildAuthOptions,
+  clientIpHeader,
+  createEmailCodes,
+  secondsPerDay,
+  type AuthConfig,
+  type AuthDependencies,
+} from './auth-options.ts';
 import type { AuthSettings } from './auth-settings.ts';
-import { SignInLockout } from './sign-in-lockout.ts';
 import { RegisterLearnerUseCase } from './use-cases/register-learner/register-learner.use-case.ts';
 import { SendAccountEmailUseCase } from './use-cases/send-account-email/send-account-email.use-case.ts';
 
-export type AuthDependencies = Pick<AppDependencies, 'database' | 'clock' | 'settings' | 'emailSender' | 'logger'>;
-
-export type AuthConfig = {
-  secret: string;
-  webOrigin: string;
-  adminOrigin: string;
-  isProduction: boolean;
-  /** Asks Have I Been Pwned with 5 characters of the hash of the password. Tests turn it off. */
-  refusesLeakedPasswords: boolean;
-};
-
-/** The header where `AuthService` leaves the address that Express trusts. */
-export const clientIpHeader = 'x-client-ip';
-
-const secondsPerDay = 24 * 60 * 60;
-
-/** Better Auth with the rules of KB 02. Only the endpoints listed in `auth.routes.ts` are reachable. */
+/** Better Auth for learners, with the rules of KB 02. Only the endpoints listed in `auth.routes.ts` are reachable. */
 export function createAuth(dependencies: AuthDependencies, config: AuthConfig, settings: AuthSettings) {
-  const { database, logger } = dependencies;
   const registerLearner = new RegisterLearnerUseCase(dependencies);
   const sendAccountEmail = new SendAccountEmailUseCase(dependencies);
+  const options = buildAuthOptions(dependencies, config, settings);
   const { codeLength, codeExpiryMinutes, codeMaxAttempts } = settings;
 
   return betterAuth({
-    appName: 'Unblock',
+    ...options,
     baseURL: config.webOrigin,
     basePath: '/api/auth',
-    secret: config.secret,
-    trustedOrigins: [config.webOrigin, config.adminOrigin],
-    database: drizzleAdapter(database, {
-      provider: 'pg',
-      transaction: true,
-      schema: { user: users, session: sessions, account: accounts, verification: verifications, twoFactor: twoFactors },
-    }),
+    trustedOrigins: [config.webOrigin],
+    advanced: { ...options.advanced, cookiePrefix: 'unblock' },
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: true,
@@ -62,8 +37,6 @@ export function createAuth(dependencies: AuthDependencies, config: AuthConfig, s
       onPasswordReset: ({ user }) => sendAccountEmail.execute({ user, content: { template: 'password-changed' } }),
     },
     emailVerification: { sendOnSignUp: true, sendOnSignIn: true, autoSignInAfterVerification: true },
-    session: { expiresIn: settings.sessionDays * secondsPerDay },
-    hooks: createAuthHooks(dependencies, new SignInLockout(dependencies, config.secret)),
     databaseHooks: {
       user: {
         create: {
@@ -81,27 +54,7 @@ export function createAuth(dependencies: AuthDependencies, config: AuthConfig, s
       },
     },
     plugins: [
-      emailOTP({
-        otpLength: codeLength,
-        expiresIn: codeExpiryMinutes * 60,
-        allowedAttempts: codeMaxAttempts,
-        storeOTP: 'hashed',
-        disableSignUp: true,
-        overrideDefaultEmailVerification: true,
-        sendVerificationOTP: async ({ email, otp, type }, context) => {
-          const owner = await context?.context.internalAdapter.findUserByEmail(email);
-
-          if (owner) {
-            await sendAccountEmail.execute({
-              user: owner.user,
-              content: {
-                template: type === 'forget-password' ? 'reset-code' : 'verification-code',
-                variables: { code: otp, expiresInMinutes: codeExpiryMinutes },
-              },
-            });
-          }
-        },
-      }),
+      createEmailCodes(dependencies, settings),
       twoFactor({
         trustDeviceMaxAge: settings.trustedDeviceDays * secondsPerDay,
         // Leaves time to ask for a second code and use it
@@ -121,30 +74,6 @@ export function createAuth(dependencies: AuthDependencies, config: AuthConfig, s
       admin(),
       haveIBeenPwned({ enabled: config.refusesLeakedPasswords }),
     ],
-    // Our own policies limit the routes, with their maximums in app_settings
-    rateLimit: { enabled: false },
-    telemetry: { enabled: false },
-    logger: {
-      level: 'warn',
-      // Only the message: the details can carry an email
-      log: (level, message) => {
-        logger[level === 'error' ? 'error' : 'warn']({ source: 'better-auth' }, message);
-      },
-    },
-    advanced: {
-      cookiePrefix: 'unblock',
-      useSecureCookies: config.isProduction,
-      // Better Auth turns this check off by itself under a test runner
-      disableOriginCheck: false,
-      ipAddress: { ipAddressHeaders: [clientIpHeader] },
-      database: { generateId: () => randomUUIDv7() },
-      // Answers without waiting for the email, so the time it takes does not tell whether the account exists
-      backgroundTasks: {
-        handler: (task) => {
-          void task;
-        },
-      },
-    },
   });
 }
 

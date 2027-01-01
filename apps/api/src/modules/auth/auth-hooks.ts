@@ -1,9 +1,10 @@
 import { consentsRequiredCode } from '@unblock/contracts/auth/sign-up';
-import { APIError, createAuthMiddleware } from 'better-auth/api';
+import { APIError, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
 import { z } from 'zod';
 
 import type { AppDependencies } from '@/dependencies';
 
+import { UsersRepository } from './repositories/users.repository.ts';
 import type { SignInLockout } from './sign-in-lockout.ts';
 import { PrepareSignUpUseCase } from './use-cases/prepare-sign-up/prepare-sign-up.use-case.ts';
 import { SendAccountEmailUseCase } from './use-cases/send-account-email/send-account-email.use-case.ts';
@@ -15,10 +16,14 @@ type HookContext = Parameters<Parameters<typeof createAuthMiddleware>[0]>[0];
 const attemptPaths = [
   '/sign-in/email',
   '/two-factor/verify-otp',
+  '/two-factor/verify-totp',
+  '/two-factor/verify-backup-code',
   '/email-otp/verify-email',
   '/email-otp/reset-password',
 ];
-const wrongAttemptCodes = ['INVALID_EMAIL_OR_PASSWORD', 'INVALID_CODE', 'INVALID_OTP'];
+const wrongAttemptCodes = ['INVALID_EMAIL_OR_PASSWORD', 'INVALID_CODE', 'INVALID_BACKUP_CODE', 'INVALID_OTP'];
+/** The ones that prove the person has their authenticator app. */
+const authenticatorPaths = ['/two-factor/verify-totp', '/two-factor/verify-backup-code'];
 
 const bodyWithEmailSchema = z.object({ email: z.string().toLowerCase() });
 const errorBodySchema = z.object({ code: z.string() });
@@ -37,6 +42,10 @@ export function createAuthHooks(dependencies: HookDependencies, signInLockout: S
       await refuseWhileLocked(context);
       return undefined;
     }
+    if (context.path === '/two-factor/enable') {
+      await refuseSecondAuthenticator(context);
+      return undefined;
+    }
 
     // Same answer as a sent code, so it does not tell whether the account exists
     return (await wasCodeJustSent(context)) ? context.json({ success: true }) : undefined;
@@ -49,6 +58,9 @@ export function createAuthHooks(dependencies: HookDependencies, signInLockout: S
     }
     if (attemptPaths.includes(context.path)) {
       await countAttempt(context);
+    }
+    if (authenticatorPaths.includes(context.path)) {
+      await markSessionAsVerified(context);
     }
 
     return undefined;
@@ -103,6 +115,25 @@ export function createAuthHooks(dependencies: HookDependencies, signInLockout: S
       runInBackground(
         sendAccountEmail.execute({ user: owner.user, content: { template: 'sign-in-locked', variables: lockout } }),
       );
+    }
+  }
+
+  /** Without this, an older session and the password would be enough to replace the app of its owner. */
+  async function refuseSecondAuthenticator(context: HookContext): Promise<void> {
+    const session = await getSessionFromCtx(context);
+
+    if (session?.user['twoFactorEnabled']) {
+      throw new APIError('FORBIDDEN', { code: 'TWO_FACTOR_ALREADY_ENABLED', message: 'The app is already set up' });
+    }
+  }
+
+  /** Only a session that these endpoints just opened: a wrong code, or one in an older session, opens none. */
+  async function markSessionAsVerified(context: HookContext): Promise<void> {
+    const { newSession, internalAdapter } = context.context;
+
+    if (newSession) {
+      await internalAdapter.updateSession(newSession.session.token, { twoFactorVerified: true });
+      await new UsersRepository(dependencies.database).recordSignIn(newSession.user.id, dependencies.clock.now());
     }
   }
 
