@@ -13,7 +13,7 @@ How we record what shipped. Two audiences: the team (what changed technically) a
 ```markdown
 ## [Unreleased]
 ### Added
-- Learners can sign up with Google or email and confirm their email with a 6-digit code (S10, S11).
+- Learners can sign up with email and confirm it with a 6-digit code (S10, S11).
 ```
 
 - The `writing-changelogs` skill helps write entries; commits stay Conventional Commits, but the changelog is written by hand from the outcomes (commit lists are not release notes).

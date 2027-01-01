@@ -9,18 +9,18 @@ Columns: **Index** = indexable · **Locales** = URL locales (public) or `profile
 | Route | Index | Locales | Title key | Description key | OG | JSON-LD | Sitemap | Spec | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `/` · `/en` | yes | es, en | `marketing.welcome.metaTitle` | `marketing.welcome.metaDescription` | generated | `Organization`, `WebSite` | yes · 1.0 | S08 (base), S11 (final copy) | built |
-| `/terms` · `/en/terms` | yes | es, en | `marketing.legal.termsTitle` | `marketing.legal.termsDescription` | default | `WebPage` | yes · 0.3 | S11 | planned |
-| `/privacy` · `/en/privacy` | yes | es, en | `marketing.legal.privacyTitle` | `marketing.legal.privacyDescription` | default | `WebPage` | yes · 0.3 | S11 | planned |
+| `/terms` · `/en/terms` | yes | es, en | `marketing.legal.terms.title` | `marketing.legal.terms.metaDescription` | generated | `WebPage` | yes · 0.3 | S11 | built |
+| `/privacy` · `/en/privacy` | yes | es, en | `marketing.legal.privacy.title` | `marketing.legal.privacy.metaDescription` | generated | `WebPage` | yes · 0.3 | S11 | built |
 
 ## Auth routes (`(product)/(auth)`)
 
 | Route | Index | Locales | Title key | Spec | Status |
 | --- | --- | --- | --- | --- | --- |
-| `/sign-up` | no (follow) | profile/browser | `auth.signUp.metaTitle` | S11 | planned |
-| `/sign-in` | no (follow) | profile/browser | `auth.signIn.metaTitle` | S11 | planned |
-| `/sign-in/verify` | no | profile/browser | `auth.secondFactor.metaTitle` | S11 | planned |
-| `/verify` | no | profile/browser | `auth.verifyEmail.metaTitle` | S11 | planned |
-| `/forgot-password` | no | profile/browser | `auth.forgotPassword.metaTitle` | S11 | planned |
+| `/sign-up` | no (follow) | profile/browser | `auth.signUp.metaTitle` | S11 | built |
+| `/sign-in` | no (follow) | profile/browser | `auth.signIn.metaTitle` | S11 | built |
+| `/sign-in/verify` | no | profile/browser | `auth.secondFactor.metaTitle` | S11 | built |
+| `/verify` | no | profile/browser | `auth.verifyEmail.metaTitle` | S11 | built |
+| `/forgot-password` | no | profile/browser | `auth.forgotPassword.metaTitle` | S11 | built |
 
 ## Product routes (`(product)`, all `noindex, nofollow`, never in the sitemap)
 

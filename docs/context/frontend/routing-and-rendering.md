@@ -121,7 +121,8 @@ What to prefetch: only the queries needed **above the fold** of the screen (the 
 
 ## 4. Caching (Cache Components)
 
-- `cacheComponents: true` in `next.config.ts` (D-54). Public pages and their data are cached with `'use cache'` + `cacheLife` (e.g. legal documents: `days`); product pages are dynamic per user (cookies) and wrapped in `Suspense`.
+- `cacheComponents: true` in `next.config.ts` (D-54). Public pages and their data are cached with `'use cache'` + `cacheLife` (e.g. legal documents: `minutes`, because the sign-up accepts the version in force); product pages are dynamic per user (cookies) and wrapped in `Suspense`.
+- Public data of the API is read with `publicServerApi`, which sends no cookies, after `connection()`: the build runs without the API.
 - Server prefetch of private data is never cached across users.
 - React Query on the client keeps its own cache (`staleTime` 30 s defaults, [`data-and-state.md`](data-and-state.md) §3).
 - `partialPrefetching: true` goes with it, as Next.js 16.5 recommends for new apps.
@@ -138,8 +139,8 @@ What to prefetch: only the queries needed **above the fold** of the screen (the 
 
 | Layer | Does | Trust |
 | --- | --- | --- |
-| `proxy.ts` | Locale routing for public paths; redirects by the presence of the Better Auth cookie (no cookie on a product path → `/sign-in`; cookie on an auth path → `/map`) | UX only — fast, not secure |
-| Product layouts (server) | Read the session through `serverApi` (`GET /api/me`); no session → `redirect('/sign-in')`; onboarding pending → `/onboarding`; onboarding done on `/onboarding` → `/map`; blocked → blocked state | Correct UX on first paint |
+| `proxy.ts` | Locale routing for public paths; no Better Auth cookie on a product path → `/sign-in`. It never redirects because there **is** a cookie, which may be old (D-85). Each new public or product path is added to its `matcher` | UX only — fast, not secure |
+| Product layouts (server) | `SessionGate` in `(app)` and `GuestGate` in `(auth)`, inside `Suspense`, read the session through `serverApi` (`GET /api/me`): no session → `/sign-in`; signed in on an auth screen → `/map`; onboarding pending → `/onboarding`; onboarding done on `/onboarding` → `/map`; blocked → blocked state | Correct UX on first paint |
 | API | Every route checks access, ownership, prerequisites and entitlements | **The real guard** |
 
 Explore mode (placement pending) is data from `/api/me` shown as locks, never a redirect (D-08). Gated features follow [`feature-access.md`](feature-access.md).

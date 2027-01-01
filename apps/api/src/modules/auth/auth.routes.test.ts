@@ -149,15 +149,19 @@ describe('sign-up', () => {
     expect(createdUsers.every((user) => user.role === 'user')).toBe(true);
   });
 
-  it('answers the same when the email already has an account, and leaves it as it was', async () => {
+  it('answers the same when the email already has an account, leaves it as it was and tells the owner', async () => {
     await createTestSession(app, dependencies.emailSender, email);
     const usersBefore = await findUser();
+    dependencies.emailSender.sentEmails.length = 0;
 
     const response = await signUp({ ...signUpDetails, password: 'another long password' });
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual(genericAnswer);
     expect(await findUser()).toEqual(usersBefore);
+    expect(dependencies.emailSender.sentEmails).toEqual([
+      { to: email, locale: 'es', content: { template: 'already-registered' } },
+    ]);
   });
 
   it('starts again when the email was never confirmed', async () => {

@@ -39,6 +39,13 @@ function getSpanishText(content: EmailContent): EmailText {
         intro: 'Tu contraseña cambió y cerramos todas tus sesiones abiertas.',
         outro: 'Si no fuiste tú, usa «Olvidé mi contraseña» ahora mismo para recuperar tu cuenta.',
       };
+    case 'already-registered':
+      return {
+        subject: 'Ya tienes una cuenta',
+        intro:
+          'Alguien intentó crear una cuenta con este correo, pero ya tienes una. Entra con tu correo y tu contraseña.',
+        outro: 'Si no la recuerdas, usa «Olvidé mi contraseña». Si no fuiste tú, ignora este correo: nada cambió.',
+      };
     case 'sign-in-locked':
       return {
         subject: 'Pausamos el ingreso a tu cuenta',
@@ -76,6 +83,13 @@ function getEnglishText(content: EmailContent): EmailText {
         subject: 'Your password changed',
         intro: 'Your password changed and we closed all your open sessions.',
         outro: 'If this was not you, use “Forgot my password” right now to recover your account.',
+      };
+    case 'already-registered':
+      return {
+        subject: 'You already have an account',
+        intro:
+          'Someone tried to create an account with this email, but you already have one. Sign in with your email and your password.',
+        outro: 'If you forgot it, use “Forgot my password”. If this was not you, ignore this email: nothing changed.',
       };
     case 'sign-in-locked':
       return {

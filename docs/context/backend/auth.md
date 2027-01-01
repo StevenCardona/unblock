@@ -22,7 +22,7 @@ Better Auth 1.7.32, checked on 2026-12-31 against its docs and its source.
 | `twoFactor` | Code by email at **every** password sign-in (D-05, D-81), with the 30-day trusted device; every user is created with it on. TOTP and recovery codes from S35 (learners) and S38 (**mandatory** for admins) |
 | `admin` | Role and ban columns; its endpoints from S38 |
 | `haveIBeenPwned` | Refuses leaked passwords. It sends 5 characters of the SHA-1 hash, never the password. When that service does not answer, sign-up and reset fail |
-| Google social provider | From S11 |
+| Google social provider | From S48 |
 
 - **Only the endpoints of `auth.routes.ts` exist**; the rest answer 404. Before adding one, check that it does not skip the code or the consents (`/sign-in/email-otp` and `/two-factor/disable` would).
 - They are mounted after `express.json()`: Better Auth accepts a parsed body, so the size limit and the per-email rate limit apply (D-81).
@@ -45,7 +45,7 @@ Better Auth 1.7.32, checked on 2026-12-31 against its docs and its source.
 - 5 wrong passwords or codes in a row → 15 minutes locked for that email (KB 02 §3), with an email to its owner. It covers sign-in, sign-up confirmation and reset. A failure stops counting after 15 minutes or a complete sign-in.
 - `sign_in_lockouts` keeps a keyed hash of the email and also counts emails without an account, so the lockout does not reveal which exist (D-82).
 - The `auth` rate policy limits by IP + email. The two steps that carry no email (`/two-factor/*`) use `writes`.
-- Same answer whether or not an email exists (sign-up, resend, reset). Asking for a code again within 60 seconds also answers the same and sends nothing.
+- Same answer whether or not an email exists (sign-up, resend, reset). When someone signs up with an email that has an account, only its owner finds out, by email. Asking for a code again within 60 seconds also answers the same and sends nothing.
 
 ## 4. Admin access
 

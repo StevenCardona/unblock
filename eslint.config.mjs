@@ -242,7 +242,7 @@ export default defineConfig(
   },
   {
     files: ['apps/web/src/**/*.{ts,tsx}'],
-    ignores: ['**/*.test.{ts,tsx}', '**/*.d.ts'],
+    ignores: ['**/*.test.{ts,tsx}', '**/*.d.ts', 'apps/web/src/testing/**'],
     plugins: { boundaries },
     settings: {
       'boundaries/root-path': import.meta.dirname,

@@ -21,6 +21,8 @@ type PublicPage = {
 type PrivatePage = {
   indexable: false;
   titleKey: MessageKey;
+  /** Crawlers may leave through its links: only the sign-up and sign-in pages */
+  followLinks?: true;
 };
 
 /** The only builder of page metadata (seo.md §3). */
@@ -28,7 +30,7 @@ export async function buildMetadata(page: PublicPage | PrivatePage): Promise<Met
   if (page.indexable === false) {
     const translate = await getTranslations();
 
-    return { title: buildTitle(translate(page.titleKey)), robots: { index: false, follow: false } };
+    return { title: buildTitle(translate(page.titleKey)), robots: { index: false, follow: page.followLinks ?? false } };
   }
 
   const translate = await getTranslations({ locale: page.locale });

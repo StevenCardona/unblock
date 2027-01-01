@@ -8,7 +8,7 @@ What each screen shows depending on the session, the learner's journey, the plan
 
 | Layer | Source | UI behaviour |
 | --- | --- | --- |
-| Session | Cookie + `GET /api/me` | No session → auth screens; product layouts redirect ([`routing-and-rendering.md`](routing-and-rendering.md) §6) |
+| Session | Cookie + `GET /api/me` | No session → auth screens; blocked account → blocked screen; product layouts decide ([`routing-and-rendering.md`](routing-and-rendering.md) §6) |
 | Journey state | `useMe()`: `onboardingCompleted`, `placementCompleted` | Onboarding pending → `/onboarding`. Placement pending → **explore mode**: everything visible, playable things locked with the CTA "Haz tu prueba de nivel y armamos tu camino." (never a redirect) |
 | Progression | API data per item (`isLocked`, `lockReason`) | Locked worlds/stages show the lock and why; the UI never computes unlocks |
 | Plan feature | `useEntitlements()` → `{ feature, enabled, limit, used, renewsAt }` | Boolean off → `FeatureGate` locked state; quota reached → "Vuelve mañana" / renew date; future paid plans → upsell placeholder |

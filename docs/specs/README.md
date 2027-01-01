@@ -21,7 +21,7 @@ Draft ──(review together, Definition of Ready)──► Ready ──(user OK
 ```text
 M0 Foundation        S01 ─► S02 ─► S03 ─► S04 ─► S05
 M1 Look and shell    S06 ─► S07 ─► S08 ─► S09
-M2 First visit       S10 ─► S11 ─► S12 ─► S13 ─► S14 ─► S15
+M2 First visit       S10 ─► S11 ─► S12 ─► S13 ─► S14 ─► S15      (S48 when its Google client exists)
 M3 Exercises         S16 ─► S17 ─► S18 ─► S19 ─► S20 ─► S21
 M4 The path          S22 ─► S23 ─► S24 ─► S25 ─► S26
 M5 Motivation        S27 ─► S28 ─► S29
@@ -51,7 +51,7 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 | [S08](S08-web-foundation.md) | Web foundation | web | Next.js app: two root layouts, i18n (`/` es, `/en`), tokens + shadcn, data layer, SEO base, welcome page, global states | Done |
 | [S09](S09-pwa-shell.md) | PWA shell | web | Manifest, service worker, offline page, install prompt | Done |
 | [S10](S10-accounts-api.md) | Accounts API | api · db · contracts | Better Auth: email + password with code, code at every sign-in, reset, lockout, consents, `GET /api/me` | Done |
-| [S11](S11-auth-screens.md) | Sign-up and sign-in screens | web · api | Google sign-in, welcome CTAs, sign-up, verify, sign-in, second factor, reset, legal pages, session guards | Draft |
+| [S11](S11-auth-screens.md) | Sign-up and sign-in screens | web · api | Sign-up, email code, sign-in with second step, password recovery, sign-out, legal pages, session guards | Done |
 | [S12](S12-entitlements.md) | Entitlements | api · db · contracts · web | Features, plans, usage counters, `EntitlementsService`, `GET /api/me/entitlements`, `FeatureGate` | Draft |
 | [S13](S13-onboarding.md) | Onboarding | api · db · contracts · web | Question wizard with resume, projection to profile, age rule, initial hypothesis | Draft |
 | [S14](S14-avatar-builder.md) | Avatar builder | api · db · contracts · web | Avatar parts, builder screen, `AvatarFigure` | Draft |
@@ -88,6 +88,7 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 | [S45](S45-quality-pass.md) | Quality pass | web · admin | Accessibility, responsive, copy es/en, SEO audit, performance budgets | Draft |
 | [S46](S46-security-review.md) | Security review | api · web · admin · db · repo | Security checklist over everything, threat review, dependency and secret scanning | Draft |
 | [S47](S47-hosting-production.md) | Hosting and production | api · web · admin · db · repo (delivery) | Host chosen, production Neon and R2, domains, email DNS, deploy workflow, monitoring, restore drill | Draft |
+| [S48](S48-google-sign-in.md) | Google sign-in | web · api | Continue with Google on the three public pages, with its consent step; waits for the OAuth client, before S47 | Draft |
 
 ## Phase 2 backlog
 

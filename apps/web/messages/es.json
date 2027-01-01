@@ -57,7 +57,21 @@
     "ai": {
       "unavailable": "No pudimos calificar esta respuesta. No afecta tu progreso.",
       "limit_reached": "Llegaste al límite de práctica por ahora. Vuelve en un rato."
-    }
+    },
+    "INVALID_EMAIL_OR_PASSWORD": "El correo o la contraseña no coinciden.",
+    "INVALID_OTP": "El código no coincide. Revísalo e intenta de nuevo.",
+    "INVALID_CODE": "El código no coincide. Revísalo e intenta de nuevo.",
+    "OTP_EXPIRED": "Este código ya venció. Pide uno nuevo.",
+    "OTP_HAS_EXPIRED": "Este código ya venció. Pide uno nuevo.",
+    "TOO_MANY_ATTEMPTS": "Este código ya no sirve. Pide uno nuevo.",
+    "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE": "Este código ya no sirve. Pide uno nuevo.",
+    "INVALID_TWO_FACTOR_COOKIE": "Pasó mucho tiempo. Vuelve a ingresar con tu contraseña.",
+    "ACCOUNT_TEMPORARILY_LOCKED": "Hubo varios intentos fallidos. Por seguridad, espera 15 minutos y vuelve a intentar.",
+    "PASSWORD_COMPROMISED": "Esa contraseña apareció en una filtración de otro sitio. Elige otra.",
+    "PASSWORD_TOO_SHORT": "La contraseña es muy corta.",
+    "PASSWORD_TOO_LONG": "La contraseña es muy larga.",
+    "EMAIL_NOT_VERIFIED": "Falta confirmar tu correo. Te enviamos un código.",
+    "CONSENTS_REQUIRED": "Actualizamos los textos legales. Recarga la página, léelos y acéptalos de nuevo."
   },
   "map": {
     "metaTitle": "Mapa",
@@ -68,7 +82,10 @@
       "signIn": "Ya tengo cuenta"
     },
     "footer": {
-      "copyright": "© {brand}"
+      "copyright": "© {brand}",
+      "legal": "Documentos legales",
+      "terms": "Términos",
+      "privacy": "Privacidad"
     },
     "welcome": {
       "metaTitle": "Inglés para gente de tecnología",
@@ -77,7 +94,6 @@
         "audience": "Inglés para gente de tecnología",
         "title": "Habla en tu daily sin <highlight>bloquearte</highlight>.",
         "description": "En pocos minutos al día practicas el inglés de tu trabajo: dailies, Slack, correos, tickets y entrevistas. Como un juego, a tu nivel.",
-        "continueWithGoogle": "Continuar con Google",
         "signUpWithEmail": "Crear cuenta con correo",
         "signIn": "Ya tengo cuenta",
         "conditions": "Para mayores de 18 años. En español o inglés. Instálala en tu computador o celular."
@@ -181,6 +197,29 @@
         "description": "Tu primer paso toma menos de 5 minutos.",
         "start": "Empezar gratis"
       }
+    },
+    "englishSuggestion": {
+      "message": "This page is also in English.",
+      "open": "Open",
+      "close": "Close"
+    },
+    "legal": {
+      "version": "Versión {version} · vigente desde el {date}",
+      "terms": {
+        "title": "Términos y condiciones",
+        "summary": "Lo que aceptas al usar la app, en palabras claras.",
+        "metaDescription": "Lo que aceptas al usar la app para practicar inglés de trabajo: tu cuenta, el uso permitido, las gemas y el contenido que se crea y corrige con IA."
+      },
+      "privacy": {
+        "title": "Política de tratamiento de datos",
+        "summary": "Qué datos guardamos, para qué y cómo ejercer tus derechos.",
+        "metaDescription": "Qué datos guardamos cuando practicas inglés de trabajo, para qué los usamos, cuánto tiempo los conservamos y cómo puedes verlos, corregirlos o borrarlos."
+      },
+      "error": {
+        "title": "No pudimos cargar el documento",
+        "description": "Intenta de nuevo en un momento.",
+        "retry": "Reintentar"
+      }
     }
   },
   "notifications": {
@@ -203,6 +242,117 @@
         "title": "Abre {brand}",
         "description": "Desde el ícono nuevo"
       }
+    }
+  },
+  "auth": {
+    "step": "Paso {current} de {total}",
+    "fields": {
+      "email": "Correo",
+      "emailPlaceholder": "tu@correo.com",
+      "password": "Contraseña",
+      "newPassword": "Nueva contraseña",
+      "passwordConfirmation": "Confirma la contraseña",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña"
+    },
+    "validation": {
+      "summary": "Revisa {count} cosas",
+      "emailInvalid": "Escribe un correo válido.",
+      "passwordRequired": "Escribe tu contraseña.",
+      "passwordTooShort": "La contraseña necesita mínimo 10 caracteres.",
+      "passwordTooLong": "La contraseña es muy larga.",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "termsRequired": "Acepta los términos y condiciones.",
+      "privacyRequired": "Acepta la política de tratamiento de datos.",
+      "adultRequired": "Confirma que eres mayor de 18 años."
+    },
+    "passwordStrength": {
+      "minLength": "Mínimo {count} caracteres",
+      "weak": "Seguridad: débil",
+      "fair": "Seguridad: regular",
+      "good": "Seguridad: buena",
+      "strong": "Seguridad: fuerte"
+    },
+    "code": {
+      "label": "Código de {count} dígitos",
+      "incomplete": "Escribe los {count} dígitos del código.",
+      "resend": "Reenviar código",
+      "resendIn": "¿No llegó? Revisa spam o reenvíalo en {seconds} s.",
+      "sent": "Código enviado. Revisa tu correo."
+    },
+    "signUp": {
+      "metaTitle": "Crea tu cuenta",
+      "slogan": "Tu inglés de trabajo empieza aquí.",
+      "guide": "Maya · Onboarding buddy",
+      "guideLine": "En 3 minutos armamos tu perfil. ¡Te espero adentro!",
+      "conditions": "Sin tarjeta de crédito · Puedes borrar tu cuenta cuando quieras",
+      "title": "Crea tu cuenta",
+      "description": "Gratis. Te toma menos de un minuto.",
+      "acceptTerms": "Acepto los <link>términos y condiciones</link>",
+      "acceptPrivacy": "Acepto la <link>política de tratamiento de datos</link>",
+      "isAdult": "Soy mayor de 18 años",
+      "submit": "Crear cuenta",
+      "submitting": "Creando…",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "signIn": "Ingresa"
+    },
+    "verifyEmail": {
+      "metaTitle": "Confirma tu correo",
+      "title": "Revisa tu correo",
+      "description": "Enviamos un código de 6 dígitos a <strong>{email}</strong>.",
+      "submit": "Verificar",
+      "haveAccount": "¿Ya tenías una cuenta con este correo? No llegará un código: <link>ingresa aquí</link>.",
+      "changeEmail": "Cambiar correo"
+    },
+    "signIn": {
+      "metaTitle": "Ingresa",
+      "slogan": "¡Qué bueno verte!",
+      "title": "Ingresa",
+      "forgotPassword": "¿La olvidaste?",
+      "submit": "Ingresar",
+      "submitting": "Ingresando…",
+      "noAccount": "¿Aún no tienes cuenta?",
+      "signUp": "Créala gratis"
+    },
+    "secondFactor": {
+      "metaTitle": "Confirma que eres tú",
+      "title": "Confirma que eres tú",
+      "description": "Enviamos un código a <strong>{email}</strong>.",
+      "trustDevice": "Recordar este dispositivo por 30 días",
+      "submit": "Ingresar",
+      "back": "Volver a ingresar"
+    },
+    "forgotPassword": {
+      "metaTitle": "Recupera tu contraseña",
+      "email": {
+        "title": "Recupera tu contraseña",
+        "description": "Escribe tu correo y te enviamos un código.",
+        "submit": "Enviar código",
+        "back": "Volver a ingresar"
+      },
+      "code": {
+        "title": "Escribe el código",
+        "sent": "Si el correo existe, te enviamos un código. Vence en 10 minutos.",
+        "submit": "Continuar"
+      },
+      "password": {
+        "title": "Crea una contraseña nueva",
+        "closesSessions": "Al guardarla cerraremos tu sesión en todos los dispositivos.",
+        "submit": "Guardar contraseña"
+      },
+      "done": {
+        "title": "Tu contraseña cambió",
+        "description": "Cerramos tu sesión en todos los dispositivos y te enviamos un correo de aviso.",
+        "signIn": "Ingresar"
+      }
+    },
+    "blocked": {
+      "title": "Tu cuenta está bloqueada",
+      "description": "Si crees que es un error, escríbenos y lo revisamos."
+    },
+    "userMenu": {
+      "label": "Tu cuenta",
+      "signOut": "Cerrar sesión"
     }
   }
 }

@@ -6,6 +6,7 @@ What shipped in Unblock, newest first. Format: [Keep a Changelog](https://keepac
 
 ### Added
 
+- People can create an account, confirm it with the code that arrives by email, sign in, recover their password and sign out, in Spanish and English. The terms (`/terms`) and the privacy policy (`/privacy`) have public pages, still with draft texts. The map now asks for a session (S11).
 - The API has accounts with email and password: a 6-digit code confirms the email and is asked again at every sign-in, unless the device is remembered for 30 days. Five wrong passwords or codes lock the email for 15 minutes, leaked passwords are refused, and a password reset closes every session. The sign-up records the legal consents. The API now needs the keys `WEB_ORIGIN`, `ADMIN_ORIGIN`, `BETTER_AUTH_SECRET` and `EMAIL_TRANSPORT` in its env file (S10).
 - The web can be installed as an app on a computer, and shows a friendly screen when there is no internet. From the second visit it suggests installing, with the steps for iPhone and iPad (S09).
 - The web app runs on port 3002 with a public welcome page in Spanish (`/`) and English (`/en`), ready for search engines and link previews. The sign-up and sign-in buttons lead to a "not found" page until those screens exist (S08).

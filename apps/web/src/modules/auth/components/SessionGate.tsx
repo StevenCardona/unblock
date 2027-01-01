@@ -1,0 +1,32 @@
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { redirect } from 'next/navigation';
+import type { ReactNode } from 'react';
+
+import { readSession } from '@/modules/auth/utils/readSession';
+import { meQueryOptions } from '@/modules/profile/hooks/meQueryOptions';
+import { getQueryClient } from '@/shared/api/getQueryClient';
+import { serverApi } from '@/shared/api/serverApi';
+import { routes } from '@/shared/constants/routes';
+
+import { BlockedAccount } from './BlockedAccount';
+
+type SessionGateProps = {
+  children: ReactNode;
+};
+
+/** Lets only signed-in learners through, and leaves who they are ready for `useMe`. */
+export async function SessionGate({ children }: SessionGateProps) {
+  const session = await readSession();
+
+  if (session.status === 'guest') {
+    redirect(routes.signIn());
+  }
+  if (session.status === 'blocked') {
+    return <BlockedAccount />;
+  }
+
+  const queryClient = getQueryClient();
+  queryClient.setQueryData(meQueryOptions(serverApi).queryKey, session.me);
+
+  return <HydrationBoundary state={dehydrate(queryClient)}>{children}</HydrationBoundary>;
+}

@@ -83,7 +83,7 @@ Ver [`01-producto-y-usuarios.md`](01-producto-y-usuarios.md) §6. Ejemplos de re
 - **El SEO se construye pantalla por pantalla.** Cada spec que crea o cambia una pantalla deja su SEO listo y actualiza el registro ([`../frontend/seo-registry.md`](../frontend/seo-registry.md)). Lineamientos técnicos: [`../frontend/seo.md`](../frontend/seo.md).
 - **Todas las pantallas tienen título y reglas para buscadores.** Las públicas se indexan; las privadas (mapa, estudio, perfil, ejercicios) llevan título claro pero **no se indexan**: son datos personales.
 - **Páginas públicas en dos idiomas con su propia URL:** español en `/` (sin prefijo) y en inglés en `/en/...`. La app privada no lleva el idioma en la URL: sale del perfil.
-- **Páginas públicas del MVP:** bienvenida (`/`) y documentos legales (términos y privacidad). Rutas exactas de los legales `[por confirmar en S11]`.
+- **Páginas públicas del MVP:** bienvenida (`/`) y documentos legales (términos y privacidad). Los legales viven en `/terms` y `/privacy` (en inglés, `/en/terms` y `/en/privacy`).
 - **Congruencia:** el título, el encabezado principal, la descripción y el contenido de cada página dicen lo mismo; todas las páginas siguen el mismo patrón de título con la marca.
 - **Rápidas:** las páginas públicas cumplen los umbrales de Core Web Vitals (ver lineamientos).
 - Ideas para después (glosario y conceptos públicos, páginas por rol): en el registro, como candidatas; necesitan OK.

@@ -12,7 +12,7 @@ What every spec tests, with which tool, and where the tests live. Goal: confiden
 | Use case | A use case against a **real Postgres** with migrations applied, fakes for AI, storage, queue, email, push and a fixed clock | Vitest + PGlite | Next to the use case |
 | Route | HTTP contract of an endpoint: access, validation, foreign id, happy path | Vitest + supertest over `buildApp(testDependencies)` | Next to the routes file |
 | Job | The handler with a test payload, asserting what its use case wrote | Vitest + PGlite | Next to the job |
-| Component | Components with real logic (answer cards, recorder states, feedback, forms) | Vitest + Testing Library (jsdom) | Next to the component |
+| Component | Components with real logic (answer cards, recorder states, feedback, forms) | Vitest + Testing Library (jsdom), with `testing/renderScreen.tsx` in the web | Next to the component |
 | Hook | Hooks with logic beyond one query | Vitest + Testing Library `renderHook` | Next to the hook |
 | End to end | Critical user flows across web + API | Playwright | `apps/web/e2e/` (`apps/admin/e2e/` from the admin specs) |
 | AI quality | Prompt + provider against human scores | Golden-set runner (`pnpm --filter @unblock/api ai:evaluate`) | `apps/api/src/ai/golden-set/` — **never in CI** |
