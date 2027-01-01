@@ -1,5 +1,6 @@
 import type { ErrorCode } from '@unblock/contracts/common/error-code';
 import type { Problem } from '@unblock/contracts/common/problem';
+import type { FeatureKey } from '@unblock/contracts/entitlements/entitlement';
 
 type AppErrorDetails = Pick<Problem, 'fields' | 'meta'>;
 
@@ -28,6 +29,14 @@ export function unauthenticated(): AppError {
 
 export function forbidden(code: ErrorCode): AppError {
   return new AppError(403, code);
+}
+
+export function entitlementRequired(feature: FeatureKey): AppError {
+  return new AppError(403, 'entitlement.required', { meta: { feature } });
+}
+
+export function quotaExceeded(feature: FeatureKey, renewsAt: string | null): AppError {
+  return new AppError(403, 'entitlement.quota_exceeded', { meta: { feature, renewsAt } });
 }
 
 export function notFound(code: ErrorCode): AppError {

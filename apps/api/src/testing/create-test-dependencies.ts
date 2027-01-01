@@ -4,6 +4,7 @@ import { FakeAdapter } from '@/ai/adapters/fake/fake.adapter';
 import { AiGateway } from '@/ai/ai-gateway';
 import type { AppDependencies } from '@/dependencies';
 import { AuthService } from '@/modules/auth/auth.service';
+import { EntitlementsService } from '@/modules/entitlements/entitlements.service';
 import { createRateLimitPolicies } from '@/shared/http/rate-limit-policies';
 import { createLogger } from '@/shared/logger';
 import { SettingsService } from '@/shared/settings/settings.service';
@@ -46,6 +47,7 @@ export async function createTestDependencies({
     closeDatabase: () => pglite.close(),
     clock,
     settings,
+    entitlements: new EntitlementsService({ database, clock }),
     rateLimitPolicies: createRateLimitPolicies(settings),
     ai: new AiGateway({
       database,
