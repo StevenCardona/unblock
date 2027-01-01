@@ -12,7 +12,7 @@ type AppLayoutProps = {
 export default function AppLayout({ children }: AppLayoutProps) {
   return (
     <Suspense fallback={<AppShell>{null}</AppShell>}>
-      <SessionGate>
+      <SessionGate onboarding="completed">
         <AppShell topBarEnd={<UserMenu />}>
           <InstallPrompt />
           {children}

@@ -71,7 +71,11 @@
     "PASSWORD_TOO_SHORT": "The password is too short.",
     "PASSWORD_TOO_LONG": "The password is too long.",
     "EMAIL_NOT_VERIFIED": "Your email is not confirmed yet. We sent you a code.",
-    "CONSENTS_REQUIRED": "We updated the legal texts. Reload the page, read them and accept them again."
+    "CONSENTS_REQUIRED": "We updated the legal texts. Reload the page, read them and accept them again.",
+    "onboarding": {
+      "completed": "You already answered these questions. Go to the map to continue.",
+      "incomplete": "An answer is missing. Reload the page to see it."
+    }
   },
   "map": {
     "metaTitle": "Map",
@@ -353,6 +357,63 @@
     "userMenu": {
       "label": "Your account",
       "signOut": "Sign out"
+    }
+  },
+  "onboarding": {
+    "metaTitle": "Tell us about you",
+    "progress": "Question {current} of {total}",
+    "back": "Back",
+    "skip": "Skip",
+    "continue": "Continue",
+    "saving": "Saving…",
+    "retry": "Try again",
+    "saveError": "We could not save your answer. Your choice is still here.",
+    "textLength": "Between {min} and {max} characters.",
+    "timezone": "Your time zone: {name} ({offset}).",
+    "date": {
+      "day": "Day",
+      "month": "Month",
+      "year": "Year",
+      "choose": "Choose"
+    },
+    "problems": {
+      "required": {
+        "single": "Choose an option to continue.",
+        "multi": "Choose at least one option to continue.",
+        "slider": "Choose a point from 1 to 5.",
+        "open": "Write your answer to continue.",
+        "date": "Complete the date to continue.",
+        "time": "Choose a time to continue."
+      },
+      "too_small": {
+        "open": "Write at least {min} characters.",
+        "date": "That date has passed. Choose today or later."
+      },
+      "too_big": {
+        "open": "Write at most {max} characters.",
+        "multi": "Choose at most {max} options.",
+        "date": "That date has not come yet. Check it."
+      },
+      "invalid_format": {
+        "date": "That date does not exist. Check it."
+      },
+      "unknown": "Check this answer."
+    },
+    "resume": {
+      "title": "Welcome back, {name}!",
+      "description": "We continue where you left: question {current} of {total}. The rest is already saved.",
+      "continue": "Continue"
+    },
+    "done": {
+      "title": "All set, {name}!",
+      "description": "Now we know how to go with you.",
+      "guide": "Thanks for telling us about you. Take your time and look around.",
+      "goToMap": "Go to the map"
+    },
+    "underage": {
+      "title": "For now the app is only for people over 18",
+      "description": "Thank you for your interest. We will delete your data in 7 days. We hope to see you later on.",
+      "leave": "Leave"
     }
   }
 }
