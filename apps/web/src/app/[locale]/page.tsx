@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 
 import { getPublicLocale } from '@/i18n/getPublicLocale';
+import { EnglishSuggestion } from '@/modules/marketing/components/EnglishSuggestion';
 import { WelcomeClosing } from '@/modules/marketing/components/WelcomeClosing';
 import { WelcomeFaq } from '@/modules/marketing/components/WelcomeFaq';
 import { WelcomeHero } from '@/modules/marketing/components/WelcomeHero';
@@ -20,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function WelcomePage() {
-  await getPublicLocale();
+  const locale = await getPublicLocale();
+  const translate = await getTranslations('marketing.englishSuggestion');
 
   return (
     <>
@@ -31,6 +34,13 @@ export default async function WelcomePage() {
       <WelcomeFaq />
       <WelcomeClosing />
       <WelcomeStructuredData />
+      {locale === 'es' && (
+        <EnglishSuggestion
+          message={translate('message')}
+          openLabel={translate('open')}
+          closeLabel={translate('close')}
+        />
+      )}
     </>
   );
 }

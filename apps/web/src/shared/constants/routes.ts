@@ -5,6 +5,9 @@ export const routes = {
   map: (): Route => '/map',
   offline: (): Route => '/offline',
   study: () => '/study' as Route, // S32
-  signUp: () => '/sign-up' as Route, // S11
-  signIn: () => '/sign-in' as Route, // S11
+  signUp: (): Route => '/sign-up',
+  verifyEmail: (): Route => '/verify',
+  signIn: (): Route => '/sign-in',
+  secondFactor: (): Route => '/sign-in/verify',
+  forgotPassword: (): Route => '/forgot-password',
 };

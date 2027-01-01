@@ -57,7 +57,21 @@
     "ai": {
       "unavailable": "We couldn't grade this answer. It doesn't affect your progress.",
       "limit_reached": "You've reached the practice limit for now. Come back in a while."
-    }
+    },
+    "INVALID_EMAIL_OR_PASSWORD": "The email or the password does not match.",
+    "INVALID_OTP": "The code does not match. Check it and try again.",
+    "INVALID_CODE": "The code does not match. Check it and try again.",
+    "OTP_EXPIRED": "This code has expired. Ask for a new one.",
+    "OTP_HAS_EXPIRED": "This code has expired. Ask for a new one.",
+    "TOO_MANY_ATTEMPTS": "This code no longer works. Ask for a new one.",
+    "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE": "This code no longer works. Ask for a new one.",
+    "INVALID_TWO_FACTOR_COOKIE": "It took too long. Sign in with your password again.",
+    "ACCOUNT_TEMPORARILY_LOCKED": "There were several failed attempts. For your safety, wait 15 minutes and try again.",
+    "PASSWORD_COMPROMISED": "That password appeared in a leak from another site. Choose a different one.",
+    "PASSWORD_TOO_SHORT": "The password is too short.",
+    "PASSWORD_TOO_LONG": "The password is too long.",
+    "EMAIL_NOT_VERIFIED": "Your email is not confirmed yet. We sent you a code.",
+    "CONSENTS_REQUIRED": "We updated the legal texts. Reload the page, read them and accept them again."
   },
   "map": {
     "metaTitle": "Map",
@@ -68,7 +82,10 @@
       "signIn": "I have an account"
     },
     "footer": {
-      "copyright": "© {brand}"
+      "copyright": "© {brand}",
+      "legal": "Legal documents",
+      "terms": "Terms",
+      "privacy": "Privacy"
     },
     "welcome": {
       "metaTitle": "English for tech people",
@@ -77,7 +94,6 @@
         "audience": "English for tech people",
         "title": "Speak up in your daily without <highlight>freezing</highlight>.",
         "description": "A few minutes a day to practise the English of your job: dailies, Slack, emails, tickets and interviews. Like a game, at your level.",
-        "continueWithGoogle": "Continue with Google",
         "signUpWithEmail": "Sign up with email",
         "signIn": "I have an account",
         "conditions": "For people over 18. In Spanish or English. Install it on your computer or phone."
@@ -181,6 +197,29 @@
         "description": "Your first stage takes less than 5 minutes.",
         "start": "Start for free"
       }
+    },
+    "englishSuggestion": {
+      "message": "This page is also in English.",
+      "open": "Open",
+      "close": "Close"
+    },
+    "legal": {
+      "version": "Version {version} · in force since {date}",
+      "terms": {
+        "title": "Terms and conditions",
+        "summary": "What you accept when you use the app, in plain words.",
+        "metaDescription": "What you accept when you use the app to practise work English: your account, allowed use, gems, and the content that AI creates and corrects for you."
+      },
+      "privacy": {
+        "title": "Privacy policy",
+        "summary": "What data we keep, why, and how to use your rights.",
+        "metaDescription": "What data we keep when you practise work English, what we use it for, how long we store it, and how you can see it, correct it or delete it at any time."
+      },
+      "error": {
+        "title": "We could not load the document",
+        "description": "Try again in a moment.",
+        "retry": "Try again"
+      }
     }
   },
   "notifications": {
@@ -203,6 +242,117 @@
         "title": "Open {brand}",
         "description": "From the new icon"
       }
+    }
+  },
+  "auth": {
+    "step": "Step {current} of {total}",
+    "fields": {
+      "email": "Email",
+      "emailPlaceholder": "you@email.com",
+      "password": "Password",
+      "newPassword": "New password",
+      "passwordConfirmation": "Confirm the password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "validation": {
+      "summary": "Check {count} things",
+      "emailInvalid": "Write a valid email.",
+      "passwordRequired": "Write your password.",
+      "passwordTooShort": "The password needs at least 10 characters.",
+      "passwordTooLong": "The password is too long.",
+      "passwordMismatch": "The passwords do not match.",
+      "termsRequired": "Accept the terms and conditions.",
+      "privacyRequired": "Accept the privacy policy.",
+      "adultRequired": "Confirm that you are over 18."
+    },
+    "passwordStrength": {
+      "minLength": "At least {count} characters",
+      "weak": "Strength: weak",
+      "fair": "Strength: fair",
+      "good": "Strength: good",
+      "strong": "Strength: strong"
+    },
+    "code": {
+      "label": "{count}-digit code",
+      "incomplete": "Write the {count} digits of the code.",
+      "resend": "Send the code again",
+      "resendIn": "Nothing yet? Check spam, or send it again in {seconds} s.",
+      "sent": "Code sent. Check your email."
+    },
+    "signUp": {
+      "metaTitle": "Create your account",
+      "slogan": "Your work English starts here.",
+      "guide": "Maya · Onboarding buddy",
+      "guideLine": "We set up your profile in 3 minutes. See you inside!",
+      "conditions": "No credit card · You can delete your account whenever you want",
+      "title": "Create your account",
+      "description": "Free. It takes less than a minute.",
+      "acceptTerms": "I accept the <link>terms and conditions</link>",
+      "acceptPrivacy": "I accept the <link>privacy policy</link>",
+      "isAdult": "I am over 18",
+      "submit": "Create account",
+      "submitting": "Creating…",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "verifyEmail": {
+      "metaTitle": "Confirm your email",
+      "title": "Check your email",
+      "description": "We sent a 6-digit code to <strong>{email}</strong>.",
+      "submit": "Verify",
+      "haveAccount": "Did you already have an account with this email? No code will arrive: <link>sign in here</link>.",
+      "changeEmail": "Change email"
+    },
+    "signIn": {
+      "metaTitle": "Sign in",
+      "slogan": "Good to see you!",
+      "title": "Sign in",
+      "forgotPassword": "Forgot it?",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "noAccount": "No account yet?",
+      "signUp": "Create one for free"
+    },
+    "secondFactor": {
+      "metaTitle": "Confirm it is you",
+      "title": "Confirm it is you",
+      "description": "We sent a code to <strong>{email}</strong>.",
+      "trustDevice": "Remember this device for 30 days",
+      "submit": "Sign in",
+      "back": "Back to sign in"
+    },
+    "forgotPassword": {
+      "metaTitle": "Recover your password",
+      "email": {
+        "title": "Recover your password",
+        "description": "Write your email and we will send you a code.",
+        "submit": "Send code",
+        "back": "Back to sign in"
+      },
+      "code": {
+        "title": "Write the code",
+        "sent": "If the email exists, we sent you a code. It expires in 10 minutes.",
+        "submit": "Continue"
+      },
+      "password": {
+        "title": "Create a new password",
+        "closesSessions": "When you save it, we will sign you out on every device.",
+        "submit": "Save password"
+      },
+      "done": {
+        "title": "Your password changed",
+        "description": "We signed you out on every device and sent you an email about it.",
+        "signIn": "Sign in"
+      }
+    },
+    "blocked": {
+      "title": "Your account is blocked",
+      "description": "If you think this is a mistake, write to us and we will check it."
+    },
+    "userMenu": {
+      "label": "Your account",
+      "signOut": "Sign out"
     }
   }
 }

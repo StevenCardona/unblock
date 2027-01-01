@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 
+import { SessionGate } from '@/modules/auth/components/SessionGate';
+import { UserMenu } from '@/modules/auth/components/UserMenu';
 import { InstallPrompt } from '@/modules/notifications/components/InstallPrompt';
 import { AppShell } from '@/shared/layout/AppShell/AppShell';
 
@@ -9,9 +11,13 @@ type AppLayoutProps = {
 
 export default function AppLayout({ children }: AppLayoutProps) {
   return (
-    <AppShell>
-      <InstallPrompt />
-      {children}
-    </AppShell>
+    <Suspense fallback={<AppShell>{null}</AppShell>}>
+      <SessionGate>
+        <AppShell topBarEnd={<UserMenu />}>
+          <InstallPrompt />
+          {children}
+        </AppShell>
+      </SessionGate>
+    </Suspense>
   );
 }

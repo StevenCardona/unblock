@@ -1,5 +1,4 @@
 import { Code } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
@@ -32,10 +31,6 @@ export function WelcomeHero() {
           <p className="mt-4 max-w-reading text-h3">{translate('description')}</p>
           <div className="mt-8 flex max-w-sm flex-col gap-3">
             <Link href={routes.signUp()} className={buttonVariants({ variant: 'surface', size: 'large' })}>
-              <Image src="/logo/google.svg" alt="" width={20} height={20} />
-              {translate('continueWithGoogle')}
-            </Link>
-            <Link href={routes.signUp()} className={buttonVariants({ variant: 'onNight' })}>
               {translate('signUpWithEmail')}
             </Link>
             <Link
