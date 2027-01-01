@@ -57,7 +57,7 @@ packages/contracts/         Zod schemas + types shared by api, web, admin (from 
 .github/                    CI workflow, PR template, Dependabot (from S01)
 docs/context/               knowledge-base/ (Spanish, product truth) · architecture.md (overview) · engineering/ ·
                             backend/ · frontend/ · ai/ · delivery/ · project/ · tooling.md · data-model.md · security.md · decisions.md
-docs/specs/                 What to build — S01…S47, one spec = one branch = one PR; README = order, status, phase 2 backlog
+docs/specs/                 What to build — S01…S48, one spec = one branch = one PR; README = order, status, phase 2 backlog
 docs/design/                Visual system and wireframes
 ```
 

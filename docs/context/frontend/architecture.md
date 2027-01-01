@@ -18,17 +18,18 @@ apps/web/
     app/                       ROUTES ONLY (routing-and-rendering.md)
     modules/                   one folder per product area (§2)
     shared/                    used by 2+ modules; never imports a module
-      api/                     httpClient.ts · serverApi.ts · ApiError.ts · getQueryClient.ts
+      api/                     httpClient.ts · serverApi.ts · publicServerApi.ts · ApiError.ts · getQueryClient.ts
       seo/                     buildMetadata.ts · JsonLd.tsx · publicRoutes.ts · siteConfig.ts
       audio/                   useRecorder.ts · useAudioPlayback.ts · checkMicrophone.ts · AudioPlayer.tsx · RecordButton/
       components/              EmptyState · ErrorState · LoadingState · PageHeader · ConfirmDialog · SkillBadge · SublevelLabel …
-      layout/                  AppShell/ (TopBar with nav and user menu, BottomNav) · FocusShell/ · AuthCard.tsx · PublicShell/
+      layout/                  AppShell/ (TopBar with nav, BottomNav) · FocusShell/ · PublicShell/
       hooks/                   useMediaQuery · usePageVisibility · useApiErrorMessage · usePrefersReducedMotion
       utils/                   formatSublevel · formatLocalDate · assertNever …  (one purpose per file)
       constants/               routes.ts (route builders) · queryDefaults.ts
     components/ui/             shadcn generated components (themed with tokens)
     providers/                 AppProviders.tsx: React Query, next-intl client, nuqs, MotionConfig, toasts, PostHog
     lib/                       third-party setup: cn(), authClient.ts (Better Auth), posthog.ts, sentry
+    testing/                   helpers of the component tests: renderScreen.tsx
     i18n/                      routing.ts (locales, public prefix rule) · request.ts (locale per request)
 ```
 
@@ -36,8 +37,8 @@ apps/web/
 
 | Module | Owns | Main screens | Spec |
 | --- | --- | --- | --- |
-| `marketing` | Public pages: welcome and future landing pages, legal pages | `WelcomeScreen`, `LegalDocumentScreen` | S08, S11 |
-| `auth` | Sign-up, sign-in, second factor, email verification, password reset, sign-out, `SessionGate` | `SignInScreen`, `SignUpScreen`, `VerifyEmailScreen`, `SecondFactorScreen`, `ForgotPasswordScreen` | S11 |
+| `marketing` | Public pages: welcome and future landing pages, legal pages | Server sections: `Welcome*`, `LegalPage` | S08, S11 |
+| `auth` | Sign-up, sign-in, second factor, email verification, password reset, sign-out, user menu, `SessionGate`, `GuestGate` | `SignInScreen`, `SignUpScreen`, `VerifyEmailScreen`, `SecondFactorScreen`, `ForgotPasswordScreen` | S11 |
 | `profile` | `useMe` (who am I, journey state), profile, skill radar, stats | `ProfileScreen` | S10, S35 |
 | `onboarding` | The question wizard (KB 03), answer cards per question type, resume | `OnboardingScreen` | S13 |
 | `avatar` | Avatar builder, `AvatarFigure` renderer, inventory equip | `AvatarScreen` | S14 |
