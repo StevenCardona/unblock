@@ -9,6 +9,7 @@ const emails: EmailContent[] = [
   { template: 'sign-in-code', variables: { code, expiresInMinutes: 10 } },
   { template: 'reset-code', variables: { code, expiresInMinutes: 10 } },
   { template: 'password-changed' },
+  { template: 'already-registered' },
   { template: 'sign-in-locked', variables: { lockoutMinutes: 15 } },
 ];
 

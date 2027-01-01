@@ -5,7 +5,7 @@ type CodeVariables = { code: string; expiresInMinutes: number };
 /** Every email the product sends and the values its text needs. */
 export type EmailContent =
   | { template: 'verification-code' | 'sign-in-code' | 'reset-code'; variables: CodeVariables }
-  | { template: 'password-changed' }
+  | { template: 'password-changed' | 'already-registered' }
   | { template: 'sign-in-locked'; variables: { lockoutMinutes: number } };
 
 export type Email = { to: string; locale: UiLanguage; content: EmailContent };

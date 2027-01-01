@@ -56,6 +56,9 @@ export function createAuth(dependencies: AuthDependencies, config: AuthConfig, s
       requireEmailVerification: true,
       minPasswordLength: settings.passwordMinLength,
       revokeSessionsOnPasswordReset: true,
+      // The answer on screen is the same as for a new email, so only the owner finds out
+      onExistingUserSignUp: ({ user }) =>
+        sendAccountEmail.execute({ user, content: { template: 'already-registered' } }),
       onPasswordReset: ({ user }) => sendAccountEmail.execute({ user, content: { template: 'password-changed' } }),
     },
     emailVerification: { sendOnSignUp: true, sendOnSignIn: true, autoSignInAfterVerification: true },
