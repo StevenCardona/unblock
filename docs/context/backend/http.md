@@ -89,7 +89,7 @@ Not in `defineRoute`: business rules, prerequisites, entitlements (use cases), a
 
 ## 6. Errors — one problem shape
 
-- Expected failures throw `AppError` built by a helper: `notFound(code)`, `forbidden(code)`, `conflict(code)`, `validationFailed(code, fields)`, `prerequisiteMissing(code)`, `entitlementRequired(feature, renewsAt)`. The code type is the union of every module's `errors.ts` in `packages/contracts`, so a typo does not compile (D-33).
+- Expected failures throw `AppError` built by a helper: `notFound(code)`, `forbidden(code)`, `conflict(code)`, `validationFailed(code, fields)`, `prerequisiteMissing(code)`, `entitlementRequired(feature)`, `quotaExceeded(feature, renewsAt)`. The code type is the union of every module's `errors.ts` in `packages/contracts`, so a typo does not compile (D-33).
 - `errorHandler` turns every error into the shape of `packages/contracts/src/common/problem.ts`:
 
 ```json

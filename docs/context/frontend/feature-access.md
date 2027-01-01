@@ -16,6 +16,8 @@ What each screen shows depending on the session, the learner's journey, the plan
 
 ## 2. Building blocks (`modules/entitlements`)
 
+Built in S20, with the first screen that shows a plan limit (D-86). The endpoint exists since S12.
+
 | Piece | What it does |
 | --- | --- |
 | `useEntitlements()` | React Query hook over `GET /api/me/entitlements` (prefetched in the `(app)` layout) |

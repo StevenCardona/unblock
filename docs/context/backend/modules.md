@@ -6,7 +6,7 @@ The business contexts of `apps/api/src/modules/`. Each owns its tables ([`../dat
 | --- | --- | --- | --- | --- |
 | `auth` | Better Auth instance and mount; sign-in policies (lockout, OTP at every password login); admin TOTP enforcement; `user`, `session`, `account`, `verification`, `two_factor`, `sign_in_lockouts` | `/api/auth/*`, `/api/me/security` | — | S10, S35 |
 | `profile` | `GET /api/me`, profile and preferences, avatar, communication profile, memories (read/delete); `user_profiles`, `avatars`, `communication_profiles`, `user_memories` | `/api/me`, `/api/me/avatar`, `/api/avatar-parts` | `memory.extract` | S10, S14, S26, S35 |
-| `entitlements` | Features, plans, plan features, subscriptions (future), usage counters; `EntitlementsService.check / consume / assert` (KB 12 §5) | `/api/me/entitlements`, `/api/admin/plans` | — | S12, S43 |
+| `entitlements` | Features, plans, plan features, usage counters, and subscriptions with billing; `EntitlementsService.check / consume / assert` (KB 12 §5) | `/api/me/entitlements`, `/api/admin/plans` | — | S12, S43 |
 | `onboarding` | Questions, answers, resume, projection to `user_profiles`, initial hypothesis; `onboarding_*` | `/api/onboarding` | — | S13 |
 | `curriculum` | Seasons, worlds, guides, stages, can-do statements, role scenarios, tips, error categories | `/api/map` (with progress), `/api/worlds`, `/api/admin/curriculum` | — | S15, S40 |
 | `exercises` | Templates, generation (via AI), shared pool, attempts, grading pipeline, feedback, integrity events, ratings | `/api/attempts`, `/api/admin/content/templates` | `exercise.grade` | S16, S17, S41 |

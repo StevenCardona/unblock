@@ -29,6 +29,8 @@ Layers, folders and the shape of the main building blocks. Overview and stack: [
 
 `modules/auth/` has one more layer, its Better Auth setup (`auth.ts`, hooks, service), which may import use cases, repositories and the database because the library runs our rules from its hooks ([`auth.md`](auth.md) §1).
 
+`modules/entitlements/entitlements.service.ts` is a service of `AppDependencies` that lives in its module: it may import its rules and repositories, and use cases reach it through `dependencies.entitlements`.
+
 ESLint boundaries enforce the table ([`../engineering/code-quality.md`](../engineering/code-quality.md) §3).
 
 **Cross-module rule:** a use case **writes** another module's tables only by calling that module's use case (passing the transaction), so its rules always run. Example: `CompleteStageUseCase` (progress) calls `AwardXpUseCase` (gamification), which updates the XP ledger, daily goal, quests and streak. Reading another module's repository is allowed (no rules run on reads).
@@ -63,7 +65,7 @@ apps/api/
       logger.ts                 pino with redaction
       serialize-error.ts        errors in logs, without the values of a failed query
       define-job.ts             JobDefinition + defineJob (jobs.md §2)
-      errors/app-error.ts       AppError + notFound() forbidden() conflict() validationFailed() entitlementRequired() prerequisiteMissing()
+      errors/app-error.ts       AppError + notFound() forbidden() conflict() validationFailed() entitlementRequired() quotaExceeded() prerequisiteMissing()
       settings/                 settings.service.ts · setting-definitions.ts
       time/                     clock.ts · to-user-local-date.ts
       assert-never.ts

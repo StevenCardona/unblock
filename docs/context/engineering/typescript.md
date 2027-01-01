@@ -49,6 +49,6 @@ Never `../../`. Packages declare their subpaths in `exports` of `package.json`; 
 
 ## 4. Dates, numbers and money
 
-- `Date` for instants (UTC). Learner days are `YYYY-MM-DD` strings computed with the profile's IANA timezone (`toUserLocalDate`). Never compute a "day" without the timezone.
+- `Date` for instants (UTC). Learner days are `YYYY-MM-DD` strings computed with the profile's IANA timezone (`toUserLocalDate`). Calendar arithmetic uses `Temporal`, built into Node 26, inside the function: what comes in and out is a `Date` or a string. Never compute a "day" without the timezone.
 - Scores are integers 0–100. XP and gems are integers. Money (future billing) is integer minor units with a currency code; never floats.
 - Configurable KB numbers come from `app_settings`, never literals ([`../backend/data.md`](../backend/data.md) §6).
