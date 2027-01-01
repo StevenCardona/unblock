@@ -28,8 +28,8 @@ Columns: **Index** = indexable · **Locales** = URL locales (public) or `profile
 | --- | --- | --- | --- |
 | `/onboarding` | `onboarding.metaTitle` | S13 | built |
 | `/avatar` | `avatar.metaTitle` | S14 | built |
-| `/map` | `map.metaTitle` | S15 | planned |
-| `/map/worlds/[worldKey]` | `map.world.metaTitle` (with world name) | S15, S23 | planned |
+| `/map` | `map.metaTitle` | S15 | built |
+| `/map/worlds/[worldKey]` | `map.world.metaTitle` (with world name) | S15, S23 | built |
 | `/placement` | `placement.metaTitle` | S21 | planned |
 | `/play/stage/[stageId]` | `player.stage.metaTitle` (with stage name) | S23 | planned |
 | `/play/review` | `player.review.metaTitle` | S25 | planned |

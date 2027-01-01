@@ -33,21 +33,21 @@ Conventions: snake_case; `id uuid` primary keys (v7); `created_at` / `updated_at
 
 | Table | Key columns |
 | --- | --- |
-| `seasons` | id, cefr_level (A1…C1), sort_order, status |
-| `worlds` | id, key (e.g. `daily-standup`), season_id, theme_key, name_es, name_en, description_es, description_en, illustration_key, stages_count, sort_order, status |
-| `world_guides` | id, world_id, name, job_role, personality, illustration_key, base_lines jsonb (per moment and language) |
-| `stages` | id, world_id, sort_order, title_es, title_en, can_do_ids uuid[], allowed_template_ids uuid[], is_final_challenge, status |
-| `can_do_statements` | id, sublevel (1–15), skill, world_theme_key, text_es, text_en, source (`cefr`,`gse`,`own`) |
-| `role_scenarios` | id, world_theme_key, role, technical_level (0–3), description |
-| `tips` | id, world_theme_key, roles text[], seniority_min, seniority_max, text_es, text_en, status |
-| `error_categories` | id, key (e.g. `prepositions`), group (`grammar`,`vocabulary`,`writing`,`pronunciation`,`comprehension`,`discourse`), name_es, name_en, concept_id |
+| `seasons` | cefr_level (A1…C1) PK, sort_order, status (`draft`,`published`) |
+| `worlds` | id, season_level, theme_key (e.g. `daily-standup`) · unique together, name (in English in both languages), description_es, description_en, illustration_key, sort_order, status |
+| `world_guides` | theme_key PK (one guide for the same world in every season), name, job_role, personality, illustration_key, base_lines jsonb (per moment and language) |
+| `stages` | id, world_id, sort_order, title_es, title_en, can_do_keys text[], is_final_challenge, status · S16 adds the allowed templates |
+| `can_do_statements` | key PK (`daily-standup.S.5`), theme_key, skill, sublevel (1–15), text_es, text_en |
+| `role_scenarios` | key PK (`tickets-bugs.qa`), theme_key, role, technical_level (0–3), description |
+| `tips` | key PK (`daily-standup.1`), theme_key, roles text[], seniority_min, seniority_max, text_es, text_en, status |
+| `error_categories` | key PK (e.g. `prepositions`), group (`grammar`,`vocabulary`,`writing`,`pronunciation`,`comprehension`,`discourse`), name_es, name_en · S30 adds the concept |
 
 ## 4. Exercises and assessment
 
 | Table | Key columns |
 | --- | --- |
 | `exercise_templates` | id, type (`LISTEN_CHOICE`, …), skills jsonb (skill → weight), primary_skill, timing jsonb, rubric jsonb, prompt_key, phase (`mvp`,`f2`), status |
-| `exercises` | id, template_id, sublevel, world_theme_key, role, can_do_id, content jsonb (validated), answer_key jsonb, audio_keys text[], prompt_version_id, ai_call_id, shareable bool, times_served, rating_up, rating_down, retired_at |
+| `exercises` | id, template_id, sublevel, theme_key, role, can_do_key, content jsonb (validated), answer_key jsonb, audio_keys text[], prompt_version_id, ai_call_id, shareable bool, times_served, rating_up, rating_down, retired_at |
 | `attempts` | id, user_id, exercise_id, context (`stage`,`review`,`placement`,`level_exam`,`practice`), context_ref_id, answer_text, answer_audio_key, transcript, scores jsonb (skill → 0–100), score_total, criteria jsonb, feedback jsonb, corrected_version, sublevel_at_attempt jsonb, duration_ms, started_at, submitted_at, graded_at, grading_status (`pending`,`graded`,`failed`), is_retry, counts_for_mastery bool |
 | `attempt_errors` | id, attempt_id, user_id, category_id, original, correction, explanation |
 | `integrity_events` | id, user_id, attempt_id, assessment_id, type (`tab_hidden`,`blur`,`paste_blocked`,`typing_anomaly`), duration_ms, severity |
@@ -61,7 +61,7 @@ Conventions: snake_case; `id uuid` primary keys (v7); `created_at` / `updated_at
 | --- | --- |
 | `skill_levels` | user_id, skill, sublevel, mastery, attempts_in_sublevel, calibration_attempts, calibration_moves, level_entered_at, xp_since_level_entered · PK (user_id, skill) |
 | `skill_level_history` | id, user_id, skill, from_sublevel, to_sublevel, reason (`placement`,`calibration`,`promotion`,`level_exam`,`retake`), ref_id |
-| `can_do_mastery` | user_id, can_do_id, mastery, attempts · PK |
+| `can_do_mastery` | user_id, can_do_key, mastery, attempts · PK |
 | `user_world_progress` | user_id, world_id, status (`locked`,`available`,`in_progress`,`completed`), current_stage_order, final_challenge_score, completed_at · PK |
 | `user_stage_progress` | user_id, stage_id, status, best_score, stars, attempts_count, in_progress_state jsonb (resume), completed_at · PK |
 | `daily_plans` | id, user_id, plan_date (user local), items jsonb (stages and review), goal_xp, earned_xp, completed bool, generated_at |
@@ -72,7 +72,7 @@ Conventions: snake_case; `id uuid` primary keys (v7); `created_at` / `updated_at
 
 | Table | Key columns |
 | --- | --- |
-| `concepts` | id, slug, cefr_level, skills text[], world_theme_keys text[], error_category_ids uuid[], title_es/en, body_es/en (markdown subset), examples jsonb, typical_mistakes jsonb, quiz jsonb, status (`draft`,`published`,`archived`), drafted_by_ai_call_id, approved_by, approved_at |
+| `concepts` | id, slug, cefr_level, skills text[], theme_keys text[], error_category_keys text[], title_es/en, body_es/en (markdown subset), examples jsonb, typical_mistakes jsonb, quiz jsonb, status (`draft`,`published`,`archived`), drafted_by_ai_call_id, approved_by, approved_at |
 | `stage_notes` | id, user_id, stage_id, attempt_ids uuid[], key_phrases jsonb, concept_ids uuid[], errors jsonb, best_answer jsonb, tip_id, created_at |
 | `glossary_terms` | id, term, category, cefr_level, roles text[], meaning_es/en, example, audio_key, example_audio_key, status |
 | `saved_items` | id, user_id, type (`word`,`phrase`,`exercise`,`attempt`,`concept`), ref_id, text, note, created_at · unique (user_id, type, ref_id, text) |

@@ -65,7 +65,7 @@ Planned groups; exact paths and schemas live in `packages/contracts` and OpenAPI
 | `GET /api/me/entitlements` | entitlements | session | — | — | `reads` | S12 |
 | `/api/onboarding/*` | onboarding | session | writes refused once completed (`onboarding.completed`); ending needs every step (`onboarding.incomplete`) | — | `reads` / `writes` | S13 |
 | `/api/me/avatar` | profile | session | — | — | `reads` / `writes` | S14 |
-| `GET /api/map` · `GET /api/worlds/:worldKey` | curriculum + progress | session | — (explore mode returns locks) | — | `reads` | S15 |
+| `GET /api/map` · `GET /api/worlds/:worldKey` | curriculum | session | onboarding completed, else 403 `onboarding.required` (explore mode returns locks) | — | `reads` | S15 |
 | `/api/placement/*` | assessment | session | `onboarding_completed` | `placement_retake` on retake | `writes` | S18 |
 | `/api/attempts/*` · `/api/media/uploads` | exercises, media | session | attempt belongs to an open session | `speaking_minutes` when grading speech | `writes` · `uploads` · `ai` | S16, S17 |
 | `/api/stages/:stageId/sessions` · `/api/stage-sessions/*` | progress | session | `placement_completed`, `stage_unlocked` | `daily_stages` | `writes` | S22 |

@@ -58,25 +58,36 @@ Product page — prefetch + hydrate a client screen:
 ```tsx
 // src/app/(product)/(app)/map/worlds/[worldKey]/page.tsx
 export async function generateMetadata({ params }: WorldPageProps): Promise<Metadata> {
-  const { worldKey } = worldParamsSchema.parse(await params);
+  const { worldKey } = await params;
 
-  return buildMetadata({ titleKey: 'map.world.metaTitle', titleValues: { worldKey }, indexable: false });
+  try {
+    // Next.js joins this request with the one of the page
+    const world = await getQueryClient().query(worldQueryOptions(serverApi, worldKey));
+
+    return await buildMetadata({ titleKey: 'map.world.metaTitle', titleValues: { world: world.name }, indexable: false });
+  } catch {
+    return buildMetadata({ titleKey: 'map.metaTitle', indexable: false });
+  }
 }
 
 export default async function WorldPage({ params }: WorldPageProps) {
-  const parsed = worldParamsSchema.safeParse(await params);
-  if (!parsed.success) {
-    notFound();
+  const { worldKey } = await params;
+  const queryClient = getQueryClient();
+
+  try {
+    await queryClient.query(worldQueryOptions(serverApi, worldKey));
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+
+    throw error;
   }
 
-  const queryClient = getQueryClient();
-  await queryClient.prefetchQuery(worldQueryOptions(serverApi, parsed.data.worldKey));
-
+  // loading.tsx, next to the page, shows the skeleton meanwhile
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <Suspense fallback={<WorldScreenSkeleton />}>
-        <WorldScreen worldKey={parsed.data.worldKey} />
-      </Suspense>
+      <WorldScreen worldKey={worldKey} />
     </HydrationBoundary>
   );
 }
