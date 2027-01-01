@@ -7,6 +7,7 @@ export const onboardingQuestionType = pgEnum('onboarding_question_type', [
   'slider',
   'date',
   'time',
+  'avatar',
 ]);
 
 type OnboardingQuestionConfig = {

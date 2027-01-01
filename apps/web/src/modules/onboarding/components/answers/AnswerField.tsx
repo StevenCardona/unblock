@@ -1,5 +1,6 @@
 import type { AnswerFieldProps } from '@/modules/onboarding/models/AnswerFieldProps';
 
+import { AvatarAnswer } from './AvatarAnswer';
 import { ChoiceCards } from './ChoiceCards';
 import { ChoiceChips } from './ChoiceChips';
 import { DateTimeAnswer } from './DateTimeAnswer';
@@ -32,5 +33,7 @@ export function AnswerField({ timezone, ...fieldProps }: AnswerFieldProps & { ti
       );
     case 'time':
       return <DateTimeAnswer {...fieldProps} timezone={timezone} />;
+    case 'avatar':
+      return <AvatarAnswer {...fieldProps} />;
   }
 }

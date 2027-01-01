@@ -21,7 +21,7 @@ The learner spends gems in a store: avatar items they then equip in the builder,
 - Tables `store_items` (kind `avatar_part` · `streak_freeze` · `streak_repair`, price, avatar part ref, active), `user_inventory`; vacation columns on `streaks` (start, end, days used this year).
 - Seeds: avatar store items (50–500 gems, from S06/S14 art incl. the tutorial cap or T-shirt for 50), freeze 100, repair 200.
 - Use cases (one transaction each, wallet row locked): buy item (balance check, `streak_freezes_max` entitlement, owned-item check), repair streak (within 48 h of loss, once per 30 days), start vacation (from tomorrow, days left this year), end vacation.
-- Avatar: owned store parts become unlocked in the catalog (S14) and can be equipped.
+- Avatar: store pieces join the catalog of `packages/contracts` (S14 has only free ones); the API tells which ones the learner owns and refuses the others (`avatar.part_locked`, AC3 of S14); the editor shows them with price or lock, and they can be equipped once bought.
 - Streak rollover (S27) skips paused days; notifications (S33) will read the pause.
 - Gems tutorial: steps of KB 09 §8 with its state on the profile (`gems_tutorial` `pending` · `done` · `skipped`), available in explore mode.
 - Web: `/store`, purchase confirm sheet, inventory on `/avatar`, tutorial overlay, vacation mode in settings (simple section until S35 builds the full settings).

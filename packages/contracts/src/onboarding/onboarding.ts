@@ -11,7 +11,7 @@ export type OnboardingOptionResponse = z.infer<typeof onboardingOptionSchema>;
 
 const onboardingQuestionSchema = z.object({
   key: z.string(),
-  type: z.enum(['single', 'multi', 'open', 'slider', 'date', 'time']),
+  type: z.enum(['single', 'multi', 'open', 'slider', 'date', 'time', 'avatar']),
   label: z.string(),
   config: z.object({
     isOptional: z.boolean(),

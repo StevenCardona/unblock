@@ -27,7 +27,7 @@ Technical AI limits (KB 14 §6) are a fifth, separate check inside the AI Gatewa
 
 | Prerequisite | True when | Code when missing | Applies to |
 | --- | --- | --- | --- |
-| `onboarding_completed` | Every required onboarding question answered (KB 03) | `onboarding.required` | Placement, avatar save, everything after onboarding |
+| `onboarding_completed` | Every required onboarding question answered (KB 03) | `onboarding.required` | Placement, everything after onboarding |
 | `placement_completed` | A finished placement test with levels per skill (KB 04 §3) | `placement.required` | Stage sessions, daily plan, review, level-dependent study (explore mode is allowed without it, D-08) |
 | `stage_unlocked` | The stage is unlocked by progression rules (KB 06) | `stage.locked` | Starting a stage session |
 | `email_verified` | Email confirmed (Better Auth) | Handled by Better Auth flows | Every session route (unverified accounts cannot get a session) |
@@ -64,7 +64,7 @@ Planned groups; exact paths and schemas live in `packages/contracts` and OpenAPI
 | `GET /api/me` · `PATCH /api/me/profile` | profile | session | — | — | `reads` / `writes` | S10, S35 |
 | `GET /api/me/entitlements` | entitlements | session | — | — | `reads` | S12 |
 | `/api/onboarding/*` | onboarding | session | writes refused once completed (`onboarding.completed`); ending needs every step (`onboarding.incomplete`) | — | `reads` / `writes` | S13 |
-| `/api/me/avatar` · `/api/avatar-parts` | profile | session | `onboarding_completed` to save | — | `writes` | S14 |
+| `/api/me/avatar` | profile | session | — | — | `reads` / `writes` | S14 |
 | `GET /api/map` · `GET /api/worlds/:worldKey` | curriculum + progress | session | — (explore mode returns locks) | — | `reads` | S15 |
 | `/api/placement/*` | assessment | session | `onboarding_completed` | `placement_retake` on retake | `writes` | S18 |
 | `/api/attempts/*` · `/api/media/uploads` | exercises, media | session | attempt belongs to an open session | `speaking_minutes` when grading speech | `writes` · `uploads` · `ai` | S16, S17 |

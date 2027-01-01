@@ -1,11 +1,16 @@
 'use client';
 
-import { LogOut } from 'lucide-react';
+import { LogOut, Smile } from 'lucide-react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { DropdownMenu } from 'radix-ui';
 
 import { useSignOut } from '@/modules/auth/hooks/useSignOut';
 import { useMe } from '@/modules/profile/hooks/useMe';
+import { routes } from '@/shared/constants/routes';
+
+const itemStyles =
+  'flex min-h-tap cursor-pointer items-center gap-3 rounded-md px-3 font-semibold outline-none data-highlighted:bg-brand-tint data-highlighted:text-brand-text';
 
 /** Menu of the top bar. Profile, store and settings join it with their specs. */
 export function UserMenu() {
@@ -33,12 +38,18 @@ export function UserMenu() {
             <span className="block truncate text-small text-ink-soft">{user.email}</span>
           </DropdownMenu.Label>
           <DropdownMenu.Separator className="m-2 border-t border-border" />
+          <DropdownMenu.Item asChild className={itemStyles}>
+            <Link href={routes.avatar()}>
+              <Smile aria-hidden className="size-5" />
+              {translate('avatar')}
+            </Link>
+          </DropdownMenu.Item>
           <DropdownMenu.Item
             disabled={signOut.isPending}
             onSelect={() => {
               signOut.mutate();
             }}
-            className="flex min-h-tap cursor-pointer items-center gap-3 rounded-md px-3 font-semibold outline-none data-highlighted:bg-brand-tint data-highlighted:text-brand-text"
+            className={itemStyles}
           >
             <LogOut aria-hidden className="size-5" />
             {translate('signOut')}

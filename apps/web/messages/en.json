@@ -356,7 +356,8 @@
     },
     "userMenu": {
       "label": "Your account",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "avatar": "Your character"
     }
   },
   "onboarding": {
@@ -414,6 +415,118 @@
       "title": "For now the app is only for people over 18",
       "description": "Thank you for your interest. We will delete your data in 7 days. We hope to see you later on.",
       "leave": "Leave"
+    }
+  },
+  "avatar": {
+    "metaTitle": "Your character",
+    "title": "Your character",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "We saved your character.",
+    "preview": "Preview of your character",
+    "random": "Random",
+    "pieces": "Pieces of the character",
+    "tabs": {
+      "face": "Face",
+      "hair": "Hair",
+      "clothes": "Clothes",
+      "accessories": "Accessories",
+      "background": "Background"
+    },
+    "parts": {
+      "skinTone": "Skin tone",
+      "faceShape": "Face shape",
+      "expression": "Eyes and expression",
+      "eyebrows": "Eyebrows",
+      "facialHair": "Facial hair",
+      "hairStyle": "Hairstyle",
+      "hairColor": "Hair colour",
+      "top": "Clothes",
+      "topColor": "Clothes colour",
+      "glasses": "Glasses",
+      "accessory": "Accessory",
+      "background": "Background colour"
+    },
+    "options": {
+      "skinTone": {
+        "tone1": "Tone 1",
+        "tone2": "Tone 2",
+        "tone3": "Tone 3",
+        "tone4": "Tone 4",
+        "tone5": "Tone 5"
+      },
+      "faceShape": {
+        "oval": "Oval",
+        "round": "Round",
+        "square": "Square"
+      },
+      "expression": {
+        "smiling": "Smiling",
+        "calm": "Calm",
+        "determined": "Determined"
+      },
+      "eyebrows": {
+        "soft": "Soft",
+        "straight": "Straight",
+        "thick": "Thick"
+      },
+      "facialHair": {
+        "none": "None",
+        "stubble": "Stubble",
+        "moustache": "Moustache",
+        "beard": "Beard"
+      },
+      "hairStyle": {
+        "none": "No hair",
+        "buzz": "Buzz cut",
+        "short": "Short",
+        "sideSwept": "Side-swept",
+        "spiky": "Spiky",
+        "curly": "Curly",
+        "bob": "Bob",
+        "long": "Long",
+        "headscarf": "Headscarf"
+      },
+      "hairColor": {
+        "black": "Black",
+        "brown": "Dark brown",
+        "chestnut": "Light brown",
+        "blonde": "Blonde",
+        "gray": "Gray",
+        "purple": "Purple"
+      },
+      "top": {
+        "tshirt": "T-shirt",
+        "shirt": "Shirt",
+        "sweater": "Sweater"
+      },
+      "topColor": {
+        "violet": "Violet",
+        "teal": "Teal",
+        "orange": "Orange",
+        "navy": "Navy",
+        "pink": "Pink",
+        "gray": "Gray"
+      },
+      "glasses": {
+        "none": "No glasses",
+        "rounded": "Rectangular",
+        "round": "Round"
+      },
+      "accessory": {
+        "none": "None",
+        "earrings": "Earrings",
+        "scarf": "Scarf",
+        "lanyard": "Lanyard"
+      },
+      "background": {
+        "violet": "Violet",
+        "lime": "Lime",
+        "cyan": "Sky blue",
+        "orange": "Orange",
+        "pink": "Pink"
+      }
     }
   }
 }

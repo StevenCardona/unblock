@@ -4,6 +4,7 @@ import type { Route } from 'next';
 export const routes = {
   map: (): Route => '/map',
   onboarding: (): Route => '/onboarding',
+  avatar: (): Route => '/avatar',
   offline: (): Route => '/offline',
   study: () => '/study' as Route, // S32
   signUp: (): Route => '/sign-up',

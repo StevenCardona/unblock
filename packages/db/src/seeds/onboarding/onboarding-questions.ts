@@ -6,7 +6,7 @@ import { onboardingQuestions, type NewOnboardingQuestion } from '@unblock/db/sch
 const required: NewOnboardingQuestion['config'] = { isOptional: false, min: null, max: null, dates: null };
 const optional: NewOnboardingQuestion['config'] = { ...required, isOptional: true };
 
-// KB 03 §3. Questions 15 (avatar) and 16 (notifications) arrive with S14 and S34
+// KB 03 §3. Question 16 (notifications) arrives with S34
 export const onboardingQuestionSeeds: readonly NewOnboardingQuestion[] = [
   {
     key: 'display_name',
@@ -234,6 +234,19 @@ export const onboardingQuestionSeeds: readonly NewOnboardingQuestion[] = [
     labelEs: 'Sobre ti',
     labelEn: 'About you',
     config: { ...optional, min: 20, max: 600 },
+  },
+  {
+    key: 'avatar',
+    step: 15,
+    sortOrder: 1,
+    type: 'avatar',
+    titleEs: 'Crea tu personaje',
+    titleEn: 'Create your character',
+    descriptionEs: 'Te acompañará en el mapa. Puedes cambiarlo cuando quieras.',
+    descriptionEn: 'It will go with you on the map. You can change it whenever you want.',
+    labelEs: 'Tu personaje',
+    labelEn: 'Your character',
+    config: required,
   },
 ];
 

@@ -80,7 +80,7 @@ Cada punto se traduce a un subnivel inicial para la prueba: 1 → A1.2, 2 → A2
 
 ## 5. Avatar
 
-- **MVP:** constructor 2D con piezas: forma de cara, tono de piel, peinado y color, ojos, cejas, vello facial, gafas, ropa y color, accesorio. Todo desbloqueado salvo los ítems de tienda.
+- **MVP:** constructor 2D con piezas: forma de cara, tono de piel, peinado y color, ojos, cejas, vello facial, gafas, ropa y color, accesorio. Todo desbloqueado salvo los ítems de tienda. También se eligen la expresión y el color de fondo, y hay un botón "Aleatorio". Quien no lo haya creado tiene un personaje por defecto.
 - **Fase 2:** "Créalo desde una foto" con IA (ver [`14-ia.md`](14-ia.md) y [`13-privacidad-y-datos.md`](13-privacidad-y-datos.md) §4). La foto original se borra apenas se genera el personaje.
 - El avatar se guarda como configuración (JSON de piezas) y se renderiza en el cliente.
 

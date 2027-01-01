@@ -356,7 +356,8 @@
     },
     "userMenu": {
       "label": "Tu cuenta",
-      "signOut": "Cerrar sesión"
+      "signOut": "Cerrar sesión",
+      "avatar": "Tu personaje"
     }
   },
   "onboarding": {
@@ -414,6 +415,118 @@
       "title": "Por ahora la app es solo para mayores de 18",
       "description": "Gracias por tu interés. Borraremos tus datos en 7 días. Esperamos verte más adelante.",
       "leave": "Salir"
+    }
+  },
+  "avatar": {
+    "metaTitle": "Tu personaje",
+    "title": "Tu personaje",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Guardamos tu personaje.",
+    "preview": "Vista previa de tu personaje",
+    "random": "Aleatorio",
+    "pieces": "Piezas del personaje",
+    "tabs": {
+      "face": "Cara",
+      "hair": "Peinado",
+      "clothes": "Ropa",
+      "accessories": "Accesorios",
+      "background": "Fondo"
+    },
+    "parts": {
+      "skinTone": "Tono de piel",
+      "faceShape": "Forma de la cara",
+      "expression": "Ojos y expresión",
+      "eyebrows": "Cejas",
+      "facialHair": "Vello facial",
+      "hairStyle": "Peinado",
+      "hairColor": "Color del cabello",
+      "top": "Ropa",
+      "topColor": "Color de la ropa",
+      "glasses": "Gafas",
+      "accessory": "Accesorio",
+      "background": "Color de fondo"
+    },
+    "options": {
+      "skinTone": {
+        "tone1": "Tono 1",
+        "tone2": "Tono 2",
+        "tone3": "Tono 3",
+        "tone4": "Tono 4",
+        "tone5": "Tono 5"
+      },
+      "faceShape": {
+        "oval": "Ovalada",
+        "round": "Redonda",
+        "square": "Cuadrada"
+      },
+      "expression": {
+        "smiling": "Sonriente",
+        "calm": "Serena",
+        "determined": "Decidida"
+      },
+      "eyebrows": {
+        "soft": "Suaves",
+        "straight": "Rectas",
+        "thick": "Gruesas"
+      },
+      "facialHair": {
+        "none": "Sin vello",
+        "stubble": "Barba corta",
+        "moustache": "Bigote",
+        "beard": "Barba"
+      },
+      "hairStyle": {
+        "none": "Sin cabello",
+        "buzz": "Rapado",
+        "short": "Corto",
+        "sideSwept": "De lado",
+        "spiky": "En puntas",
+        "curly": "Rizado",
+        "bob": "Media melena",
+        "long": "Largo",
+        "headscarf": "Turbante"
+      },
+      "hairColor": {
+        "black": "Negro",
+        "brown": "Castaño oscuro",
+        "chestnut": "Castaño claro",
+        "blonde": "Rubio",
+        "gray": "Gris",
+        "purple": "Morado"
+      },
+      "top": {
+        "tshirt": "Camiseta",
+        "shirt": "Camisa",
+        "sweater": "Suéter"
+      },
+      "topColor": {
+        "violet": "Violeta",
+        "teal": "Verde azulado",
+        "orange": "Naranja",
+        "navy": "Azul oscuro",
+        "pink": "Rosado",
+        "gray": "Gris"
+      },
+      "glasses": {
+        "none": "Sin gafas",
+        "rounded": "Rectangulares",
+        "round": "Redondas"
+      },
+      "accessory": {
+        "none": "Ninguno",
+        "earrings": "Aretes",
+        "scarf": "Bufanda",
+        "lanyard": "Carné"
+      },
+      "background": {
+        "violet": "Violeta",
+        "lime": "Verde lima",
+        "cyan": "Celeste",
+        "orange": "Naranja",
+        "pink": "Rosado"
+      }
     }
   }
 }
