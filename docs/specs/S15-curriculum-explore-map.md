@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | In progress |
+| Status | Done |
 | Milestone | M2 — First visit ([roadmap](../context/project/roadmap.md)) |
 | Areas | api · db · contracts · web · repo (e2e) |
 | Branch | `spec/s15-curriculum-explore-map` |
@@ -73,7 +73,7 @@ Curriculum tables of data-model §3. Content seeds under `packages/db/src/seeds/
 5. [x] Map and world screens with explore-mode locks and the CTA; guide intro.
 6. [x] Playwright set-up, flow 1, CI `e2e` job.
 7. [x] Messages, SEO and feature-access rows; manual check at all widths, es/en.
-8. [ ] Close-out: `Done` when the `e2e` job passes on the pull request.
+8. [x] Close-out.
 
 ## Acceptance criteria
 
@@ -81,7 +81,7 @@ Curriculum tables of data-model §3. Content seeds under `packages/db/src/seeds/
 - [x] AC2 — World page shows the guide, 5 stages + final challenge, each locked with the reason · *verify:* manual.
 - [x] AC3 — World order follows the agreed rule; First Day is first in A1/A2 · *verify:* rule tests.
 - [x] AC4 — Seeds load A1–B1 can-dos and run twice without changes · *verify:* seed run twice.
-- [ ] AC5 — E2E flow 1 passes locally and in CI · *verify:* CI run.
+- [x] AC5 — E2E flow 1 passes locally and in CI · *verify:* CI run.
 - [x] AC6 — Map is keyboard navigable and correct at 360 px and desktop · *verify:* screenshots.
 
 ## Docs to update
@@ -102,7 +102,7 @@ None. The user approved on 2027-01-01 the season shown before the test, the orde
 
 ## Close-out
 
-Checked on 2027-01-01. Migration `0006` and the content are applied to the Neon `dev` branch.
+Closed on 2027-01-01. Migration `0006` and the content are applied to the Neon `dev` branch.
 
 | AC | Evidence (2027-01-01) |
 | --- | --- |
@@ -110,7 +110,7 @@ Checked on 2027-01-01. Migration `0006` and the content are applied to the Neon 
 | AC2 | Chrome: guide with its role and first line, 5 stages and the final challenge, "Haz tu prueba de nivel para abrir estos pasos"; `curriculum.routes.test.ts` |
 | AC3 | `order-worlds.test.ts`, `choose-season.test.ts`; in Chrome, the goal "interviews" and the context "client meetings" give First Day → Client Meeting → Job Interview |
 | AC4 | `curriculum.routes.test.ts` seeds twice without changes and keeps what an admin edited; in Neon: 360 can-dos, 150 stages, 30 final challenges, 140 scenarios, 50 tips, 32 error categories, and no stage with a missing can-do |
-| AC5 | `pnpm --filter @unblock/web e2e` passes locally against a production build. **CI: pending, it runs for the first time on the pull request** |
+| AC5 | `pnpm --filter @unblock/web e2e` passes locally against a production build. In CI, the `e2e` job passes on pull request #16 |
 | AC6 | Chrome at 360, 768, 1024 and 1440 px: no overflow, no worlds that overlap, every target of 44 px or more; Tab follows the order of the map and Enter opens a world |
 
 **Deviations from the wireframes:** today's plan, quests, streak, gems, glossary and concepts are not shown, because they arrive with their specs; the card "Mientras tanto" is only the link to the character.
