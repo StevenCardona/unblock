@@ -22,6 +22,13 @@
       "when": 1798746925721,
       "tag": "0002_s10-accounts-api",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798817726892,
+      "tag": "0003_s12-entitlements",
+      "breakpoints": true
     }
   ]
 }

@@ -2,6 +2,7 @@ import type { DatabaseExecutor } from '@unblock/db/client';
 
 import { seedAiRoutes } from './ai/ai-routes.ts';
 import { seedPrompts } from './ai/prompts.ts';
+import { seedFreePlan } from './entitlements/free-plan.ts';
 import { seedLegalDocuments } from './privacy/legal-documents.ts';
 import { seedAppSettings } from './settings/app-settings.ts';
 
@@ -11,4 +12,5 @@ export async function seedDatabase(database: DatabaseExecutor): Promise<void> {
   await seedPrompts(database);
   await seedAiRoutes(database);
   await seedLegalDocuments(database);
+  await seedFreePlan(database);
 }
