@@ -1,20 +1,27 @@
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
 
+import { avatarQueryOptions } from '@/modules/avatar/hooks/avatarQueryOptions';
+import { seasonMapQueryOptions } from '@/modules/map/hooks/seasonMapQueryOptions';
+import { MapScreen } from '@/modules/map/screens/MapScreen';
+import { getQueryClient } from '@/shared/api/getQueryClient';
+import { serverApi } from '@/shared/api/serverApi';
 import { buildMetadata } from '@/shared/seo/buildMetadata';
 
 export function generateMetadata(): Promise<Metadata> {
   return buildMetadata({ titleKey: 'map.metaTitle', indexable: false });
 }
 
-/** Empty page to see the shell while developing; S15 builds the map. */
 export default async function MapPage() {
-  if (process.env.NODE_ENV === 'production') {
-    notFound();
-  }
+  const queryClient = getQueryClient();
+  await Promise.all([
+    queryClient.query(seasonMapQueryOptions(serverApi)),
+    queryClient.query(avatarQueryOptions(serverApi)),
+  ]);
 
-  const translate = await getTranslations('map');
-
-  return <h1 className="text-h1">{translate('title')}</h1>;
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <MapScreen />
+    </HydrationBoundary>
+  );
 }
