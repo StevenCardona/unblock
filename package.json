@@ -27,12 +27,12 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "turbo": "^2.11.17",
+    "turbo": "^2.11.18",
     "typescript": "catalog:",
-    "typescript-eslint": "^8.77.0"
+    "typescript-eslint": "^8.79.0"
   },
   "dependencies": {
-    "@neon/config": "^1.19.0",
-    "@neon/env": "^2.1.32"
+    "@neon/config": "^1.20.1",
+    "@neon/env": "^2.2.2"
   }
 }
