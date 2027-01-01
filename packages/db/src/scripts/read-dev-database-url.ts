@@ -1,9 +1,11 @@
 import { Client } from 'pg';
 
-/** The Neon `dev` server: the only one that migrations and seeds may write to (D-70). */
 const devDatabaseHost = 'ep-odd-queen-boq0vhzr.c-11.us-east-2.aws.neon.tech';
 
-/** Returns DATABASE_DIRECT_URL, or throws when it points anywhere but the dev server. Never shows the URL. */
+/** The only servers that migrations and seeds may write to (D-70): Neon `dev` and the throwaway one of CI. */
+const allowedHosts = [devDatabaseHost, 'localhost'];
+
+/** Returns DATABASE_DIRECT_URL, or throws when it points to any other server. Never shows the URL. */
 export function readDevDatabaseUrl(environment: NodeJS.ProcessEnv): string {
   const url = environment['DATABASE_DIRECT_URL'];
 
@@ -13,7 +15,7 @@ export function readDevDatabaseUrl(environment: NodeJS.ProcessEnv): string {
 
   const host = readConnectionHost(url);
 
-  if (host !== devDatabaseHost) {
+  if (!allowedHosts.includes(host)) {
     throw new Error(`Refused: ${host} is not the Neon dev server (${devDatabaseHost})`);
   }
 
