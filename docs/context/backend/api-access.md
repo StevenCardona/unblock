@@ -79,10 +79,13 @@ Planned groups; exact paths and schemas live in `packages/contracts` and OpenAPI
 | `GET /api/me/stats` | progress | session | `placement_completed` | `advanced_stats` | `reads` | S35 |
 | `/api/me/privacy/*` (consents, memories, export, deletion) | privacy, profile | session | — | — | `writes` | S36 |
 | `POST /api/app-sessions/*` · `POST /api/events` | analytics | session | — | — | `writes` | S37 |
+| `/api/admin/auth/*` (Better Auth of the panel, listed in `auth.admin-routes.ts`) | auth | public, each step checks the one before | — | — | `auth` / `writes` | S38 |
+| `GET /api/admin/me` | auth | admin, any role | — | — | `admin` | S38 |
+| `/api/admin/admins/*` | auth | admin `super_admin` | — | — | `admin` | S38 |
 | `/api/admin/users/*` | admin | admin `super_admin`, `support` | — | — | `admin` | S39 |
 | `/api/admin/curriculum/*` · `/api/admin/content/*` | curriculum, exercises, study… | admin `super_admin`, `content_editor` | — | — | `admin` | S40, S41 |
 | `/api/admin/ai/*` | ai | admin `super_admin` (review queue: + `content_editor`) | — | — | `admin` | S42 |
-| `/api/admin/settings/*` · `/api/admin/plans/*` · roles | admin, entitlements | admin `super_admin` | — | — | `admin` | S43 |
+| `/api/admin/settings/*` · `/api/admin/plans/*` | admin, entitlements | admin `super_admin` | — | — | `admin` | S43 |
 | `/api/admin/dashboard/*` | admin | admin `super_admin`, `analyst` | — | — | `admin` | S44 |
 | `/api/admin/audit-log` | admin | admin `super_admin` | — | — | `admin` | S38 |
 

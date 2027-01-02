@@ -28,7 +28,7 @@ Runs on every pull request into `dev` or `main` and on push to them. Concurrency
 
 ## 3. Required checks
 
-Branch protection on `main` and `dev` requires `quality` and `audit` (and `e2e` once it exists) to pass, for administrators too. GitHub requires 0 approvals because nobody can approve their own PR; the user's OK is given before merging (D-66). Merge method: merge commit.
+Branch protection on `main` and `dev` requires `quality`, `audit` and `e2e` to pass, for administrators too. GitHub requires 0 approvals because nobody can approve their own PR; the user's OK is given before merging (D-66). Merge method: merge commit.
 
 ## 4. Dependabot
 

@@ -4,7 +4,7 @@ The business contexts of `apps/api/src/modules/`. Each owns its tables ([`../dat
 
 | Module | Owns | Route prefixes | Jobs | Built in |
 | --- | --- | --- | --- | --- |
-| `auth` | Better Auth instance and mount; sign-in policies (lockout, OTP at every password login); admin TOTP enforcement; `user`, `session`, `account`, `verification`, `two_factor`, `sign_in_lockouts` | `/api/auth/*`, `/api/me/security` | — | S10, S35 |
+| `auth` | Better Auth instance and mount; sign-in policies (lockout, OTP at every password login); admin TOTP enforcement and accounts of the team; `user`, `session`, `account`, `verification`, `two_factor`, `sign_in_lockouts` | `/api/auth/*`, `/api/me/security`, `/api/admin/auth/*`, `/api/admin/me`, `/api/admin/admins` | — | S10, S35, S38 |
 | `profile` | `GET /api/me`, profile and preferences, avatar, communication profile, memories (read/delete); `user_profiles`, `avatars`, `communication_profiles`, `user_memories` | `/api/me`, `/api/me/avatar` | `memory.extract` | S10, S14, S26, S35 |
 | `entitlements` | Features, plans, plan features, usage counters, and subscriptions with billing; `EntitlementsService.check / consume / assert` (KB 12 §5) | `/api/me/entitlements`, `/api/admin/plans` | — | S12, S43 |
 | `onboarding` | Questions, answers, resume, projection to `user_profiles`, initial hypothesis; `onboarding_*` | `/api/onboarding` | — | S13 |
