@@ -44,7 +44,7 @@ Installed with `npx skills add <source> -s <skill> -a claude-code -p -y --copy` 
 | `playwright-cli` | `microsoft/playwright-cli` (official) | Driving the browser to verify a screen |
 | `vitest` | `antfu/skills` | Tests |
 
-**Admin — `apps/admin/.claude/skills/`** (installed when S38 starts): `vercel-react-best-practices`, `shadcn`, `accessibility`, `vitest`, plus a data-table skill if a reputable one exists then.
+**Admin — `apps/admin/.claude/skills/`** (S38, copies of the ones of the web): `vercel-react-best-practices`, `shadcn`, `accessibility`, `vitest`. For tables, `@tanstack/react-table` ships its own guides in `node_modules/@tanstack/react-table/skills/`; read them there, they match the installed version.
 
 **Planned for later specs:** `sentry-sdk-setup` (`getsentry`, S47), `posthog-instrumentation` (`posthog`, S37), a hosting skill for the host chosen in S47.
 

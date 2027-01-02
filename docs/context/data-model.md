@@ -10,8 +10,8 @@ Conventions: snake_case; `id uuid` primary keys (v7); `created_at` / `updated_at
 
 | Table | Key columns | Notes |
 | --- | --- | --- |
-| `user` | id, email, email_verified, name, image, role (`user`, `super_admin`, `content_editor`, `support`, `analyst`), banned, ban_reason, ban_expires, two_factor_enabled (true for everyone: the code by email) | Better Auth core + admin and two-factor plugins |
-| `session` | id, user_id, token, expires_at, ip_address, user_agent, impersonated_by | |
+| `user` | id, email, email_verified, name, image, role (`user`, `super_admin`, `content_editor`, `support`, `analyst`), banned, ban_reason, ban_expires, two_factor_enabled (learners: true from the start, the code by email; team: true once the authenticator app is set up), last_sign_in_at (team only) | Better Auth core + admin and two-factor plugins |
+| `session` | id, user_id, token, expires_at, ip_address, user_agent, impersonated_by, two_factor_verified | `two_factor_verified`: opened with the authenticator app or a recovery code; the panel accepts no other (D-91) |
 | `account` | id, user_id, provider_id (`credential`, `google`), account_id, password (hash) | One row per sign-in method |
 | `verification` | id, identifier, value, expires_at | Hashed codes, pending second factors and trusted devices |
 | `two_factor` | id, user_id, secret, backup_codes, verified, failed_verification_count, locked_until | TOTP secret and recovery codes (stored as the library does) |
@@ -135,7 +135,7 @@ In the MVP every user resolves to plan `free`. The tables marked "billing" are c
 | Table | Key columns |
 | --- | --- |
 | `app_settings` | key (PK), value jsonb, group, description, updated_by (uuid, null until an admin edits it) |
-| `audit_log` | id, actor_id, action, entity, entity_id, before jsonb, after jsonb, reason, ip |
+| `audit_log` | id, actor_id (null = a script), action (`admin.created`), entity, entity_id, before jsonb, after jsonb, reason, request_id (finds the request in the logs), created_at. Rows are only added |
 | `consents` | id, user_id, type (`terms`, `privacy`, `adult_declaration`; more with their specs), version (null for the age declaration, which has no document), granted bool, ip, user_agent, granted_at |
 | `legal_documents` | id, kind (`terms`,`privacy`), version, body_es, body_en, published_at · unique (kind, version) · the current one is the last published |
 | `data_requests` | id, user_id, type (`export`,`delete`), status, requested_at, completed_at, file_key |

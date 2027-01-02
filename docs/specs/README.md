@@ -78,7 +78,7 @@ Areas: **api** (`apps/api`) · **db** (`packages/db`) · **contracts** (`package
 | [S35](S35-profile-settings-security.md) | Profile, settings and account security | api · contracts · web | Profile screen, settings sections, password, TOTP + recovery codes, sessions | Draft |
 | [S36](S36-privacy-center.md) | Privacy center | api · db · contracts · web | Consents, memories view/delete, export, account deletion, retention jobs | Draft |
 | [S37](S37-app-sessions-analytics.md) | App sessions and product analytics | api · db · contracts · web | Heartbeat sessions, critical events, PostHog with masking | Draft |
-| [S38](S38-admin-foundation.md) | Admin foundation | admin · api · db · repo | Admin app, sign-in with mandatory TOTP, roles, shell, audit log | Draft |
+| [S38](S38-admin-foundation.md) | Admin foundation | admin · api · db · repo | Admin app, sign-in with mandatory TOTP, roles, shell, audit log | Done |
 | [S39](S39-admin-users-support.md) | Admin users and support | admin · api · contracts | Users list and detail, support actions with reasons | Draft |
 | [S40](S40-admin-curriculum-cms.md) | Admin curriculum CMS | admin · api · db · repo (e2e) | Edit seasons, worlds, guides, stages, can-do, scenarios, tips, error categories; publish; e2e flow 5 | Draft |
 | [S41](S41-admin-templates-study-content.md) | Admin templates and study content | admin · api · db · ai | Exercise templates, concepts and glossary with AI drafts, onboarding questions, gamification catalog, notification templates, legal documents | Draft |

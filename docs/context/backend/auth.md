@@ -10,17 +10,19 @@ Better Auth 1.7.32, checked on 2026-12-31 against its docs and its source.
 
 | File of `modules/auth/` | Does |
 | --- | --- |
-| `auth.ts` | Creates the instance: Drizzle adapter (tables in `packages/db/src/schema/auth/`), origins, cookies, plugins |
+| `auth-options.ts` | What both instances share: Drizzle adapter (tables in `packages/db/src/schema/auth/`), session length, hooks, technical options, codes by email |
+| `auth.ts` | The instance of the web, for learners |
+| `admin-auth.ts` | The instance of the panel, for the team (§4) |
 | `auth-hooks.ts` | Our rules around its endpoints: consents, lockout, 60 seconds between codes, answers that do not reveal accounts |
-| `auth.service.ts` | The door for the rest of the API: `handle` answers `/api/auth/*`, `readActor` reads a session |
-| `auth.routes.ts` | The list of endpoints a client can reach, each with its rate policy |
+| `auth.service.ts` | The door for the rest of the API: `handle` and `handleAdmin` answer the endpoints, `readActor` and `readAdminActor` read a session |
+| `auth.routes.ts` · `auth.admin-routes.ts` | The list of endpoints that the web and the panel can reach, each with its rate policy |
 
 | Plugin | Use (KB 02) |
 | --- | --- |
 | Email + password | Email confirmed by code before the first session |
 | `emailOTP` | Codes of sign-up and password reset |
-| `twoFactor` | Code by email at **every** password sign-in (D-05, D-81), with the 30-day trusted device; every user is created with it on. TOTP and recovery codes from S35 (learners) and S38 (**mandatory** for admins) |
-| `admin` | Role and ban columns; its endpoints from S38 |
+| `twoFactor` | Code by email at **every** password sign-in (D-05, D-81), with the 30-day trusted device; every learner is created with it on. In the panel, the authenticator app and recovery codes (§4); for learners they arrive with S35 |
+| `admin` | Role and ban columns. None of its endpoints is reachable: the accounts of the team change through our use cases, which write the audit log |
 | `haveIBeenPwned` | Refuses leaked passwords. It sends 5 characters of the SHA-1 hash, never the password. When that service does not answer, sign-up and reset fail |
 | Google social provider | From S48 |
 
@@ -50,8 +52,15 @@ Better Auth 1.7.32, checked on 2026-12-31 against its docs and its source.
 ## 4. Admin access
 
 - Admin users are created by a `super_admin` (no public sign-up in the admin); Google is off for admin accounts.
-- `access.admin(roles)` requires: role in the list **and** a session that completed TOTP. A session without TOTP gets `403 auth.two_factor_required`, and the admin app sends the user to TOTP setup/verify.
-- Every admin mutation writes `audit_log` (actor, action, entity, before, after, reason) in the same transaction.
+- **Two Better Auth instances** over the same tables (D-91). The panel has its own cookie (`unblock-admin.*`) and its own address, `/api/admin/auth/*`, so entering the web and the panel in the same browser does not mix the sessions. A learner who writes their password in the panel gets the answer of a wrong password.
+- **Sign-in:** email + password, then the authenticator app at every sign-in; no device is remembered. Each recovery code works once.
+- **First time:** the invitation email leads to `/forgot-password` of the panel, where the person creates the password with a code. The first sign-in asks for the app. Once it is set up, `/two-factor/enable` answers `TWO_FACTOR_ALREADY_ENABLED`: an older session cannot replace it.
+- The session stores `two_factor_verified`, which only a code of the app or a recovery code turns on.
+- An email has one account: a learner cannot also be part of the team with the same email.
+- Deactivating someone closes their sessions at once. The last active super admin keeps role and access.
+- The first super admin: `pnpm --filter @unblock/api admin:create-first <email> <name>`, which refuses when there is one.
+- `access.admin(roles)` requires: role in the list **and** a session that completed TOTP. A session without TOTP gets `403 auth.two_factor_required`, and the panel sends the person to the sign-in, where the app is set up.
+- Every admin mutation writes `audit_log` (actor, action, entity, before, after, reason) in the same transaction, through `RecordAuditEntryUseCase` of the `admin` module.
 
 ## 5. Contracts
 

@@ -50,6 +50,13 @@
       "when": 1798833908103,
       "tag": "0006_s15-curriculum",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798838488770,
+      "tag": "0007_s38-admin-foundation",
+      "breakpoints": true
     }
   ]
 }

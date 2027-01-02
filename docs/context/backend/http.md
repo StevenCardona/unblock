@@ -65,7 +65,7 @@ export function createExercisesRouter(dependencies: AppDependencies): Router {
 What `defineRoute` does, in order:
 
 1. Registers the full path (`:attemptId` becomes `{attemptId}`), method, schemas, summary and tags in the OpenAPI registry.
-2. Resolves the **access** level ([`api-access.md`](api-access.md) §2): `public` → no actor; `session()` → `actor = { userId, role, sessionId }` or `401`; `admin(roles)` → `403` for everyone until S38 adds the role and TOTP checks. `access` is required: a route without it does not compile.
+2. Resolves the **access** level ([`api-access.md`](api-access.md) §2): `public` → no actor; `session()` → `actor = { userId, role, sessionId }` or `401`; `admin(roles)` reads the cookie of the panel → `401` without it, `403` without the authenticator app or with another role ([`auth.md`](auth.md) §4). `access` is required: a route without it does not compile.
 3. Applies the route's rate-limit policy, counted per user when there is one (D-69).
 4. Parses `params`, `query` and `body` with their schemas → `400 request.invalid` with field paths.
 5. Calls `handler` with typed `{ actor, params, query, body, requestId }`. The handler never touches `req`/`res`.

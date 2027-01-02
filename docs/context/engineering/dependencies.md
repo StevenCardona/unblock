@@ -38,7 +38,7 @@ The stack is decided; these are the packages each area may add when its spec arr
 | `apps/api` | `express`, `helmet`, `express-rate-limit`, `pino`, `pino-http`, `better-auth`, `drizzle-orm`, `pg`, `pg-boss`, `@asteasolutions/zod-to-openapi`, `@scalar/express-api-reference`, `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner`, `resend`, `web-push`, `ts-fsrs`, `@sentry/node`, provider SDKs (only in AI adapters), dev: `tsx`, `tsdown`, `supertest`, `@electric-sql/pglite`, `@electric-sql/pglite-pgvector` |
 | `packages/db` | `drizzle-orm`, `pg`, dev: `drizzle-kit`, `tsx` |
 | `apps/web` | `next`, `react`, `react-dom`, `server-only`, `@tanstack/react-query`, `axios`, `zustand`, `nuqs`, `react-hook-form`, `@hookform/resolvers`, `next-intl`, `better-auth` (client), `react-markdown` (legal texts, D-84), `tailwindcss`, shadcn/ui deps (`radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`), `motion`, `@rive-app/react-canvas`, `posthog-js`, `@sentry/nextjs`, dev: `@testing-library/react`, `@testing-library/user-event`, `jsdom`, `@playwright/test` |
-| `apps/admin` | The web list minus Rive and motion; plus `@tanstack/react-table`, `recharts` (shadcn charts) |
+| `apps/admin` | The web list minus Rive and motion; plus `@tanstack/react-table`, `qrcode.react`, `recharts` (shadcn charts) |
 
 Why these and not the alternatives is in each area README ([`../backend/README.md`](../backend/README.md) §3, [`../frontend/README.md`](../frontend/README.md) §3).
 

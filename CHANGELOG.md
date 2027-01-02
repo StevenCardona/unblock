@@ -6,6 +6,7 @@ What shipped in Unblock, newest first. Format: [Keep a Changelog](https://keepac
 
 ### Added
 
+- The team has its own panel on port 3003. People enter with email, password and the code of an authenticator app, and see only the sections of their role. Super admins invite others, change roles and take access away, and an audit page shows who changed what, with the values before and after. The first super admin is created with `pnpm --filter @unblock/api admin:create-first <email> <name>` (S38).
 - After the questions, people see their map: the 10 work worlds of their season, ordered by their goals, with their character next to the first one. Each world has a page with its guide, its 5 stages and its final challenge. Everything stays locked until the placement test, which is not available yet (S15).
 - Every pull request runs an end-to-end test from the welcome page to the map, and `pnpm --filter @unblock/web e2e` runs it locally (S15).
 - People create their character as the last question after signing up, and change it later from the user menu (`/avatar`): face, hair, clothes, accessories and background, or a random one (S14).

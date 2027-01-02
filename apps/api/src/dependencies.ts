@@ -25,6 +25,8 @@ export type AppDependencies = {
   ai: AiGateway;
   emailSender: EmailSender;
   auth: AuthService;
+  /** Address of the panel, for the links of its emails. */
+  adminOrigin: string;
   logger: Logger;
   serverState: ServerState;
 };
@@ -54,6 +56,7 @@ export function createAppDependencies(env: Env): AppDependencies {
     ai: new AiGateway({ database, settings, clock: systemClock, adapters: createAdapterRegistry(env) }),
     emailSender,
     auth: new AuthService({ database, clock: systemClock, settings, emailSender, logger }, authConfig),
+    adminOrigin: env.ADMIN_ORIGIN,
     logger,
     serverState: { isDraining: false },
   };

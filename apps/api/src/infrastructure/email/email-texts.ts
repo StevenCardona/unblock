@@ -2,8 +2,8 @@ import type { UiLanguage } from '@unblock/contracts/profile/ui-language';
 
 import type { EmailContent } from './email.ts';
 
-/** `code` is shown large, on its own line, between the two paragraphs. */
-export type EmailText = { subject: string; intro: string; code?: string; outro: string };
+/** `code`, shown large, and `link` go on their own line between the two paragraphs. */
+export type EmailText = { subject: string; intro: string; code?: string; link?: string; outro: string };
 
 /** Copy of every email. Tone: KB 17 §5; the subject never carries the code. */
 export function getEmailText(content: EmailContent, locale: UiLanguage): EmailText {
@@ -52,6 +52,13 @@ function getSpanishText(content: EmailContent): EmailText {
         intro: `Hubo varios intentos fallidos de entrar a tu cuenta, así que pausamos el ingreso durante ${content.variables.lockoutMinutes.toString()} minutos.`,
         outro: 'Si fuiste tú, espera e inténtalo de nuevo. Si no, cambia tu contraseña cuando termine la pausa.',
       };
+    case 'admin-invitation':
+      return {
+        subject: 'Tu acceso al panel de Unblock',
+        intro: 'Ya tienes una cuenta en el panel del equipo. Crea tu contraseña aquí con este mismo correo:',
+        link: content.variables.setPasswordUrl,
+        outro: 'La primera vez te pediremos activar una app autenticadora. Tenla lista en tu teléfono.',
+      };
   }
 }
 
@@ -96,6 +103,13 @@ function getEnglishText(content: EmailContent): EmailText {
         subject: 'We paused sign-in to your account',
         intro: `Someone failed several times to sign in to your account, so we paused sign-in for ${content.variables.lockoutMinutes.toString()} minutes.`,
         outro: 'If it was you, wait and try again. If not, change your password when the pause ends.',
+      };
+    case 'admin-invitation':
+      return {
+        subject: 'Your access to the Unblock panel',
+        intro: 'You now have an account in the team panel. Create your password here with this same email:',
+        link: content.variables.setPasswordUrl,
+        outro: 'The first time we will ask you to set up an authenticator app. Have it ready on your phone.',
       };
   }
 }
