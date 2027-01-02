@@ -1,0 +1,261 @@
+{
+  "common": {
+    "skipToContent": "Saltar al contenido",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "loading": "Cargando…",
+    "error": {
+      "title": "Algo se desconectó",
+      "description": "Intenta de nuevo en un momento.",
+      "retry": "Reintentar",
+      "goToHome": "Ir al inicio",
+      "supportCode": "Código de soporte: {code}"
+    },
+    "notFound": {
+      "title": "Esta página no existe",
+      "description": "Quizá el enlace cambió.",
+      "goToHome": "Ir al inicio"
+    },
+    "noAccess": {
+      "title": "Tu rol no tiene acceso aquí",
+      "description": "Pídele a un súper administrador que revise tus permisos.",
+      "back": "Volver"
+    },
+    "pagination": {
+      "label": "Páginas",
+      "range": "{first}–{last} de {total}",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "roles": {
+      "super_admin": "Súper administrador",
+      "content_editor": "Editor de contenido",
+      "support": "Soporte",
+      "analyst": "Analista"
+    }
+  },
+  "panel": {
+    "badge": "admin",
+    "navigation": "Secciones del panel",
+    "home": "Inicio",
+    "admins": "Equipo y roles",
+    "audit": "Auditoría",
+    "signOut": "Cerrar sesión"
+  },
+  "home": {
+    "metaTitle": "Inicio",
+    "title": "Hola, {name}",
+    "description": "Estas son las secciones que incluye tu rol.",
+    "noSections": "Tu rol todavía no tiene secciones. Aparecerán aquí cuando estén listas."
+  },
+  "auth": {
+    "step": "Paso {current} de {total}",
+    "fields": {
+      "email": "Correo",
+      "emailPlaceholder": "tu@correo.com",
+      "password": "Contraseña",
+      "newPassword": "Nueva contraseña",
+      "passwordConfirmation": "Confirma la contraseña",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña"
+    },
+    "validation": {
+      "emailInvalid": "Escribe un correo válido.",
+      "passwordRequired": "Escribe tu contraseña.",
+      "passwordTooShort": "La contraseña necesita mínimo 10 caracteres.",
+      "passwordTooLong": "La contraseña es muy larga.",
+      "passwordMismatch": "Las contraseñas no coinciden."
+    },
+    "passwordStrength": {
+      "minLength": "Mínimo {count} caracteres",
+      "weak": "Seguridad: débil",
+      "fair": "Seguridad: regular",
+      "good": "Seguridad: buena",
+      "strong": "Seguridad: fuerte"
+    },
+    "code": {
+      "label": "Código de {count} dígitos",
+      "incomplete": "Escribe los {count} dígitos del código.",
+      "resend": "Reenviar código",
+      "resendIn": "¿No llegó? Revisa spam o reenvíalo en {seconds} s.",
+      "sent": "Código enviado. Revisa tu correo."
+    },
+    "signIn": {
+      "metaTitle": "Ingresa",
+      "title": "Panel interno",
+      "submit": "Continuar",
+      "submitting": "Ingresando…",
+      "forgotPassword": "Crear o recuperar contraseña",
+      "note": "Solo para el equipo. Cada acción queda registrada."
+    },
+    "authenticator": {
+      "title": "Código de tu app",
+      "submit": "Ingresar",
+      "useRecoveryCode": "Usar un código de recuperación",
+      "startAgain": "Volver a empezar"
+    },
+    "recovery": {
+      "title": "Código de recuperación",
+      "description": "Escribe uno de los códigos que guardaste. Cada uno sirve una sola vez.",
+      "label": "Código de recuperación",
+      "required": "Escribe un código de recuperación.",
+      "submit": "Ingresar",
+      "useApp": "Usar el código de mi app"
+    },
+    "setUp": {
+      "title": "Activa tu app autenticadora",
+      "description": "Es obligatorio para entrar al panel.",
+      "addAccount": "En tu app (por ejemplo, Google Authenticator) agrega una cuenta con la opción de <strong>ingresar una clave</strong>, de tipo «basada en tiempo».",
+      "key": "Tu clave",
+      "copy": "Copiar clave",
+      "copied": "Clave copiada",
+      "openApp": "Abrir en la app de este dispositivo",
+      "writeCode": "Ahora escribe el código de 6 dígitos que muestra la app.",
+      "submit": "Activar e ingresar"
+    },
+    "recoveryCodes": {
+      "title": "Guarda tus códigos de recuperación",
+      "description": "Si pierdes tu teléfono, son la única forma de entrar. No volveremos a mostrarlos: guárdalos en un lugar seguro.",
+      "confirm": "Ya los guardé, entrar al panel"
+    },
+    "forgotPassword": {
+      "metaTitle": "Crea o recupera tu contraseña",
+      "email": {
+        "title": "Crea o recupera tu contraseña",
+        "description": "Escribe el correo de tu cuenta del equipo y te enviamos un código.",
+        "submit": "Enviar código",
+        "back": "Volver a ingresar"
+      },
+      "code": {
+        "title": "Escribe el código",
+        "sent": "Si el correo existe, te enviamos un código. Vence en 10 minutos.",
+        "submit": "Continuar"
+      },
+      "password": {
+        "title": "Crea una contraseña nueva",
+        "closesSessions": "Al guardarla cerraremos tu sesión en todos los dispositivos.",
+        "submit": "Guardar contraseña"
+      },
+      "done": {
+        "title": "Tu contraseña está lista",
+        "description": "Cerramos tu sesión en todos los dispositivos y te enviamos un correo de aviso.",
+        "signIn": "Ingresar"
+      }
+    }
+  },
+  "admins": {
+    "metaTitle": "Equipo y roles",
+    "title": "Equipo y roles",
+    "description": "Quién puede entrar al panel y qué puede hacer.",
+    "columns": {
+      "person": "Persona",
+      "role": "Rol",
+      "authenticator": "App autenticadora",
+      "lastSignIn": "Último ingreso",
+      "access": "Acceso"
+    },
+    "you": "Tú",
+    "roleOf": "Rol de {name}",
+    "authenticatorReady": "Activa",
+    "authenticatorPending": "Pendiente",
+    "neverSignedIn": "Nunca",
+    "inactive": "Sin acceso",
+    "deactivate": "Quitar acceso",
+    "activate": "Dar acceso",
+    "roleHelp": {
+      "title": "Qué puede hacer cada rol",
+      "super_admin": "todo, incluidos los roles, la configuración, la IA y los planes.",
+      "content_editor": "contenido y revisión de respuestas de IA. No ve datos personales.",
+      "support": "usuarios con datos enmascarados. Escuchar un audio pide un motivo.",
+      "analyst": "métricas de solo lectura, sin datos personales."
+    },
+    "invite": {
+      "open": "Invitar a alguien",
+      "title": "Invitar al equipo",
+      "description": "Recibirá un correo con el enlace para crear su contraseña.",
+      "name": "Nombre",
+      "nameInvalid": "Escribe su nombre (entre 2 y 80 letras).",
+      "submit": "Enviar invitación",
+      "sent": "Invitación enviada a {email}."
+    },
+    "confirmRole": {
+      "title": "¿Cambiar el rol de {name}?",
+      "description": "Pasará de {before} a {after}. El cambio es inmediato.",
+      "submit": "Cambiar rol"
+    },
+    "confirmDeactivate": {
+      "title": "¿Quitar el acceso a {name}?",
+      "description": "Se cerrarán sus sesiones y no podrá entrar. Puedes devolverle el acceso después.",
+      "submit": "Quitar acceso"
+    },
+    "confirmActivate": {
+      "title": "¿Devolver el acceso a {name}?",
+      "description": "Podrá entrar otra vez con su contraseña y su app autenticadora.",
+      "submit": "Dar acceso"
+    }
+  },
+  "audit": {
+    "metaTitle": "Auditoría",
+    "title": "Auditoría",
+    "description": "Cada acción que cambia algo queda aquí. Las horas están en UTC.",
+    "columns": {
+      "createdAt": "Cuándo",
+      "actor": "Quién",
+      "action": "Acción",
+      "target": "Objetivo",
+      "reason": "Motivo",
+      "change": "Cambio"
+    },
+    "person": "Quién hizo el cambio",
+    "everyone": "Todas las personas",
+    "script": "Script",
+    "viewChange": "Ver cambio",
+    "before": "Antes",
+    "after": "Después",
+    "empty": {
+      "title": "Nada por aquí",
+      "description": "No hay cambios registrados con este filtro."
+    }
+  },
+  "errors": {
+    "request": {
+      "invalid": "Revisa los datos e intenta de nuevo.",
+      "too_large": "El archivo o texto es muy grande.",
+      "rate_limited": "Vas muy rápido. Espera un momento e intenta de nuevo."
+    },
+    "auth": {
+      "unauthenticated": "Tu sesión terminó. Entra de nuevo.",
+      "forbidden": "Tu rol no permite hacer esto.",
+      "two_factor_required": "Falta activar tu app autenticadora. Ingresa de nuevo."
+    },
+    "account": {
+      "blocked": "Tu cuenta no tiene acceso al panel."
+    },
+    "route": {
+      "not_found": "No encontramos lo que buscas."
+    },
+    "server": {
+      "unexpected": "Algo salió mal. Intenta de nuevo en un momento.",
+      "unavailable": "No pudimos conectarnos. Revisa tu internet e intenta de nuevo."
+    },
+    "admin": {
+      "not_found": "No encontramos a esa persona.",
+      "email_taken": "Ese correo ya tiene una cuenta. El equipo necesita un correo que no use la app.",
+      "last_super_admin": "Es el único súper administrador. Nombra a otro antes de cambiarlo."
+    },
+    "INVALID_EMAIL_OR_PASSWORD": "El correo o la contraseña no coinciden.",
+    "INVALID_OTP": "El código no coincide. Revísalo e intenta de nuevo.",
+    "INVALID_CODE": "El código no coincide. Espera el siguiente y vuelve a intentar.",
+    "INVALID_BACKUP_CODE": "Ese código no sirve o ya se usó.",
+    "OTP_EXPIRED": "Este código ya venció. Pide uno nuevo.",
+    "TOO_MANY_ATTEMPTS": "Este código ya no sirve. Pide uno nuevo.",
+    "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE": "Fueron muchos intentos. Vuelve a empezar.",
+    "INVALID_TWO_FACTOR_COOKIE": "Pasó mucho tiempo. Vuelve a ingresar con tu contraseña.",
+    "TWO_FACTOR_ALREADY_ENABLED": "Tu app autenticadora ya está activa. Ingresa de nuevo.",
+    "ACCOUNT_TEMPORARILY_LOCKED": "Hubo varios intentos fallidos. Por seguridad, espera 15 minutos y vuelve a intentar.",
+    "BANNED_USER": "Tu cuenta no tiene acceso al panel.",
+    "PASSWORD_COMPROMISED": "Esa contraseña apareció en una filtración de otro sitio. Elige otra.",
+    "PASSWORD_TOO_SHORT": "La contraseña es muy corta.",
+    "PASSWORD_TOO_LONG": "La contraseña es muy larga."
+  }
+}

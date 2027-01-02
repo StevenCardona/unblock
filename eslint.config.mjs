@@ -42,17 +42,18 @@ function allowLayer(category, importedLayers, externalModules) {
   ];
 }
 
-// Folders of the web and what each one may import (frontend/architecture.md §4)
-const webModuleElement = { type: 'web-module', pattern: 'apps/web/src/modules/*', capture: ['moduleName'] };
+// Folders of the web and the panel, and what each one may import (frontend/architecture.md §4)
+const frontends = ['apps/web', 'apps/admin'];
+const webModuleElement = { type: 'web-module', pattern: 'apps/{web,admin}/src/modules/*', capture: ['moduleName'] };
 const webLayers = [
-  { category: 'web-app', pattern: 'apps/web/src/{app/**,proxy.ts}' },
-  { category: 'module-face', pattern: 'apps/web/src/modules/*/{components,hooks,models}/**' },
-  { category: 'module-screen', pattern: 'apps/web/src/modules/*/screens/**' },
-  { category: 'module-inside', pattern: 'apps/web/src/modules/*/{apis,stores,schemas,constants,utils}/**' },
-  { category: 'web-shared', pattern: 'apps/web/src/shared/**' },
-  { category: 'web-providers', pattern: 'apps/web/src/providers/**' },
-  { category: 'web-ui', pattern: 'apps/web/src/components/ui/**' },
-  { category: 'web-base', pattern: 'apps/web/{messages/**,src/{lib,i18n}/**,src/env.ts}' },
+  { category: 'web-app', pattern: 'apps/{web,admin}/src/{app/**,proxy.ts}' },
+  { category: 'module-face', pattern: 'apps/{web,admin}/src/modules/*/{components,hooks,models}/**' },
+  { category: 'module-screen', pattern: 'apps/{web,admin}/src/modules/*/screens/**' },
+  { category: 'module-inside', pattern: 'apps/{web,admin}/src/modules/*/{apis,stores,schemas,constants,utils}/**' },
+  { category: 'web-shared', pattern: 'apps/{web,admin}/src/shared/**' },
+  { category: 'web-providers', pattern: 'apps/{web,admin}/src/providers/**' },
+  { category: 'web-ui', pattern: 'apps/{web,admin}/src/components/ui/**' },
+  { category: 'web-base', pattern: 'apps/{web,admin}/{messages/**,src/{lib,i18n}/**,src/env.ts}' },
 ];
 
 function allowWebLayer(category, importedLayers) {
@@ -213,9 +214,9 @@ export default defineConfig(
     },
   },
   {
-    files: ['apps/web/**/*.{ts,tsx}'],
+    files: ['apps/{web,admin}/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended, nextPlugin.configs['core-web-vitals'], jsxA11y.flatConfigs.strict],
-    settings: { next: { rootDir: `${import.meta.dirname}/apps/web` } },
+    settings: { next: { rootDir: frontends.map((app) => `${import.meta.dirname}/${app}`) } },
     rules: {
       'no-restricted-imports': [
         'error',
@@ -242,18 +243,18 @@ export default defineConfig(
     rules: { '@next/next/no-img-element': 'off' },
   },
   {
-    files: ['apps/web/src/shared/api/httpClient.ts'],
+    files: ['apps/{web,admin}/src/shared/api/httpClient.ts'],
     rules: { 'no-restricted-imports': ['error', { patterns: [deepRelativeImports] }] },
   },
-  {
-    files: ['apps/web/src/**/*.{ts,tsx}'],
-    ignores: ['**/*.test.{ts,tsx}', '**/*.d.ts', 'apps/web/src/testing/**'],
+  ...frontends.map((app) => ({
+    files: [`${app}/src/**/*.{ts,tsx}`],
+    ignores: ['**/*.test.{ts,tsx}', '**/*.d.ts', `${app}/src/testing/**`],
     plugins: { boundaries },
     settings: {
       'boundaries/root-path': import.meta.dirname,
       'boundaries/elements': [webModuleElement],
       'boundaries/files': webLayers,
-      'import/resolver': { typescript: { project: 'apps/web/tsconfig.json' } },
+      'import/resolver': { typescript: { project: `${app}/tsconfig.json` } },
     },
     rules: {
       'boundaries/no-unknown-files': 'error',
@@ -292,7 +293,7 @@ export default defineConfig(
         },
       ],
     },
-  },
+  })),
   {
     // The browser runs this file as it is, so it is JavaScript
     files: ['apps/web/public/sw.js'],
@@ -305,8 +306,8 @@ export default defineConfig(
   {
     // Next.js reads the default export of these files
     files: [
-      'apps/web/src/app/**/{page,layout,loading,not-found,error,global-error,global-not-found,opengraph-image,sitemap,robots,manifest}.{ts,tsx}',
-      'apps/web/src/i18n/request.ts',
+      'apps/{web,admin}/src/app/**/{page,layout,loading,not-found,error,global-error,global-not-found,opengraph-image,sitemap,robots,manifest}.{ts,tsx}',
+      'apps/{web,admin}/src/i18n/request.ts',
     ],
     rules: { 'no-restricted-exports': 'off' },
   },
