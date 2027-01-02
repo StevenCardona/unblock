@@ -1,5 +1,6 @@
 import { Copy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -30,7 +31,9 @@ export function SetUpAuthenticatorStep({ totpUri, onReady }: SetUpAuthenticatorS
   return (
     <AuthCard title={translate('title')}>
       <p className="text-ink-soft">{translate('description')}</p>
-      <p>{translate.rich('addAccount', { strong: (text) => <strong>{text}</strong> })}</p>
+      <p>{translate('scan')}</p>
+      <QRCodeSVG value={totpUri} title={translate('qr')} size={200} marginSize={4} className="self-center rounded-md" />
+      <p>{translate.rich('typeKey', { strong: (text) => <strong>{text}</strong> })}</p>
       <div className="flex flex-col items-start gap-2 rounded-md bg-sunken p-4">
         <p className="text-small font-semibold">{translate('key')}</p>
         <code className="text-body font-bold wrap-anywhere">{key}</code>

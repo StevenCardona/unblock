@@ -105,7 +105,9 @@
     "setUp": {
       "title": "Activa tu app autenticadora",
       "description": "Es obligatorio para entrar al panel.",
-      "addAccount": "En tu app (por ejemplo, Google Authenticator) agrega una cuenta con la opción de <strong>ingresar una clave</strong>, de tipo «basada en tiempo».",
+      "scan": "En tu app (por ejemplo, Google Authenticator) agrega una cuenta y escanea este código.",
+      "qr": "Código QR para tu app autenticadora",
+      "typeKey": "¿No puedes escanearlo? Elige <strong>ingresar una clave</strong>, de tipo «basada en tiempo».",
       "key": "Tu clave",
       "copy": "Copiar clave",
       "copied": "Clave copiada",

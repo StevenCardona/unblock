@@ -95,7 +95,6 @@ The internal panel exists as its own Next.js app: team members sign in with emai
 
 ## Follow-ups
 
-- **QR of the authenticator app:** the wireframe shows one. Drawing it needs a package that was not approved; today the person copies the key, or opens the app when the panel is on the phone. S35 needs the same piece.
 - **Lost phone and lost recovery codes:** nobody can reset the app of a team member from the panel. Decide it with S39.
 - **Session length of the panel:** 30 days without use, like the web `[por confirmar]`.
 - Filters of the audit log by action and date, when there are more actions (S39–S43).
@@ -118,8 +117,8 @@ Also in Chrome: no overflow of the page at 360, 768, 1024 and 1440 px, the keybo
 
 **Security checklist:** access and roles declared on every route, inputs validated, no emails or names in the logs, `pnpm audit` without high or critical. No uploads and no AI calls.
 
-**Deviations from the wireframes:** no QR (follow-up); the steps of the sign-in share `/sign-in`; the audit log filters only by person; its address is `/audit`, as in this spec.
+**Deviations from the wireframes:** the steps of the sign-in share `/sign-in`; the audit log filters only by person; its address is `/audit`, as in this spec.
 
 **Also changed:** two columns in existing tables, `session.two_factor_verified` and `user.last_sign_in_at`. The lint rules of the web now cover the panel too.
 
-**Simplicity check:** one new package for the whole repo, `@tanstack/react-table`, approved with the plan. No nuqs, no shared UI package and no Sentry yet.
+**Simplicity check:** two new packages, both approved by the user: `@tanstack/react-table`, and `qrcode.react` to draw the QR of the authenticator app. S35 can use the second one in the web. No nuqs, no shared UI package and no Sentry yet.
